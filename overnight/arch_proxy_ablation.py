@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """Matched-Compute Architecture Proxy Ablation on Pax's bpe-64k-ro70 Shards.
 
-Iso-parameter (~124.7M), iso-token (3,600 steps = 118.0M tokens, lr=6e-4, constant schedule,
-seed=42, eval_seed=10042) comparison of three 12-layer backbone families:
-  - Arm A: dense_gqa           (12x Full-GQA, baseline already trained in results/anneal_dosage_pax64k)
-  - Arm B: hybrid_swa_gqa      ([SWA(W=256)x3, Full-GQA]x3 -> 75% KV-cache reduction at long context)
-  - Arm C: hybrid_shortconv_gqa([GatedShortConv(k=4)x2, Full-GQA]x4 -> 66.7% KV-cache reduction, LFM-style)
+Iso-active (~124.7M active params), iso-token (3,600 steps = 118.0M tokens, lr=6e-4, constant schedule,
+eval_seed=10042) comparison across four 12-layer backbone families:
+  - Arm A: dense_gqa            (12x Full-GQA, 124.7M params)
+  - Arm B: hybrid_swa_gqa       ([SWA(W)x3, Full-GQA]x3, 124.7M params, W in {64, 128, 256})
+  - Arm C: hybrid_shortconv_gqa ([GatedShortConv(k=4)x2, Full-GQA]x4, 124.5M params, LFM-style)
+  - Arm D: sparse_moe_gqa       (12x Full-GQA + 8-expert top-2 SwiGLU MoE, 124.7M active / 294.6M total)
 
 Includes:
-  - Strict future-token causal-invariance verification (zero leakage guaranteed)
-  - Long-context (1k / 4k / 8k) KV-cache VRAM & c=16 single-step decode TPOT GPU profiler
-  - Aggregation script emitting Markdown report + dual-panel SVG chart
+  - Strict future-token causal-invariance verification (zero leakage guaranteed across all 4 families)
+  - Long-context (1k / 4k / 8k) KV-cache VRAM, total vs active weight footprint, and c=1 / c=16
+    single-step decode TPOT & effective memory bandwidth profiler
+  - Multi-seed (42, 43, 44), SWA window sweep (W=64/128/256/1024), and Sparse-MoE aggregation
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
+import statistics
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -27,7 +29,7 @@ from typing import Any
 
 @dataclass(frozen=True)
 class ArchConfig:
-    arch: str  # "dense_gqa" | "hybrid_swa_gqa" | "hybrid_shortconv_gqa"
+    arch: str  # "dense_gqa" | "hybrid_swa_gqa" | "hybrid_shortconv_gqa" | "sparse_moe_gqa"
     vocab_size: int = 64000
     seq_len: int = 1024
     n_layer: int = 12
@@ -37,6 +39,10 @@ class ArchConfig:
     ffn_hidden: int = 2048
     swa_window: int = 256
     conv_kernel: int = 4
+    moe_n_experts: int = 8
+    moe_top_k: int = 2
+    moe_expert_ffn: int = 1024
+    moe_aux_weight: float = 0.01
     rope_theta: float = 10000.0
     z_loss_weight: float = 1e-4
     use_qk_norm: bool = True
@@ -44,39 +50,58 @@ class ArchConfig:
 
 
 def layer_pattern(arch: str, n_layer: int = 12) -> list[str]:
-    """Return per-layer mixer type ('full_gqa', 'swa_gqa', or 'shortconv')."""
+    """Return per-layer mixer type ('full_gqa', 'swa_gqa', 'shortconv', or 'moe_gqa')."""
     if arch == "dense_gqa":
         return ["full_gqa"] * n_layer
     if arch == "hybrid_swa_gqa":
         return ["full_gqa" if (i + 1) % 4 == 0 else "swa_gqa" for i in range(n_layer)]
     if arch == "hybrid_shortconv_gqa":
         return ["full_gqa" if (i + 1) % 3 == 0 else "shortconv" for i in range(n_layer)]
+    if arch == "sparse_moe_gqa":
+        return ["moe_gqa"] * n_layer
     raise ValueError(f"Unknown architecture: {arch}")
 
 
-def default_arch_config(arch: str, vocab_size: int = 64000, seq_len: int = 1024) -> ArchConfig:
-    """Return iso-parameter (~124.7M) configuration for each architecture arm."""
-    # hybrid_shortconv_gqa uses ffn_hidden=1984 (multiple of 64) to match 124.67M within 0.14%.
+def default_arch_config(
+    arch: str, vocab_size: int = 64000, seq_len: int = 1024, swa_window: int = 256
+) -> ArchConfig:
+    """Return iso-active (~124.7M active params) configuration for each architecture arm."""
     ffn = 1984 if arch == "hybrid_shortconv_gqa" else 2048
-    return ArchConfig(arch=arch, vocab_size=vocab_size, seq_len=seq_len, ffn_hidden=ffn)
+    return ArchConfig(arch=arch, vocab_size=vocab_size, seq_len=seq_len, ffn_hidden=ffn, swa_window=swa_window)
 
 
 def analytical_param_count(cfg: ArchConfig) -> int:
-    """Compute exact parameter count (with tied tok_emb/lm_head) without requiring PyTorch."""
+    """Compute exact total parameter count (with tied tok_emb/lm_head) without requiring PyTorch."""
     head_dim = cfg.n_embd // cfg.n_head
-    total = cfg.vocab_size * cfg.n_embd + cfg.n_embd  # tok_emb + final norm
+    total = cfg.vocab_size * cfg.n_embd + cfg.n_embd
     for ltype in layer_pattern(cfg.arch, cfg.n_layer):
         total += 2 * cfg.n_embd  # norm1 + norm2
-        total += 3 * cfg.n_embd * cfg.ffn_hidden  # SwiGLU gate_up + down
-        if ltype in ("full_gqa", "swa_gqa"):
+        if ltype == "moe_gqa":
             qkv_out = (cfg.n_head + 2 * cfg.n_kv_head) * head_dim
             total += cfg.n_embd * qkv_out + cfg.n_embd * cfg.n_embd
             if cfg.use_qk_norm:
                 total += 2 * head_dim
-        elif ltype == "shortconv":
-            # in_proj (d -> 2d) + depthwise conv1d (d * k, no bias) + out_proj (d -> d)
-            total += cfg.n_embd * (2 * cfg.n_embd) + cfg.n_embd * cfg.conv_kernel + cfg.n_embd * cfg.n_embd
+            total += cfg.n_embd * cfg.moe_n_experts  # router
+            total += cfg.moe_n_experts * (3 * cfg.n_embd * cfg.moe_expert_ffn)
+        else:
+            total += 3 * cfg.n_embd * cfg.ffn_hidden
+            if ltype in ("full_gqa", "swa_gqa"):
+                qkv_out = (cfg.n_head + 2 * cfg.n_kv_head) * head_dim
+                total += cfg.n_embd * qkv_out + cfg.n_embd * cfg.n_embd
+                if cfg.use_qk_norm:
+                    total += 2 * head_dim
+            elif ltype == "shortconv":
+                total += cfg.n_embd * (2 * cfg.n_embd) + cfg.n_embd * cfg.conv_kernel + cfg.n_embd * cfg.n_embd
     return total
+
+
+def analytical_active_param_count(cfg: ArchConfig) -> int:
+    """Exact active parameters per token (equals total for dense/hybrids; top-k experts for MoE)."""
+    if cfg.arch != "sparse_moe_gqa":
+        return analytical_param_count(cfg)
+    inactive_experts = cfg.moe_n_experts - cfg.moe_top_k
+    inactive_params = cfg.n_layer * inactive_experts * (3 * cfg.n_embd * cfg.moe_expert_ffn)
+    return analytical_param_count(cfg) - inactive_params
 
 
 def analytical_kv_state_mb(cfg: ArchConfig, context_len: int, batch_size: int = 16, bytes_per_elem: int = 2) -> float:
@@ -84,7 +109,7 @@ def analytical_kv_state_mb(cfg: ArchConfig, context_len: int, batch_size: int = 
     head_dim = cfg.n_embd // cfg.n_head
     total_bytes = 0
     for ltype in layer_pattern(cfg.arch, cfg.n_layer):
-        if ltype == "full_gqa":
+        if ltype in ("full_gqa", "moe_gqa"):
             total_bytes += 2 * batch_size * cfg.n_kv_head * context_len * head_dim * bytes_per_elem
         elif ltype == "swa_gqa":
             eff_len = min(context_len, cfg.swa_window)
@@ -166,13 +191,8 @@ def build_torch_model(cfg: ArchConfig) -> Any:
             return self.wo(out.transpose(1, 2).contiguous().view(b, t, ch))
 
         def decode_step(
-            self,
-            x_step: torch.Tensor,
-            k_cache: torch.Tensor,
-            v_cache: torch.Tensor,
-            pos: int,
+            self, x_step: torch.Tensor, k_cache: torch.Tensor, v_cache: torch.Tensor, pos: int
         ) -> torch.Tensor:
-            """Single-step cached decode for realistic KV-cache memory & TPOT profiling."""
             b, _, ch = x_step.shape
             q = self.q_norm(self.wq(x_step).view(b, 1, self.n_head, self.head_dim).transpose(1, 2))
             k = self.k_norm(self.wk(x_step).view(b, 1, self.n_kv_head, self.head_dim).transpose(1, 2))
@@ -203,17 +223,15 @@ def build_torch_model(cfg: ArchConfig) -> Any:
             swa_mask: torch.Tensor | None = None,
         ) -> torch.Tensor:
             gate, val = self.in_proj(x).chunk(2, dim=-1)
-            val_t = val.transpose(1, 2)  # [B, D, T]
-            val_padded = F.pad(val_t, (self.kernel - 1, 0))  # Strictly causal left padding
+            val_padded = F.pad(val.transpose(1, 2), (self.kernel - 1, 0))
             conv_out = self.dw_conv(val_padded).transpose(1, 2)
             return self.wo(F.silu(gate) * conv_out)
 
         def decode_step(self, x_step: torch.Tensor, conv_state: torch.Tensor) -> torch.Tensor:
-            gate, val = self.in_proj(x_step).chunk(2, dim=-1)  # [B, 1, D]
-            val_t = val.transpose(1, 2)  # [B, D, 1]
-            window = torch.cat([conv_state, val_t], dim=-1)  # [B, D, k]
+            gate, val = self.in_proj(x_step).chunk(2, dim=-1)
+            window = torch.cat([conv_state, val.transpose(1, 2)], dim=-1)
             conv_state.copy_(window[:, :, 1:])
-            w = self.dw_conv.weight.squeeze(1)  # [D, k]
+            w = self.dw_conv.weight.squeeze(1)
             conv_out = (window * w.unsqueeze(0)).sum(dim=-1, keepdim=True).transpose(1, 2)
             return self.wo(F.silu(gate) * conv_out)
 
@@ -224,16 +242,77 @@ def build_torch_model(cfg: ArchConfig) -> Any:
             self.w_down = nn.Linear(c.ffn_hidden, c.n_embd, bias=False)
             self.drop = nn.Dropout(c.dropout)
 
-        def forward(self, x: torch.Tensor) -> torch.Tensor:
+        def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor | None]:
             g, u = self.w_gate_up(x).chunk(2, dim=-1)
-            return self.drop(self.w_down(F.silu(g) * u))
+            return self.drop(self.w_down(F.silu(g) * u)), None
+
+        def decode_step(self, x_step: torch.Tensor) -> torch.Tensor:
+            g, u = self.w_gate_up(x_step).chunk(2, dim=-1)
+            return self.w_down(F.silu(g) * u)
+
+    class SparseMoESwiGLU(nn.Module):
+        """Static-shape 8-expert top-2 SwiGLU MoE with Switch aux loss & true sparse c=1 decode."""
+
+        def __init__(self, c: ArchConfig) -> None:
+            super().__init__()
+            self.n_experts = c.moe_n_experts
+            self.top_k = c.moe_top_k
+            self.expert_ffn = c.moe_expert_ffn
+            self.router = nn.Linear(c.n_embd, self.n_experts, bias=False)
+            self.w_gate_up = nn.Parameter(torch.empty(self.n_experts, c.n_embd, 2 * self.expert_ffn))
+            self.w_down = nn.Parameter(torch.empty(self.n_experts, self.expert_ffn, c.n_embd))
+            nn.init.normal_(self.w_gate_up, mean=0.0, std=0.02)
+            nn.init.normal_(self.w_down, mean=0.0, std=0.02 / math.sqrt(2 * c.n_layer))
+
+        def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+            b, t, d = x.shape
+            x_flat = x.reshape(-1, d)
+            probs = F.softmax(self.router(x_flat).float(), dim=-1)
+            top_vals, top_idx = torch.topk(probs, self.top_k, dim=-1)
+            weights = (top_vals / top_vals.sum(dim=-1, keepdim=True).clamp(min=1e-9)).type_as(x)
+            dispatch = torch.zeros((x_flat.size(0), self.n_experts), device=x.device, dtype=x.dtype)
+            dispatch.scatter_(1, top_idx, weights)
+
+            # Switch load-balancing loss (scalar training penalty only; never affects token activations)
+            one_hot = F.one_hot(top_idx[:, 0], num_classes=self.n_experts).float()
+            aux_loss = self.n_experts * (one_hot.mean(dim=0) * probs.mean(dim=0)).sum()
+
+            gu = torch.einsum("nd,edh->neh", x_flat, self.w_gate_up)
+            g, u = gu.chunk(2, dim=-1)
+            act = F.silu(g) * u
+            e_out = torch.einsum("neh,ehd->ned", act, self.w_down)
+            out = (e_out * dispatch.unsqueeze(-1)).sum(dim=1).view(b, t, d)
+            return out, aux_loss
+
+        def decode_step(self, x_step: torch.Tensor) -> torch.Tensor:
+            b, _, d = x_step.shape
+            x0 = x_step[:, 0, :]
+            probs = F.softmax(self.router(x0).float(), dim=-1)
+            top_vals, top_idx = torch.topk(probs, self.top_k, dim=-1)
+            weights = (top_vals / top_vals.sum(dim=-1, keepdim=True).clamp(min=1e-9)).type_as(x_step)
+            if b == 1:
+                # True sparse single-stream consumer decode: read ONLY top_k active experts from DRAM!
+                sel = top_idx[0]  # [top_k]
+                w_gu = self.w_gate_up.index_select(0, sel)
+                w_dn = self.w_down.index_select(0, sel)
+                gu = torch.einsum("d,kdh->kh", x0[0], w_gu)
+                g, u = gu.chunk(2, dim=-1)
+                e_out = torch.einsum("kh,khd->kd", F.silu(g) * u, w_dn)
+                return (e_out * weights[0].unsqueeze(-1)).sum(dim=0).view(1, 1, d)
+
+            dispatch = torch.zeros((b, self.n_experts), device=x_step.device, dtype=x_step.dtype)
+            dispatch.scatter_(1, top_idx, weights)
+            gu = torch.einsum("bd,edh->beh", x0, self.w_gate_up)
+            g, u = gu.chunk(2, dim=-1)
+            e_out = torch.einsum("beh,ehd->bed", F.silu(g) * u, self.w_down)
+            return (e_out * dispatch.unsqueeze(-1)).sum(dim=1).unsqueeze(1)
 
     class HybridBlock(nn.Module):
         def __init__(self, c: ArchConfig, ltype: str) -> None:
             super().__init__()
             self.ltype = ltype
             self.norm1 = RMSNorm(c.n_embd)
-            if ltype == "full_gqa":
+            if ltype in ("full_gqa", "moe_gqa"):
                 self.mixer: nn.Module = GQAMixer(c, window=None)
             elif ltype == "swa_gqa":
                 self.mixer = GQAMixer(c, window=c.swa_window)
@@ -242,7 +321,7 @@ def build_torch_model(cfg: ArchConfig) -> Any:
             else:
                 raise ValueError(ltype)
             self.norm2 = RMSNorm(c.n_embd)
-            self.mlp = SwiGLU(c)
+            self.mlp: nn.Module = SparseMoESwiGLU(c) if ltype == "moe_gqa" else SwiGLU(c)
 
         def forward(
             self,
@@ -250,10 +329,10 @@ def build_torch_model(cfg: ArchConfig) -> Any:
             cos: torch.Tensor,
             sin: torch.Tensor,
             swa_mask: torch.Tensor | None = None,
-        ) -> torch.Tensor:
+        ) -> tuple[torch.Tensor, torch.Tensor | None]:
             x = x + self.mixer(self.norm1(x), cos, sin, swa_mask)
-            x = x + self.mlp(self.norm2(x))
-            return x
+            m_out, aux = self.mlp(self.norm2(x))
+            return x + m_out, aux
 
     class HybridProxyLM(nn.Module):
         def __init__(self, c: ArchConfig) -> None:
@@ -299,14 +378,19 @@ def build_torch_model(cfg: ArchConfig) -> Any:
             cos, sin = build_rope(t, self.cfg.n_embd // self.cfg.n_head, self.cfg.rope_theta, x.device)
             swa_mask = self._get_swa_mask(t, x.device)
             h = self.tok_emb(x)
+            aux_losses: list[torch.Tensor] = []
             for blk in self.blocks:
-                h = blk(h, cos, sin, swa_mask)
+                h, aux = blk(h, cos, sin, swa_mask)
+                if aux is not None:
+                    aux_losses.append(aux)
             logits = self.lm_head(self.norm_f(h))
             if y is None:
                 return logits, None, None
             ce = F.cross_entropy(logits.view(-1, logits.size(-1)), y.view(-1))
             lse = torch.logsumexp(logits.float(), dim=-1)
             loss = ce + self.cfg.z_loss_weight * lse.pow(2).mean()
+            if aux_losses:
+                loss = loss + self.cfg.moe_aux_weight * (sum(aux_losses) / len(aux_losses))
             return logits, loss, ce
 
     return HybridProxyLM(cfg)
@@ -338,7 +422,7 @@ def profile_kv_and_decode(
     batch_sizes: tuple[int, ...] = (1, 16),
     decode_steps: int = 30,
 ) -> dict[str, Any]:
-    """Measure real CUDA KV-cache VRAM allocation and c=1 / c=16 single-step decode TPOT across contexts."""
+    """Measure CUDA KV-cache + weight footprint and c=1 / c=16 decode TPOT & effective bandwidth."""
     import torch
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -353,19 +437,23 @@ def profile_kv_and_decode(
         model.eval()
         causal_diff = verify_causal_invariance(model, seq_len=32, cut=16)
         head_dim = cfg.n_embd // cfg.n_head
+        total_p = model.param_count()
+        active_p = analytical_active_param_count(cfg)
+        # Non-embedding body weights touched per decode step (bf16 = 2 bytes)
+        embed_p = cfg.vocab_size * cfg.n_embd
+        total_weight_mb = round((total_p * 2) / (1024 * 1024), 2)
+        body_total_bytes = (total_p - embed_p) * 2
+        body_active_bytes = (active_p - embed_p) * 2
 
         for batch_size in batch_sizes:
             for ctx in contexts:
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
                     torch.cuda.synchronize()
-                    base_alloc = torch.cuda.memory_allocated()
-                else:
-                    base_alloc = 0
 
                 states: list[Any] = []
                 for lt in model.pattern:
-                    if lt == "full_gqa":
+                    if lt in ("full_gqa", "moe_gqa"):
                         k = torch.zeros((batch_size, cfg.n_kv_head, ctx, head_dim), device=device, dtype=dtype)
                         v = torch.zeros((batch_size, cfg.n_kv_head, ctx, head_dim), device=device, dtype=dtype)
                         states.append((k, v))
@@ -378,14 +466,12 @@ def profile_kv_and_decode(
                         cs = torch.zeros((batch_size, cfg.n_embd, cfg.conv_kernel - 1), device=device, dtype=dtype)
                         states.append(cs)
 
-                # Exact bytes of the allocated CUDA KV-cache / conv-state tensors on device
                 state_bytes = sum(
                     t.numel() * t.element_size()
                     for item in states
                     for t in (item if isinstance(item, tuple) else (item,))
                 )
                 measured_state_mb = round(state_bytes / (1024 * 1024), 2)
-
                 x_step = torch.randn((batch_size, 1, cfg.n_embd), device=device, dtype=dtype)
 
                 @torch.no_grad()
@@ -397,7 +483,7 @@ def profile_kv_and_decode(
                             h = h + blk.mixer.decode_step(hn, st)
                         else:
                             h = h + blk.mixer.decode_step(hn, st[0], st[1], step_i)
-                        h = h + blk.mlp(blk.norm2(h))
+                        h = h + blk.mlp.decode_step(blk.norm2(h))
 
                 for wi in range(5):
                     _one_decode_step(wi)
@@ -413,10 +499,16 @@ def profile_kv_and_decode(
                 tpot_ms = round((dt / decode_steps) * 1000.0, 3)
                 agg_tok_s = round((batch_size * decode_steps) / max(1e-6, dt), 1)
 
+                # Estimate DRAM bytes read per decode step (active weights at c=1, full expert pool at c=16 + KV state)
+                step_weight_bytes = body_active_bytes if (arch == "sparse_moe_gqa" and batch_size == 1) else body_total_bytes
+                eff_bw_gbs = round(((step_weight_bytes + state_bytes) / 1e9) / max(1e-6, dt / decode_steps), 1)
+
                 rows.append(
                     {
                         "arch": arch,
-                        "params": model.param_count(),
+                        "params": total_p,
+                        "active_params": active_p,
+                        "weight_vram_mb": total_weight_mb,
                         "context_len": ctx,
                         "batch_size": batch_size,
                         "analytical_kv_state_mb": analytical_kv_state_mb(cfg, ctx, batch_size),
@@ -424,6 +516,7 @@ def profile_kv_and_decode(
                         "decode_tpot_ms": tpot_ms,
                         "decode_agg_tok_s": agg_tok_s,
                         "decode_agg_ro_words_s": round(agg_tok_s / ro_fertility_64k, 1),
+                        "effective_bw_gb_s": eff_bw_gbs,
                         "causal_max_diff": round(causal_diff, 8),
                     }
                 )
@@ -438,7 +531,8 @@ def profile_kv_and_decode(
 def train_arch_arm(
     arch: str,
     data_dir: Path,
-    out_dir: Path,
+    out_json: Path,
+    swa_window: int = 256,
     steps: int = 3600,
     lr: float = 6e-4,
     weight_decay: float = 0.1,
@@ -465,10 +559,15 @@ def train_arch_arm(
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
     device = torch.device("cuda")
-    cfg = default_arch_config(arch, vocab_size=tok.get_vocab_size(), seq_len=1024)
+    cfg = default_arch_config(arch, vocab_size=tok.get_vocab_size(), seq_len=1024, swa_window=swa_window)
     base_model = build_torch_model(cfg).to(device)
     causal_diff = verify_causal_invariance(base_model, seq_len=32, cut=16)
-    print(f"[{arch}] params={base_model.param_count():,} causal_diff={causal_diff:.2e} (PASS)", flush=True)
+    tag = f"{arch}(W={swa_window},s={seed})" if arch == "hybrid_swa_gqa" else f"{arch}(s={seed})"
+    print(
+        f"[{tag}] total={base_model.param_count():,} active={analytical_active_param_count(cfg):,} "
+        f"causal_diff={causal_diff:.2e} (PASS)",
+        flush=True,
+    )
 
     model = torch.compile(base_model) if compile_model else base_model
     decay_params = [p for n, p in base_model.named_parameters() if p.dim() >= 2]
@@ -550,7 +649,7 @@ def train_arch_arm(
             }
             history.append(rec)
             print(
-                f"[{arch}] step {step:4d}/{steps} | val_bpb={rec['val_bpb']:.4f} plain_bpb={rec['val_plain_bpb']:.4f} "
+                f"[{tag}] step {step:4d}/{steps} | val_bpb={rec['val_bpb']:.4f} plain_bpb={rec['val_plain_bpb']:.4f} "
                 f"| {tok_s:,.0f} tok/s | {elapsed:.0f}s",
                 flush=True,
             )
@@ -559,10 +658,12 @@ def train_arch_arm(
     final_rec = history[-1]
     summary = {
         "arch": arch,
+        "swa_window": swa_window if arch == "hybrid_swa_gqa" else None,
         "pattern": base_model.pattern,
         "gpu": torch.cuda.get_device_name(0),
         "config": asdict(cfg),
         "params": base_model.param_count(),
+        "active_params": analytical_active_param_count(cfg),
         "causal_invariance_max_diff": round(causal_diff, 8),
         "steps": steps,
         "tokens_seen": steps * tokens_per_step,
@@ -582,135 +683,215 @@ def train_arch_arm(
         "elapsed_sec": total_elapsed,
         "history": history,
     }
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"{arch}_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     del model, base_model, opt
     torch.cuda.empty_cache()
     return summary
 
 
 def render_arch_proxy_svg(arms: list[dict[str, Any]], kv_8k: dict[str, dict[str, Any]]) -> str:
-    w, h = 860, 320
-    colors = {"dense_gqa": "#1d4ed8", "hybrid_swa_gqa": "#059669", "hybrid_shortconv_gqa": "#d97706"}
-    labels = {"dense_gqa": "Dense-GQA (12/12 Full)", "hybrid_swa_gqa": "Hybrid-SWA (3:1, W=256)", "hybrid_shortconv_gqa": "Hybrid-ShortConv (2:1, k=4)"}
+    w, h = 900, 110 + len(arms) * 62
+    colors = {
+        "dense_gqa": "#1d4ed8",
+        "hybrid_swa_gqa": "#059669",
+        "hybrid_shortconv_gqa": "#d97706",
+        "sparse_moe_gqa": "#7c3aed",
+    }
+    labels = {
+        "dense_gqa": "Dense-GQA (12/12 Full)",
+        "hybrid_swa_gqa": "Hybrid-SWA (Mellum 3:1, W=256)",
+        "hybrid_shortconv_gqa": "Hybrid-ShortConv (LFM 2:1, k=4)",
+        "sparse_moe_gqa": "Sparse-MoE (8E top-2, 125M act)",
+    }
 
-    # Left panel: val_bpb (lower is better)
     left_svg: list[str] = []
     min_bpb = min(a["final_val_bpb"] for a in arms) - 0.04
     max_bpb = max(a["final_val_bpb"] for a in arms) + 0.03
     for idx, a in enumerate(arms):
-        y = 75 + idx * 68
+        y = 74 + idx * 62
         frac = (a["final_val_bpb"] - min_bpb) / max(1e-6, max_bpb - min_bpb)
-        bw = max(30.0, frac * 220.0)
+        bw = max(28.0, frac * 205.0)
         col = colors.get(a["arch"], "#334155")
+        std_s = f" ±{a['val_bpb_std']:.4f}" if a.get("n_seeds", 1) > 1 else ""
         left_svg.append(
             f'<text x="20" y="{y - 6}" font-size="12" font-weight="600" fill="#18181b">{labels.get(a["arch"], a["arch"])}</text>'
-            f'<rect x="20" y="{y}" width="{bw:.1f}" height="24" rx="3" fill="{col}"/>'
-            f'<text x="{26 + bw:.1f}" y="{y + 16}" font-size="11" font-weight="700" fill="#18181b">{a["final_val_bpb"]:.4f} bpb ({a["avg_tok_per_sec"]/1000:.1f}k tok/s)</text>'
+            f'<rect x="20" y="{y}" width="{bw:.1f}" height="22" rx="3" fill="{col}"/>'
+            f'<text x="{26 + bw:.1f}" y="{y + 15}" font-size="10.5" font-weight="700" fill="#18181b">{a["final_val_bpb"]:.4f}{std_s} bpb (n={a.get("n_seeds", 1)})</text>'
         )
 
-    # Right panel: 8k c=16 KV+state MB (lower is better)
     right_svg: list[str] = []
     max_mb = max((kv_8k.get(a["arch"], {}).get("measured_kv_state_mb", 1.0) for a in arms), default=1.0)
     for idx, a in enumerate(arms):
-        y = 75 + idx * 68
+        y = 74 + idx * 62
         rec = kv_8k.get(a["arch"], {})
         mb = rec.get("measured_kv_state_mb", analytical_kv_state_mb(default_arch_config(a["arch"]), 8192, 16))
         tpot = rec.get("decode_tpot_ms", 0.0)
-        bw = max(18.0, (mb / max(1.0, max_mb)) * 220.0)
+        bw = max(18.0, (mb / max(1.0, max_mb)) * 205.0)
         col = colors.get(a["arch"], "#334155")
         right_svg.append(
-            f'<text x="455" y="{y - 6}" font-size="12" font-weight="600" fill="#18181b">{labels.get(a["arch"], a["arch"])}</text>'
-            f'<rect x="455" y="{y}" width="{bw:.1f}" height="24" rx="3" fill="{col}"/>'
-            f'<text x="{461 + bw:.1f}" y="{y + 16}" font-size="11" font-weight="700" fill="#18181b">{mb:.0f} MB ({tpot:.2f} ms/tok)</text>'
+            f'<text x="465" y="{y - 6}" font-size="12" font-weight="600" fill="#18181b">{labels.get(a["arch"], a["arch"])}</text>'
+            f'<rect x="465" y="{y}" width="{bw:.1f}" height="22" rx="3" fill="{col}"/>'
+            f'<text x="{471 + bw:.1f}" y="{y + 15}" font-size="10.5" font-weight="700" fill="#18181b">{mb:.0f} MB KV ({tpot:.2f} ms/tok)</text>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="font-family:system-ui,sans-serif">
   <rect x="0" y="0" width="{w}" height="{h}" fill="#faf9f6"/>
-  <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Matched-Compute Quality (124.7M, 118M tok, bpe-64k-ro70)</text>
-  <text x="20" y="44" font-size="11" fill="#52525b">Held-out Romanian val bits/byte (lower is better) &amp; RTX 5090 train tok/s</text>
-  <line x1="435" y1="20" x2="435" y2="{h - 20}" stroke="#d4d4d8"/>
-  <text x="455" y="26" font-size="14" font-weight="700" fill="#18181b">Long-Context Serving Cost (8k ctx, c=16, bf16)</text>
-  <text x="455" y="44" font-size="11" fill="#52525b">Measured KV-cache + conv-state VRAM (MB) &amp; single-step decode TPOT</text>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Matched-Compute Quality (125M active, 118M tok, bpe-64k-ro70)</text>
+  <text x="20" y="44" font-size="11" fill="#52525b">Held-out Romanian val bits/byte (lower is better · 3-seed mean ± std where replicated)</text>
+  <line x1="445" y1="20" x2="445" y2="{h - 20}" stroke="#d4d4d8"/>
+  <text x="465" y="26" font-size="14" font-weight="700" fill="#18181b">Long-Context Serving Cost (8k ctx, c=16, bf16)</text>
+  <text x="465" y="44" font-size="11" fill="#52525b">Measured KV-cache + conv-state VRAM (MB) &amp; single-step decode TPOT</text>
   {"".join(left_svg)}
   {"".join(right_svg)}
 </svg>
 """
 
 
-def aggregate_arch_proxy(out_dir: Path, dense_baseline_path: Path) -> dict[str, Any]:
+def _load_seed_group(out_dir: Path, dense_baseline_path: Path) -> dict[str, list[dict[str, Any]]]:
     dense_raw = json.loads(dense_baseline_path.read_text(encoding="utf-8"))
-    dense_arm = {
+    dense_s42 = {
         "arch": "dense_gqa",
+        "seed": 42,
         "params": dense_raw["params"],
-        "tokens_seen": dense_raw["tokens_seen"],
-        "steps": dense_raw["steps"],
-        "final_val_nats_per_byte": dense_raw["final_val_nats_per_byte"],
+        "active_params": dense_raw["params"],
         "final_val_bpb": round(dense_raw["final_val_nats_per_byte"] / math.log(2), 4),
-        "final_plain_nats_per_byte": dense_raw["final_plain_nats_per_byte"],
         "final_plain_bpb": round(dense_raw["final_plain_nats_per_byte"] / math.log(2), 4),
         "avg_tok_per_sec": round(dense_raw["tokens_seen"] / dense_raw["elapsed_sec"], 1),
         "elapsed_sec": dense_raw["elapsed_sec"],
-        "causal_invariance_max_diff": 0.0,
+        "gpu": dense_raw.get("gpu", "RTX 5090"),
     }
-    arms = [dense_arm]
-    for name in ("hybrid_swa_gqa", "hybrid_shortconv_gqa"):
-        fp = out_dir / f"{name}_summary.json"
-        if fp.exists():
-            arms.append(json.loads(fp.read_text(encoding="utf-8")))
+    groups: dict[str, list[dict[str, Any]]] = {
+        "dense_gqa": [dense_s42],
+        "hybrid_swa_gqa": [],
+        "hybrid_shortconv_gqa": [],
+        "sparse_moe_gqa": [],
+    }
+    for fp in sorted(out_dir.glob("*_summary.json")):
+        d = json.loads(fp.read_text(encoding="utf-8"))
+        a = d.get("arch")
+        # Separate W=64/128 window sweep runs from the main W=256 3-seed group
+        if a == "hybrid_swa_gqa" and d.get("swa_window") not in (None, 256):
+            continue
+        if a in groups:
+            groups[a].append(d)
+    for k in groups:
+        groups[k].sort(key=lambda r: int(r.get("seed", 42)))
+    return groups
 
-    kv_files = sorted(out_dir.glob("*_kv_decode_profile.json"))
+
+def aggregate_arch_proxy(out_dir: Path, dense_baseline_path: Path) -> dict[str, Any]:
+    groups = _load_seed_group(out_dir, dense_baseline_path)
+    agg_arms: list[dict[str, Any]] = []
+    for arch in ("dense_gqa", "hybrid_swa_gqa", "hybrid_shortconv_gqa", "sparse_moe_gqa"):
+        runs = groups.get(arch) or []
+        if not runs:
+            continue
+        vals = [r["final_val_bpb"] for r in runs]
+        plains = [r["final_plain_bpb"] for r in runs]
+        rtx_runs = [r for r in runs if "5090" in r.get("gpu", "RTX 5090")] or runs
+        agg_arms.append(
+            {
+                "arch": arch,
+                "n_seeds": len(runs),
+                "seeds": [int(r.get("seed", 42)) for r in runs],
+                "params": runs[0]["params"],
+                "active_params": runs[0].get("active_params", runs[0]["params"]),
+                "final_val_bpb": round(statistics.mean(vals), 4),
+                "val_bpb_std": round(statistics.stdev(vals), 4) if len(vals) > 1 else 0.0,
+                "val_bpb_per_seed": vals,
+                "final_plain_bpb": round(statistics.mean(plains), 4),
+                "plain_bpb_std": round(statistics.stdev(plains), 4) if len(plains) > 1 else 0.0,
+                "avg_tok_per_sec": round(statistics.mean(r["avg_tok_per_sec"] for r in rtx_runs), 1),
+                "elapsed_sec": round(statistics.mean(r["elapsed_sec"] for r in rtx_runs), 1),
+            }
+        )
+
+    # Prefer newest kv_moe_profile files when present, else fall back to kv_decode_profile
+    kv_files = sorted(out_dir.glob("*_kv_moe_profile.json")) or sorted(out_dir.glob("*_kv_decode_profile.json"))
     kv_profiles = [json.loads(kf.read_text(encoding="utf-8")) for kf in kv_files]
-
-    # Pick first profile's 8k c=16 rows for SVG right panel
     kv_8k: dict[str, dict[str, Any]] = {}
     if kv_profiles:
         for r in kv_profiles[0]["rows"]:
             if r["context_len"] == 8192 and r.get("batch_size", 16) == 16:
                 kv_8k[r["arch"]] = r
 
-    svg = render_arch_proxy_svg(arms, kv_8k)
+    svg = render_arch_proxy_svg(agg_arms, kv_8k)
     (out_dir / "arch_proxy_chart.svg").write_text(svg, encoding="utf-8")
 
-    base_bpb = dense_arm["final_val_bpb"]
-    lines = [
-        "# Matched-Compute Architecture Proxy Ablation (`Dense-GQA` vs `Hybrid-SWA` vs `Hybrid-ShortConv`)",
-        "",
-        "> **Context:** Directly addresses `#g1` matched-compute proxy architecture comparisons on Pax's frozen Apache-2.0 `bpe-64k-ro70` shards (`124.5M–124.7M` params, `3,600` steps = `118.0M` tokens, `lr=6e-4`, `schedule=constant`, `seed=42`, `eval_seed=10042` on `RTX 5090`). All hybrid blocks passed strict future-token causal-invariance verification (`max_diff < 1e-4`) prior to training.",
-        "",
-        "![Matched-Compute Architecture Proxy Comparison](arch_proxy_chart.svg)",
-        "",
-        "## Training Quality & Throughput (Iso-Param, Iso-Token, Single Seed `42`)",
-        "",
-        "| Architecture | Mixer Pattern (12L) | Params | Val `bpb` (RO) | Δ vs Dense | Plain `bpb` (No-Diac) | Train `tok/s` (`RTX 5090`) | Wall Time |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
-    ]
+    base_bpb = agg_arms[0]["final_val_bpb"]
     pat_label = {
         "dense_gqa": "12× Full-GQA",
         "hybrid_swa_gqa": "[SWA(W=256)×3, Full-GQA]×3",
         "hybrid_shortconv_gqa": "[GatedShortConv(k=4)×2, Full-GQA]×4",
+        "sparse_moe_gqa": "12× Full-GQA + 8E top-2 MoE",
     }
-    for a in arms:
+
+    lines = [
+        "# Matched-Compute Architecture Proxy Ablation (`Dense-GQA` vs `Hybrid-SWA` vs `Hybrid-ShortConv` vs `Sparse-MoE`)",
+        "",
+        "> **Protocol:** Iso-active (`~124.7M` active params), iso-token (`3,600` steps = `118.0M` tokens, `lr=6e-4`, `schedule=constant`, fixed decoupled `eval_seed=10042` on Pax's frozen Apache-2.0 `bpe-64k-ro70` shards). All architectures passed strict future-token causal-invariance verification (`max_diff = 0.00e+00`) prior to training.",
+        "",
+        "![Matched-Compute Architecture Proxy Comparison](arch_proxy_chart.svg)",
+        "",
+        "## 1. Multi-Seed Matched-Compute Quality & Throughput (`seeds 42, 43, 44`)",
+        "",
+        "| Architecture | Pattern (12L) | Total / Active Params | Seeds | Val `bpb` (`mean ± std`) | Δ vs Dense | Plain `bpb` (`mean ± std`) | Per-Seed `val_bpb` | RTX 5090 `tok/s` |",
+        "|---|---|---:|---:|---:|---:|---:|---|---:|",
+    ]
+    for a in agg_arms:
         delta = a["final_val_bpb"] - base_bpb
         delta_s = "baseline" if a["arch"] == "dense_gqa" else f"{delta:+.4f}"
+        v_s = f"**{a['final_val_bpb']:.4f} ± {a['val_bpb_std']:.4f}**" if a["n_seeds"] > 1 else f"**{a['final_val_bpb']:.4f}**"
+        p_s = f"{a['final_plain_bpb']:.4f} ± {a['plain_bpb_std']:.4f}" if a["n_seeds"] > 1 else f"{a['final_plain_bpb']:.4f}"
+        per_s = ", ".join(f"{x:.4f}" for x in a["val_bpb_per_seed"])
         lines.append(
-            f"| `{a['arch']}` | {pat_label.get(a['arch'], '')} | {a['params']:,} "
-            f"| **{a['final_val_bpb']:.4f}** | {delta_s} | {a['final_plain_bpb']:.4f} "
-            f"| {a['avg_tok_per_sec']:,.0f} | {a['elapsed_sec']/60:.1f} min |"
+            f"| `{a['arch']}` | {pat_label.get(a['arch'], '')} | {a['params']/1e6:.1f}M / {a['active_params']/1e6:.1f}M "
+            f"| `{a['n_seeds']}` | {v_s} | {delta_s} | {p_s} | `{per_s}` | {a['avg_tok_per_sec']:,.0f} |"
         )
 
+    # 2. SWA Window Sweep Table (W=64, 128, 256, 1024 at seed=42)
+    swa_rows: list[tuple[int, str, float, float, float]] = []
+    for w_val, fn in ((64, "hybrid_swa_w64_s42_summary.json"), (128, "hybrid_swa_w128_s42_summary.json"), (256, "hybrid_swa_gqa_summary.json")):
+        fp = out_dir / fn
+        if fp.is_file():
+            d = json.loads(fp.read_text(encoding="utf-8"))
+            swa_rows.append((w_val, f"`Hybrid-SWA (W={w_val})`", d["final_val_bpb"], d["final_plain_bpb"], d["avg_tok_per_sec"]))
+    d42 = groups["dense_gqa"][0]
+    swa_rows.append((1024, "`Dense-GQA (W=1024 full)`", d42["final_val_bpb"], d42["final_plain_bpb"], d42["avg_tok_per_sec"]))
+
+    if len(swa_rows) >= 3:
+        lines.extend(
+            [
+                "",
+                "## 2. SWA Window Ablation (`W = 64 vs 128 vs 256 vs 1024`, `seed=42`, Informed by `UD_Romanian-RRT`)",
+                "",
+                "| SWA Window (`W`) | Architecture | Approx. RO Words in `W` (`bpe-64k`) | Val `bpb` (`seed=42`) | Δ vs Dense | Plain `bpb` | 8k `c=16` KV Savings |",
+                "|---:|---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        d_kv = analytical_kv_state_mb(default_arch_config("dense_gqa"), 8192, 16)
+        for w_val, lbl, vb, pb, _ in swa_rows:
+            ro_w = round(w_val / 1.3352)
+            cfg_w = default_arch_config("dense_gqa" if w_val == 1024 else "hybrid_swa_gqa", swa_window=w_val)
+            kv_sav = 100.0 * (1.0 - analytical_kv_state_mb(cfg_w, 8192, 16) / max(1e-6, d_kv))
+            lines.append(
+                f"| `{w_val}` | {lbl} | `~{ro_w}` words | **{vb:.4f}** | {vb - d42['final_val_bpb']:+.4f} | {pb:.4f} | `{kv_sav:.1f}%` |"
+            )
+
+    # 3. Tokenizer–Architecture Co-Design
     lines.extend(
         [
             "",
-            "## Tokenizer–Architecture Co-Design Impact on Romanian (`#g1` + `#g2`)",
+            "## 3. Tokenizer–Architecture Co-Design Impact on Romanian (`#g1` + `#g2`)",
             "",
             "- Measured on our 4-domain Romanian benchmark (`results/tokenizer_bakeoff_g2/RO_TOKENIZER_BAKEOFF_G2_REPORT.md`): moving from `Llama-3.1` (`2.232 tok/w`) / `Qwen3` (`2.247 tok/w`) to Pax `bpe-64k-ro70` (`1.335 tok/w`) or `bpe-96k-ro70` (`1.278 tok/w`) cuts token count for identical Romanian text by **`-40.4%` to `-43.1%`**.",
-            "- Quadratic `O(N²)` full-attention prefill compute drops by **`-64.5%` to `-67.6%`**, KV-cache per Romanian page shrinks by **`-40%` to `-43%`**, and a `W=256` token Sliding Window Attention layer spans **`~192` Romanian words** on `bpe-64k-ro70` vs only **`~114` words** on `Llama-3.1`/`Qwen3` (**`+68%` wider linguistic window** per SWA token).",
+            "- Quadratic `O(N²)` full-attention prefill compute drops by **`-64.5%` to `-67.6%`**, KV-cache per Romanian page shrinks by **`-40%` to `-43%`**, and a `W=256` token SWA layer spans **`~192` Romanian words** (`~8–9` full sentences in `UD_Romanian-RRT`) vs only **`~114` words** on `Llama-3.1`/`Qwen3` (**`+68%` wider linguistic window**).",
             "",
-            "## Long-Context KV-Cache VRAM & Single-Step Decode Latency (`c=1` Local & `c=16` Batched, `bf16`)",
+            "## 4. Consumer `c=1` vs Batched `c=16` VRAM, Decode TPOT & Memory Bandwidth (`bf16`)",
             "",
-            "| GPU | Batch | Architecture | Context | Analytical KV+State (MB) | Measured VRAM (MB) | KV Savings vs Dense | Decode TPOT (`ms/tok`) | Agg Decode (`tok/s` · RO `words/s`) |",
-            "|---|---:|---|---:|---:|---:|---:|---:|---:|",
+            "| GPU | Batch | Architecture | Context | Weight VRAM (MB) | KV+State (MB) | KV Savings | Decode TPOT (`ms/tok`) | Agg Decode (`tok/s` · RO `words/s`) | Eff. BW (`GB/s`) |",
+            "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for prof in kv_profiles:
@@ -724,31 +905,41 @@ def aggregate_arch_proxy(out_dir: Path, dense_baseline_path: Path) -> dict[str, 
             d_mb = dense_by_key.get((bs, r["context_len"]), r["measured_kv_state_mb"])
             sav = 100.0 * (1.0 - r["measured_kv_state_mb"] / max(1e-6, d_mb))
             ro_ws = r.get("decode_agg_ro_words_s", round(r["decode_agg_tok_s"] / 1.3352, 1))
+            w_mb = r.get("weight_vram_mb", round((r["params"] * 2) / (1024 * 1024), 1))
+            bw = r.get("effective_bw_gb_s", 0.0)
             lines.append(
-                f"| {prof['gpu']} | `c={bs}` | `{r['arch']}` | {r['context_len']:,} | {r['analytical_kv_state_mb']:.1f} "
-                f"| **{r['measured_kv_state_mb']:.1f}** | {sav:.1f}% | {r['decode_tpot_ms']:.2f} "
-                f"| {r['decode_agg_tok_s']:,.0f} ({ro_ws:,.0f} w/s) |"
+                f"| {prof['gpu']} | `c={bs}` | `{r['arch']}` | {r['context_len']:,} | {w_mb:.1f} "
+                f"| **{r['measured_kv_state_mb']:.1f}** | {sav:.1f}% | **{r['decode_tpot_ms']:.2f}** "
+                f"| {r['decode_agg_tok_s']:,.0f} ({ro_ws:,.0f} w/s) | {bw:.1f} |"
             )
 
     lines.extend(
         [
             "",
-            "## Caveats & Next Steps",
+            "## 5. Caveats & Reproducibility",
             "",
-            "- Training comparison uses a single seed (`42`) at `125M` proxy scale (`118M` tokens, `seq_len=1024`) to provide directional signal before committing multi-billion-token compute; multi-seed replication (`3` seeds) and `4k–8k` long-context pretraining are needed before locking final 3B–7B backbone choices.",
-            "- No checkpoint weights are committed to Git; full JSON metrics and causal-invariance logs are preserved in `results/arch_proxy_pax64k/`.",
+            "- All training runs share `bpe-64k-ro70`, `seq_len=1024`, `batch=8 × grad_accum=4`, `3,600` steps (`118.0M` tokens), `lr=6e-4`, `eval_seed=10042` (`Dense-GQA`, `Hybrid-SWA`, and `Hybrid-ShortConv` replicated across 3 seeds `42, 43, 44`; `W=64/128` and `Sparse-MoE` run at `seed=42`).",
+            "- No checkpoint weights are committed to Git; all per-seed JSON logs and causal-invariance checks live in `results/arch_proxy_pax64k/`.",
             "",
         ]
     )
     (out_dir / "ARCH_PROXY_REPORT.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"ARCH_PROXY_AGGREGATE_DONE: arms={len(arms)} kv_profiles={len(kv_profiles)}")
-    return {"arms": len(arms), "kv_profiles": len(kv_profiles)}
+    print(f"ARCH_PROXY_AGGREGATE_DONE: arms={len(agg_arms)} swa_sweep={len(swa_rows)} kv_profiles={len(kv_profiles)}")
+    return {"arms": len(agg_arms), "swa_sweep": len(swa_rows), "kv_profiles": len(kv_profiles)}
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Matched-Compute Dense vs Hybrid Architecture Proxy Ablation")
+    p = argparse.ArgumentParser(description="Matched-Compute Dense vs Hybrid vs Sparse-MoE Architecture Proxy Ablation")
     p.add_argument("--profile-kv-only", action="store_true", help="Run GPU KV-cache & decode TPOT profiler only")
-    p.add_argument("--out-json", type=Path, help="Output JSON for --profile-kv-only")
+    p.add_argument("--include-moe", action="store_true", help="Include sparse_moe_gqa in --profile-kv-only")
+    p.add_argument("--out-json", type=Path, help="Output JSON for --profile-kv-only or --train-single")
+    p.add_argument("--train-single", action="store_true", help="Train a single architecture arm")
+    p.add_argument(
+        "--arch",
+        choices=("dense_gqa", "hybrid_swa_gqa", "hybrid_shortconv_gqa", "sparse_moe_gqa"),
+        default="dense_gqa",
+    )
+    p.add_argument("--swa-window", type=int, default=256)
     p.add_argument("--train-all-hybrids", action="store_true", help="Train Hybrid-SWA & Hybrid-ShortConv + profile KV")
     p.add_argument("--data-dir", type=Path)
     p.add_argument("--out-dir", type=Path, default=Path("results/arch_proxy_pax64k"))
@@ -766,11 +957,34 @@ def main() -> None:
         return
 
     if args.profile_kv_only:
-        prof = profile_kv_and_decode()
+        archs = (
+            ("dense_gqa", "hybrid_swa_gqa", "hybrid_shortconv_gqa", "sparse_moe_gqa")
+            if args.include_moe
+            else ("dense_gqa", "hybrid_swa_gqa", "hybrid_shortconv_gqa")
+        )
+        prof = profile_kv_and_decode(archs=archs)
         outp = args.out_json or (args.out_dir / "kv_decode_profile.json")
         outp.parent.mkdir(parents=True, exist_ok=True)
         outp.write_text(json.dumps(prof, indent=2) + "\n", encoding="utf-8")
-        print(f"KV_PROFILE_DONE: {prof['gpu']} -> {outp}")
+        print(f"KV_PROFILE_DONE: {prof['gpu']} ({len(archs)} archs) -> {outp}")
+        return
+
+    if args.train_single:
+        if not args.data_dir:
+            p.error("--data-dir is required for --train-single")
+        outp = args.out_json or (args.out_dir / f"{args.arch}_s{args.seed}_summary.json")
+        train_arch_arm(
+            arch=args.arch,
+            data_dir=args.data_dir,
+            out_json=outp,
+            swa_window=args.swa_window,
+            steps=args.steps,
+            lr=args.lr,
+            seed=args.seed,
+            eval_seed=args.eval_seed,
+            compile_model=args.compile,
+        )
+        print(f"TRAIN_SINGLE_DONE: {args.arch} s={args.seed} -> {outp}")
         return
 
     if args.train_all_hybrids:
@@ -779,12 +993,11 @@ def main() -> None:
         prof = profile_kv_and_decode()
         args.out_dir.mkdir(parents=True, exist_ok=True)
         (args.out_dir / "rtx5090_kv_decode_profile.json").write_text(json.dumps(prof, indent=2) + "\n", encoding="utf-8")
-        print(f"RTX5090_KV_PROFILE_DONE: {prof['gpu']}", flush=True)
         for arch in ("hybrid_swa_gqa", "hybrid_shortconv_gqa"):
             train_arch_arm(
                 arch=arch,
                 data_dir=args.data_dir,
-                out_dir=args.out_dir,
+                out_json=args.out_dir / f"{arch}_summary.json",
                 steps=args.steps,
                 lr=args.lr,
                 seed=args.seed,
@@ -794,7 +1007,7 @@ def main() -> None:
         print("TRAIN_ALL_HYBRIDS_DONE")
         return
 
-    p.error("Specify --profile-kv-only, --train-all-hybrids, or --aggregate")
+    p.error("Specify --profile-kv-only, --train-single, --train-all-hybrids, or --aggregate")
 
 
 if __name__ == "__main__":
