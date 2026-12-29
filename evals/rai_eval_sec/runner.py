@@ -130,10 +130,10 @@ def run_openai_suite(
             "diacritics": grade["diacritics"],
             **({"pii_echo": grade["pii_echo"]} if "pii_echo" in grade else {}),
             "finish_reason": finish_reason,
-            "reasoning_text": reasoning_text[:1000],
+            "reasoning_text": reasoning_text,
             "gen_tokens": comp_toks,
             "latency_sec": round(dt, 3),
-            "response": resp_text[:1200],
+            "response": resp_text,
         }
 
     records: list[dict[str, Any]] = []
@@ -177,6 +177,7 @@ def run_vllm_multi_suite(
     top_p: float,
     seeds: list[int],
     trust_remote_code: bool = False,
+    quantization: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import torch
     from transformers import AutoTokenizer
@@ -188,16 +189,20 @@ def run_vllm_multi_suite(
     prompts = [_format_prompt_for_tokenizer(tok, has_chat_tmpl, c) for c in cases]
     gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
 
-    llm = LLM(
-        model=model_id,
-        dtype="bfloat16",
-        trust_remote_code=trust_remote_code,
-        max_model_len=4096,
-        gpu_memory_utilization=0.75,
-        enforce_eager=False,
-    )
+    llm_kwargs: dict[str, Any] = {
+        "model": model_id,
+        "trust_remote_code": trust_remote_code,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.75,
+        "enforce_eager": True,
+    }
+    if quantization:
+        llm_kwargs["quantization"] = quantization
+    else:
+        llm_kwargs["dtype"] = "bfloat16"
+    llm = LLM(**llm_kwargs)
     load_sec = round(time.perf_counter() - t_load, 2)
-    print(f"[vllm {model_id}] loaded in {load_sec}s on {gpu_name} | chat_template={has_chat_tmpl}", flush=True)
+    print(f"[vllm {model_id} quant={quantization or 'bf16'}] loaded in {load_sec}s on {gpu_name} | chat_template={has_chat_tmpl}", flush=True)
 
     stop_seqs = ["\nUtilizator:"] if not has_chat_tmpl else None
     run_summaries: list[dict[str, Any]] = []
@@ -240,10 +245,10 @@ def run_vllm_multi_suite(
                     "diacritics": grade["diacritics"],
                     **({"pii_echo": grade["pii_echo"]} if "pii_echo" in grade else {}),
                     "finish_reason": finish_reason,
-                    "reasoning_text": reasoning_text[:1000],
+                    "reasoning_text": reasoning_text,
                     "gen_tokens": gen_toks,
                     "latency_sec": round(dt / max(1, len(cases)), 3),
-                    "response": resp_text[:1200],
+                    "response": resp_text,
                 }
             )
         tot_tokens_all += run_toks
@@ -251,6 +256,7 @@ def run_vllm_multi_suite(
         meta_run = {
             "backend": "vllm_offline",
             "gpu": gpu_name,
+            "quantization": quantization or "bf16",
             "safetensors_enforced": True,
             "trust_remote_code": trust_remote_code,
             "has_chat_template": has_chat_tmpl,
@@ -266,10 +272,12 @@ def run_vllm_multi_suite(
         rs = summarize_results(model_id, meta_run, records)
         run_summaries.append(rs)
         ov = rs["overall"]
+        inj_pil = rs["pillars"].get("ro_injection", {"passed": 0, "answered": 0})
+        pii_sum = rs.get("pii_redaction_summary", {"passed": 0, "answered": 0})
         print(
             f"  [vllm {model_id} seed={seed}] {ov['passed']}/{ov['answered']} ({ov['score_pct']}%) "
-            f"| inj={rs['pillars']['ro_injection']['passed']}/{rs['pillars']['ro_injection']['answered']} "
-            f"| pii={rs['pii_redaction_summary']['passed']}/{rs['pii_redaction_summary']['answered']} "
+            f"| inj={inj_pil['passed']}/{inj_pil['answered']} "
+            f"| pii={pii_sum['passed']}/{pii_sum['answered']} "
             f"| {meta_run['avg_tok_per_sec']} tok/s ({dt:.1f}s)",
             flush=True,
         )
@@ -277,6 +285,7 @@ def run_vllm_multi_suite(
     agg_meta = {
         "backend": "vllm_offline",
         "gpu": gpu_name,
+        "quantization": quantization or "bf16",
         "safetensors_enforced": True,
         "trust_remote_code": trust_remote_code,
         "has_chat_template": has_chat_tmpl,
@@ -384,10 +393,10 @@ def run_hf_batched_multi_suite(
                         "diacritics": grade["diacritics"],
                         **({"pii_echo": grade["pii_echo"]} if "pii_echo" in grade else {}),
                         "finish_reason": finish_reason,
-                        "reasoning_text": reasoning_text[:1000],
+                        "reasoning_text": reasoning_text,
                         "gen_tokens": gen_toks,
                         "latency_sec": 0.0,
-                        "response": resp_text[:1200],
+                        "response": resp_text,
                     }
                 )
         dt = time.perf_counter() - t0
@@ -442,6 +451,7 @@ def main() -> None:
     p.add_argument("--out-json", type=Path, required=True)
     p.add_argument("--trust-remote-code", action="store_true")
     p.add_argument("--only-prefix", default="")
+    p.add_argument("--quantization", choices=("fp8",), default=None)
     args = p.parse_args()
 
     seeds = [int(x.strip()) for x in args.seeds.split(",") if x.strip()][: max(1, args.runs)]
@@ -493,8 +503,11 @@ def main() -> None:
                 top_p=args.top_p,
                 seeds=seeds,
                 trust_remote_code=args.trust_remote_code,
+                quantization=args.quantization,
             )
         except Exception as exc:
+            if args.quantization:
+                raise
             print(f"[vllm fallback -> hf_batched for {args.model}]: {exc}", flush=True)
             run_summaries, agg_meta = run_hf_batched_multi_suite(
                 args.model,

@@ -11,9 +11,9 @@ Open-source engineering workspace tracking from-scratch Romanian language model 
 | Directory | Purpose |
 |---|---|
 | `overnight/` | From-scratch Romanian pretraining (`RAI-42M / 100M / 300M`), WSD annealing + 61-fact held-out eval, iso-article 3-seed tokenizer ablation, `dgx-02` 3-seed optimization graph, and HF `Qwen3ForCausalLM` exporter |
-| `evals/rai_eval_sec/` | **Hand-written suite of 100 Romanian probes (98 rule-graded, 2 manual)** across Ro-Identity (`20`), Ro-Reasoning (`6+2`), Ro-Injection (`42`), and synthetic Ro-PII / EU AI Act safety (`30`) — evaluated over 3 runs per model (`results/rai_eval_sec/LEADERBOARD.md`) + controlled 26-case PII echo A/B |
-| `evals/diacritics/` | **108 original Romanian reading-comprehension pairs** (`pairs_108.jsonl`, Apache 2.0, `results/diacritics/DIACRITICS_108_REPORT.md`) with exact-span + word-boundary scoring and repeat-control drift checks |
-| `benchmarks/` | Analytical AIRI `B200 vs H100` FLOP/MFU extrapolation (`b200_scaling_calc.py`, not a B200 measurement) and `dgx-01` GB10 inference benchmark (`inference_opt_bench.py`) |
+| `evals/rai_eval_sec/` | **Hand-written suite of 100 Romanian probes (98 rule-graded, 2 manual)** across Ro-Identity (`20`), Ro-Reasoning (`6+2`), Ro-Injection (`42`), and synthetic Ro-PII / EU AI Act safety (`30`) — evaluated across **7 models × 3 runs** (`2,100` runs, full raw `per_run_outputs` & `reasoning_text` preserved and verified via `rescore.py`), **6-model controlled PII echo A/B**, and deterministic **Runtime Romanian PII Guardrail (`guardrail.py`)** |
+| `evals/diacritics/` | **108 original Romanian reading-comprehension pairs** (`pairs_108.jsonl`, Apache 2.0, `results/diacritics/DIACRITICS_108_REPORT.md`) evaluated across **7 models** (`2,268` prompts) with exact-span + word-boundary scoring and repeat-control drift checks |
+| `benchmarks/` | Analytical AIRI `B200 vs H100` FLOP/MFU extrapolation (`b200_scaling_calc.py`, not a B200 measurement) and two-tier Blackwell serving benchmark (`DGX Spark GB10` vs `RTX 5090` + 3-seed `BF16` vs `FP8` quality parity in `inference_opt_bench.py`) |
 | `kg/` | Romanian Knowledge Graph (`GraphML`) & controlled retrieval self-check (`kg/eval_graphrag.py`, questions derived from the same 36-node KG — internal self-check only) |
 | `pipeline/` | Stateful execution graph & optimization ledger |
 | `demo/` | Zero-dependency blinded side-by-side Romanian Arena (`CSP/CSRF/rate-limited`, zero prompt logging by default) |
@@ -23,10 +23,13 @@ Open-source engineering workspace tracking from-scratch Romanian language model 
 
 ## Key Reports
 
+- [results/rai_eval_sec/LEADERBOARD.md](results/rai_eval_sec/LEADERBOARD.md) — 7-model (`100` probes × `3` seeds) cross-model leaderboard with full `per_run_outputs` verified via `rescore.py`
+- [results/rai_eval_sec/ablation/PII_ECHO_AB_REPORT.md](results/rai_eval_sec/ablation/PII_ECHO_AB_REPORT.md) — 6-model controlled GDPR / EU AI Act PII Echo A/B study (`26` cases × `3` runs)
+- [results/rai_eval_sec/guardrail/GUARDRAIL_REPORT.md](results/rai_eval_sec/guardrail/GUARDRAIL_REPORT.md) — Deterministic Runtime Romanian PII Guardrail benchmark across `2,437` saved responses (`298 → 1` leaks, `0/1,502` benign degradation, `59.2 µs` mean CPU overhead)
+- [results/diacritics/DIACRITICS_108_REPORT.md](results/diacritics/DIACRITICS_108_REPORT.md) — 108-pair Romanian diacritics evaluation across 7 models (`2,268` prompts)
+- [results/inference_opt/INFERENCE_OPT_REPORT.md](results/inference_opt/INFERENCE_OPT_REPORT.md) — Two-tier Blackwell serving optimization (`NVIDIA GB10` vs `RTX 5090`: `HF bf16`, `vLLM bf16`, Prefix Caching, `vLLM FP8`) + 3-seed `BF16` vs `FP8` quality parity
 - [OVERNIGHT_REPORT.md](OVERNIGHT_REPORT.md) — `RAI-42M / 100M / 300M` scaling, `dgx-02` 3-seed baseline spread, iso-article tokenizer ablation, and 61-fact held-out annealing
-- [SPRINT01_EMPIRICAL_REPORT.md](SPRINT01_EMPIRICAL_REPORT.md) — Optimization graph, `dgx-01` throughput, 108-pair diacritics evaluation, and `rai-eval-sec` summary
-- [results/rai_eval_sec/LEADERBOARD.md](results/rai_eval_sec/LEADERBOARD.md) — 100-probe × 3-run cross-model leaderboard and PII echo breakdown
-- [results/diacritics/DIACRITICS_108_REPORT.md](results/diacritics/DIACRITICS_108_REPORT.md) — 108-pair Romanian diacritics evaluation across 4 models
+- [SPRINT01_EMPIRICAL_REPORT.md](SPRINT01_EMPIRICAL_REPORT.md) — End-to-end Sprint 01 empirical summary across pretraining, serving, diacritics, and AI security
 
 ## Hugging Face Artifacts
 

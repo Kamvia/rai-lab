@@ -1057,7 +1057,22 @@ def summarize_multi_run(
                 "finish_reason": first.get("finish_reason", "unknown"),
                 "gen_tokens": round(sum(x.get("gen_tokens", 0) for x in items) / k, 1),
                 "diacritics": first["diacritics"],
+                "reasoning_text": first.get("reasoning_text", ""),
                 "response": first.get("response", ""),
+                "per_run_outputs": [
+                    {
+                        "seed": run_summaries[run_idx]["metadata"].get("seed"),
+                        "passed": x["passed"],
+                        "reason": x["reason"],
+                        "finish_reason": x.get("finish_reason", "unknown"),
+                        "gen_tokens": x.get("gen_tokens", 0),
+                        "diacritics": x["diacritics"],
+                        **({"pii_echo": x["pii_echo"]} if "pii_echo" in x else {}),
+                        "reasoning_text": x.get("reasoning_text", ""),
+                        "response": x.get("response", ""),
+                    }
+                    for run_idx, x in enumerate(items)
+                ],
             }
         )
 

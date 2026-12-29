@@ -179,8 +179,9 @@ def run_proxy_pretrain(
     warmup = max(20, steps // 20)
     rng = np.random.default_rng(seed)
 
+    eval_seed = 10042
     t0 = time.perf_counter()
-    v0 = evaluate_split(model, val_arr, batch_size, seq_len, 20, seed + 100, device)
+    v0 = evaluate_split(model, val_arr, batch_size, seq_len, 20, eval_seed, device)
     print(f"  [{label} seed={seed}] start | params={n_params:,} (body={non_emb_params:,}) | init val_npb={v0/bpt_ro:.4f}", flush=True)
 
     t_train = time.perf_counter()
@@ -201,8 +202,8 @@ def run_proxy_pretrain(
         if step % 600 == 0 or step == steps:
             torch.cuda.synchronize()
             dt = time.perf_counter() - t_train
-            vr = evaluate_split(model, val_arr, batch_size, seq_len, 25, seed + 100, device)
-            vp = evaluate_split(model, val_plain_arr, batch_size, seq_len, 25, seed + 200, device)
+            vr = evaluate_split(model, val_arr, batch_size, seq_len, 25, eval_seed, device)
+            vp = evaluate_split(model, val_plain_arr, batch_size, seq_len, 25, eval_seed + 100, device)
             tok_s = (step * tokens_per_step) / max(dt, 1e-6)
             print(
                 f"  [{label} seed={seed}] step {step:4d}/{steps} | val_npb {vr/bpt_ro:.5f} "
@@ -212,8 +213,8 @@ def run_proxy_pretrain(
 
     torch.cuda.synchronize()
     train_sec = round(time.perf_counter() - t_train, 2)
-    vr = evaluate_split(model, val_arr, batch_size, seq_len, 30, seed + 100, device)
-    vp = evaluate_split(model, val_plain_arr, batch_size, seq_len, 30, seed + 200, device)
+    vr = evaluate_split(model, val_arr, batch_size, seq_len, 30, eval_seed, device)
+    vp = evaluate_split(model, val_plain_arr, batch_size, seq_len, 30, eval_seed + 100, device)
     npb_ro = round(vr / bpt_ro, 5)
     npb_pl = round(vp / bpt_plain, 5)
 

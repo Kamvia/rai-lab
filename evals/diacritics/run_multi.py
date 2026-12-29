@@ -338,6 +338,7 @@ def run_vllm(
             trust_remote_code=False,
             max_model_len=4096,
             gpu_memory_utilization=0.75,
+            enforce_eager=True,
         )
         sp = SamplingParams(
             temperature=0.0,

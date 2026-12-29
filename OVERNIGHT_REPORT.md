@@ -69,6 +69,7 @@ Raw files committed: `results/overnight/dgx02_opt_graph/ledger.jsonl` (`8/8` tri
 | **Summary** | **Mean `0.71172`** (`min 0.70583` – `max 0.72342`) | **Mean `1.00998`** (`spread 0.01460`) | — | **`spread = 0.01759` · `2 × spread = 0.03518`** |
 
 > **Verdict (statistical gate):** Across `3` seeds, baseline `val_npb` spread is **`0.01759`** (`2 × spread = 0.03518`). **Every single iso-parameter `41.95M` trial below (`T2`, `T3`, `T4`, `T7`) differs from the 3-seed baseline mean by `<= 0.01144` — strictly inside `2 × spread`.** Consequently, **all four single-seed recipe claims (`WSD vs Cosine`, `LR 1.2e-3 vs 8e-4`, `QK-Norm vs none`, `ctx 1024 vs 2048`) are formally dropped as unvalidated at this scale.** Trials with larger parameter counts (`54.5M`, `56.4M`, `100.7M`) and token budgets (`131.1M` tok) are separated below and are **not** iso-parameter recipe wins.
+> **Validation-seed caveat:** These historical `dgx-02` and `tokenizer_ablation` runs drew `25 × 8 × 1024 = 204.8k` validation tokens using `seed + 100`, which mixes a small validation-subsample component into the reported seed spread. `train_rai100m.py` (`--eval-seed 10042`) and `tokenizer_ablation_rtx.py` now decouple validation sampling from `--seed` for all future runs.
 
 ### Iso-Parameter `41.95M` Trials (`81.92M` tokens, compared against 3-seed baseline mean `0.71172`, `2 × spread = 0.03518`)
 

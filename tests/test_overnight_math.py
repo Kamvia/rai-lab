@@ -49,6 +49,18 @@ class TestOvernightMath(unittest.TestCase):
         self.assertFalse(0.0040 > 2 * spread)
         self.assertTrue(0.0154 > 2 * spread)
 
+    def test_validation_seed_decoupled_from_training_seed(self) -> None:
+        import re
+
+        for rel in ("overnight/train_rai100m.py", "overnight/tokenizer_ablation_rtx.py"):
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("eval_seed", src, msg=f"{rel} must define a fixed eval_seed")
+            self.assertNotIn("args.seed +", src, msg=f"{rel} couples eval seed to training seed")
+            self.assertIsNone(
+                re.search(r"(?<!eval_)\bseed\s*\+\s*(?:100|200)\b", src),
+                msg=f"{rel} couples eval seed to training seed",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

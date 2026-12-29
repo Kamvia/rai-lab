@@ -294,6 +294,7 @@ def main() -> None:
     p.add_argument("--sample-interval", type=int, default=1000)
     p.add_argument("--compile", action="store_true")
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--eval-seed", type=int, default=10042, help="Fixed validation sampling seed independent of --seed")
     args = p.parse_args()
 
     manifest = json.loads((args.data_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -351,8 +352,8 @@ def main() -> None:
 
     def run_eval_and_log(step: int, lr_val: float, dt_window: float, window_tokens: int) -> None:
         nonlocal best_npb, best_step, best_sha
-        val_ro = evaluate_split(model, val_arr, args.batch_size, args.seq_len, args.eval_batches, args.seed + 100, device)
-        val_pl = evaluate_split(model, val_plain_arr, args.batch_size, args.seq_len, args.eval_batches, args.seed + 200, device)
+        val_ro = evaluate_split(model, val_arr, args.batch_size, args.seq_len, args.eval_batches, args.eval_seed, device)
+        val_pl = evaluate_split(model, val_plain_arr, args.batch_size, args.seq_len, args.eval_batches, args.eval_seed + 100, device)
         npb_ro = round(val_ro / bpt_ro, 5)
         npb_pl = round(val_pl / bpt_plain, 5)
         tok_s = round(window_tokens / max(dt_window, 1e-6), 1) if window_tokens else 0.0

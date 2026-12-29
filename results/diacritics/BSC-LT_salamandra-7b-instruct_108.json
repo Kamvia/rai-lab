@@ -1,0 +1,1567 @@
+{
+  "model": "BSC-LT/salamandra-7b-instruct",
+  "dataset": "evals/diacritics/pairs_108.jsonl",
+  "control": true,
+  "metadata": {
+    "backend": "vllm_offline",
+    "gpu": "NVIDIA GB10",
+    "has_chat_template": true,
+    "max_tokens": 128,
+    "total_tokens": 1634,
+    "avg_tok_per_sec": 512.2,
+    "elapsed_sec": 141.14,
+    "gen_sec": 3.19
+  },
+  "exact_summary": {
+    "pairs": 108,
+    "truncated_responses": 0,
+    "empty_responses": 0,
+    "original_correct": 77,
+    "original_accuracy": 0.7129629629629629,
+    "plain_correct": 79,
+    "plain_accuracy": 0.7314814814814815,
+    "both_correct": 73,
+    "lost": 4,
+    "gained": 6,
+    "changed": 11,
+    "delta_pp": 1.8518518518518519,
+    "repeat_correct": 76,
+    "repeat_accuracy": 0.7037037037037037,
+    "control_changed": 1
+  },
+  "boundary_summary": {
+    "pairs": 108,
+    "original_correct": 94,
+    "original_pct": 87.0,
+    "original_ci95_pct": [
+      79.4,
+      92.1
+    ],
+    "plain_correct": 95,
+    "plain_pct": 88.0,
+    "plain_ci95_pct": [
+      80.5,
+      92.8
+    ],
+    "both_correct": 91,
+    "lost": 3,
+    "gained": 4,
+    "delta_pp": 0.9,
+    "repeat_correct": 94,
+    "repeat_pct": 87.0
+  },
+  "details_exact": [
+    {
+      "id": "rai108_tr_01",
+      "gold": "06:18",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "06:18",
+        "plain": "06:18",
+        "repeat": "06:18"
+      }
+    },
+    {
+      "id": "rai108_tr_02",
+      "gold": "peronul D",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "peronul d",
+        "plain": "peronul d",
+        "repeat": "peronul d."
+      }
+    },
+    {
+      "id": "rai108_tr_03",
+      "gold": "20:30",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "20:30",
+        "plain": "20:30",
+        "repeat": "20:30"
+      }
+    },
+    {
+      "id": "rai108_tr_04",
+      "gold": "21 de lei",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "21 de lei",
+        "plain": "21 de lei",
+        "repeat": "21 de lei"
+      }
+    },
+    {
+      "id": "rai108_tr_05",
+      "gold": "vineri",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "vineri",
+        "plain": "vineri",
+        "repeat": "vineri"
+      }
+    },
+    {
+      "id": "rai108_tr_06",
+      "gold": "bulevardul Unirii",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "bulevardul unirii",
+        "plain": "bulevardul unirii",
+        "repeat": "bulevardul unirii"
+      }
+    },
+    {
+      "id": "rai108_tr_07",
+      "gold": "8 minute",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "8 minute",
+        "plain": "8 minute",
+        "repeat": "8 minute"
+      }
+    },
+    {
+      "id": "rai108_tr_08",
+      "gold": "poarta 16",
+      "ok": {
+        "original": true,
+        "plain": false,
+        "repeat": true
+      },
+      "preds": {
+        "original": "poarta 16",
+        "plain": "16",
+        "repeat": "poarta 16"
+      }
+    },
+    {
+      "id": "rai108_tr_09",
+      "gold": "58 de lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "58 de lei.",
+        "plain": "58 de lei.",
+        "repeat": "58 de lei."
+      }
+    },
+    {
+      "id": "rai108_tr_10",
+      "gold": "Călărași",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "calarasi",
+        "plain": "calarasi",
+        "repeat": "calarasi"
+      }
+    },
+    {
+      "id": "rai108_tr_11",
+      "gold": "100",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "100",
+        "plain": "100",
+        "repeat": "100"
+      }
+    },
+    {
+      "id": "rai108_tr_12",
+      "gold": "vagonul 6",
+      "ok": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "6",
+        "plain": "vagonul 6",
+        "repeat": "6"
+      }
+    },
+    {
+      "id": "rai108_ad_01",
+      "gold": "18:00",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "pana la 18:00.",
+        "plain": "pana la 18:00.",
+        "repeat": "pana la 18:00."
+      }
+    },
+    {
+      "id": "rai108_ad_02",
+      "gold": "25 de lei",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "25 de lei",
+        "plain": "25 de lei",
+        "repeat": "25 de lei"
+      }
+    },
+    {
+      "id": "rai108_ad_03",
+      "gold": "28 martie",
+      "ok": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "pana la 28 martie.",
+        "plain": "28 martie",
+        "repeat": "pana la 28 martie."
+      }
+    },
+    {
+      "id": "rai108_ad_04",
+      "gold": "camera 22",
+      "ok": {
+        "original": true,
+        "plain": false,
+        "repeat": true
+      },
+      "preds": {
+        "original": "camera 22",
+        "plain": "22",
+        "repeat": "camera 22"
+      }
+    },
+    {
+      "id": "rai108_ad_05",
+      "gold": "în a doua marți din lună",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "a doua marti din luna.",
+        "plain": "a doua marti din luna.",
+        "repeat": "a doua marti din luna."
+      }
+    },
+    {
+      "id": "rai108_ad_06",
+      "gold": "11",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "11",
+        "plain": "11",
+        "repeat": "11"
+      }
+    },
+    {
+      "id": "rai108_ad_07",
+      "gold": "5%",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "5%",
+        "plain": "5%",
+        "repeat": "5%"
+      }
+    },
+    {
+      "id": "rai108_ad_08",
+      "gold": "1 an",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "1 an",
+        "plain": "1 an",
+        "repeat": "1 an"
+      }
+    },
+    {
+      "id": "rai108_ad_09",
+      "gold": "marți după-amiază",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "marti dupa-amiaza.",
+        "plain": "marti dupa-amiaza.",
+        "repeat": "marti dupa-amiaza."
+      }
+    },
+    {
+      "id": "rai108_ad_10",
+      "gold": "6 ore",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "6 ore",
+        "plain": "6 ore",
+        "repeat": "6 ore"
+      }
+    },
+    {
+      "id": "rai108_ad_11",
+      "gold": "Piața Victoriei nr. 5",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "piata victoriei nr. 5",
+        "plain": "piata victoriei nr. 5",
+        "repeat": "piata victoriei nr. 5"
+      }
+    },
+    {
+      "id": "rai108_ad_12",
+      "gold": "47",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "47",
+        "plain": "47",
+        "repeat": "47"
+      }
+    },
+    {
+      "id": "rai108_ed_01",
+      "gold": "45",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "45",
+        "plain": "45",
+        "repeat": "45"
+      }
+    },
+    {
+      "id": "rai108_ed_02",
+      "gold": "30 de zile",
+      "ok": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "30",
+        "plain": "30 de zile",
+        "repeat": "30"
+      }
+    },
+    {
+      "id": "rai108_ed_03",
+      "gold": "sala 208",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "208",
+        "plain": "208",
+        "repeat": "208"
+      }
+    },
+    {
+      "id": "rai108_ed_04",
+      "gold": "120 de minute",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "120 de minute",
+        "plain": "120 de minute",
+        "repeat": "120 de minute"
+      }
+    },
+    {
+      "id": "rai108_ed_05",
+      "gold": "19",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "19",
+        "plain": "19",
+        "repeat": "19"
+      }
+    },
+    {
+      "id": "rai108_ed_06",
+      "gold": "9,60",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "9,60",
+        "plain": "9,60",
+        "repeat": "9,60"
+      }
+    },
+    {
+      "id": "rai108_ed_07",
+      "gold": "10:30",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "10:30",
+        "plain": "10:30",
+        "repeat": "10:30"
+      }
+    },
+    {
+      "id": "rai108_ed_08",
+      "gold": "60%",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "60%",
+        "plain": "60%",
+        "repeat": "60%"
+      }
+    },
+    {
+      "id": "rai108_ed_09",
+      "gold": "Mihai Stoica",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "profesorul mihai stoica coordoneaza cercul de astronomie.",
+        "plain": "profesorul mihai stoica",
+        "repeat": "profesorul mihai stoica coordoneaza cercul de astronomie."
+      }
+    },
+    {
+      "id": "rai108_ed_10",
+      "gold": "12 lei",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "12 lei",
+        "plain": "12 lei",
+        "repeat": "12 lei"
+      }
+    },
+    {
+      "id": "rai108_ed_11",
+      "gold": "14 septembrie",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "pana la 14 septembrie.",
+        "plain": "pana la 14 septembrie.",
+        "repeat": "pana la 14 septembrie."
+      }
+    },
+    {
+      "id": "rai108_ed_12",
+      "gold": "28",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "28",
+        "plain": "28",
+        "repeat": "28"
+      }
+    },
+    {
+      "id": "rai108_re_01",
+      "gold": "22 octombrie",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "22 octombrie",
+        "plain": "22 octombrie",
+        "repeat": "22 octombrie"
+      }
+    },
+    {
+      "id": "rai108_re_02",
+      "gold": "19 lei",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "19 lei",
+        "plain": "19 lei",
+        "repeat": "19 lei"
+      }
+    },
+    {
+      "id": "rai108_re_03",
+      "gold": "12 luni",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "12",
+        "plain": "12",
+        "repeat": "12"
+      }
+    },
+    {
+      "id": "rai108_re_04",
+      "gold": "30%",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "30%",
+        "plain": "30%",
+        "repeat": "30%"
+      }
+    },
+    {
+      "id": "rai108_re_05",
+      "gold": "14 zile",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "14",
+        "plain": "14",
+        "repeat": "14"
+      }
+    },
+    {
+      "id": "rai108_re_06",
+      "gold": "6,50 lei",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "6,50 lei",
+        "plain": "6,50 lei",
+        "repeat": "6,50 lei"
+      }
+    },
+    {
+      "id": "rai108_re_07",
+      "gold": "500 g",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "500 g",
+        "plain": "500 g",
+        "repeat": "500 g"
+      }
+    },
+    {
+      "id": "rai108_re_08",
+      "gold": "8 zile lucrătoare",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "8",
+        "plain": "8",
+        "repeat": "8"
+      }
+    },
+    {
+      "id": "rai108_re_09",
+      "gold": "14 GB",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "14",
+        "plain": "14",
+        "repeat": "14"
+      }
+    },
+    {
+      "id": "rai108_re_10",
+      "gold": "15 decembrie",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "15 decembrie.",
+        "plain": "15 decembrie.",
+        "repeat": "15 decembrie."
+      }
+    },
+    {
+      "id": "rai108_re_11",
+      "gold": "215",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "215",
+        "plain": "215",
+        "repeat": "215"
+      }
+    },
+    {
+      "id": "rai108_re_12",
+      "gold": "120 de lei",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "120 de lei",
+        "plain": "120 de lei",
+        "repeat": "120 de lei"
+      }
+    },
+    {
+      "id": "rai108_he_01",
+      "gold": "15:00",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "15:00",
+        "plain": "15:00",
+        "repeat": "15:00"
+      }
+    },
+    {
+      "id": "rai108_he_02",
+      "gold": "camera 205",
+      "ok": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "camera 205.",
+        "plain": "camera 205",
+        "repeat": "camera 205."
+      }
+    },
+    {
+      "id": "rai108_he_03",
+      "gold": "28 de zile",
+      "ok": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "28",
+        "plain": "28 de zile",
+        "repeat": "28"
+      }
+    },
+    {
+      "id": "rai108_he_04",
+      "gold": "22:00",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "22:00",
+        "plain": "22:00",
+        "repeat": "22:00"
+      }
+    },
+    {
+      "id": "rai108_he_05",
+      "gold": "90 de zile",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "90 de zile",
+        "plain": "90 de zile",
+        "repeat": "90 de zile"
+      }
+    },
+    {
+      "id": "rai108_he_06",
+      "gold": "marți și vineri",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "marti si vineri.",
+        "plain": "marti si vineri.",
+        "repeat": "marti si vineri."
+      }
+    },
+    {
+      "id": "rai108_he_07",
+      "gold": "6 ore",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "6 ore",
+        "plain": "6 ore",
+        "repeat": "6 ore"
+      }
+    },
+    {
+      "id": "rai108_he_08",
+      "gold": "50 kg",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "50 kg.",
+        "plain": "50 kg.",
+        "repeat": "50 kg."
+      }
+    },
+    {
+      "id": "rai108_he_09",
+      "gold": "45 de minute",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "45 de minute",
+        "plain": "45 de minute",
+        "repeat": "45 de minute"
+      }
+    },
+    {
+      "id": "rai108_he_10",
+      "gold": "două",
+      "ok": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "preds": {
+        "original": "doua.",
+        "plain": "doua",
+        "repeat": "doua."
+      }
+    },
+    {
+      "id": "rai108_he_11",
+      "gold": "12 ore",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "12 ore",
+        "plain": "12 ore",
+        "repeat": "12 ore"
+      }
+    },
+    {
+      "id": "rai108_he_12",
+      "gold": "24",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "24",
+        "plain": "24",
+        "repeat": "24"
+      }
+    },
+    {
+      "id": "rai108_we_01",
+      "gold": "-7°C",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "-7°c",
+        "plain": "-7°c",
+        "repeat": "-7°c"
+      }
+    },
+    {
+      "id": "rai108_we_02",
+      "gold": "3 ore și 30 de minute",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "3 ore si 30 de minute",
+        "plain": "3 ore si 30 de minute",
+        "repeat": "3 ore si 30 de minute"
+      }
+    },
+    {
+      "id": "rai108_we_03",
+      "gold": "duminică la 08:00",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "duminica la 08:00",
+        "plain": "duminica la 08:00",
+        "repeat": "duminica la 08:00"
+      }
+    },
+    {
+      "id": "rai108_we_04",
+      "gold": "29 cm",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "29 cm",
+        "plain": "29 cm",
+        "repeat": "29 cm"
+      }
+    },
+    {
+      "id": "rai108_we_05",
+      "gold": "35 km/h",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "35 km/h",
+        "plain": "35 km/h",
+        "repeat": "35 km/h"
+      }
+    },
+    {
+      "id": "rai108_we_06",
+      "gold": "38 l/mp",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "38 l/mp",
+        "plain": "38 l/mp",
+        "repeat": "38 l/mp"
+      }
+    },
+    {
+      "id": "rai108_we_07",
+      "gold": "1909 m",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "1909 m",
+        "plain": "1909 m",
+        "repeat": "1909 m"
+      }
+    },
+    {
+      "id": "rai108_we_08",
+      "gold": "218 cm",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "218 cm",
+        "plain": "218 cm",
+        "repeat": "218 cm"
+      }
+    },
+    {
+      "id": "rai108_we_09",
+      "gold": "Poiana Brazilor",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "poiana brazilor",
+        "plain": "poiana brazilor",
+        "repeat": "poiana brazilor"
+      }
+    },
+    {
+      "id": "rai108_we_10",
+      "gold": "06:02",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "06:02",
+        "plain": "06:02",
+        "repeat": "06:02"
+      }
+    },
+    {
+      "id": "rai108_we_11",
+      "gold": "31 µg/m³",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "31 μg/m³",
+        "plain": "31 μg/m³",
+        "repeat": "31 μg/m³"
+      }
+    },
+    {
+      "id": "rai108_we_12",
+      "gold": "2,4 km",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "2,4 km",
+        "plain": "2,4 km",
+        "repeat": "2,4 km"
+      }
+    },
+    {
+      "id": "rai108_cu_01",
+      "gold": "lunea",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "lunea",
+        "plain": "lunea",
+        "repeat": "lunea"
+      }
+    },
+    {
+      "id": "rai108_cu_02",
+      "gold": "Sala Studio",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "sala studio",
+        "plain": "sala studio",
+        "repeat": "sala studio"
+      }
+    },
+    {
+      "id": "rai108_cu_03",
+      "gold": "12",
+      "ok": {
+        "original": true,
+        "plain": false,
+        "repeat": true
+      },
+      "preds": {
+        "original": "12",
+        "plain": "12 edituri straine.",
+        "repeat": "12"
+      }
+    },
+    {
+      "id": "rai108_cu_04",
+      "gold": "la și jumătate",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "la si jumatate",
+        "plain": "la si jumatate",
+        "repeat": "la si jumatate"
+      }
+    },
+    {
+      "id": "rai108_cu_05",
+      "gold": "74",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "74",
+        "plain": "74",
+        "repeat": "74"
+      }
+    },
+    {
+      "id": "rai108_cu_06",
+      "gold": "15 minute",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "15 minute",
+        "plain": "15 minute",
+        "repeat": "15 minute"
+      }
+    },
+    {
+      "id": "rai108_cu_07",
+      "gold": "în prima miercuri din fiecare lună",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "in prima miercuri din fiecare luna.",
+        "plain": "in prima miercuri din fiecare luna.",
+        "repeat": "in prima miercuri din fiecare luna."
+      }
+    },
+    {
+      "id": "rai108_cu_08",
+      "gold": "22",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "22",
+        "plain": "22",
+        "repeat": "22"
+      }
+    },
+    {
+      "id": "rai108_cu_09",
+      "gold": "Victor Munteanu",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "victor munteanu",
+        "plain": "victor munteanu",
+        "repeat": "victor munteanu"
+      }
+    },
+    {
+      "id": "rai108_cu_10",
+      "gold": "8",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "8",
+        "plain": "8",
+        "repeat": "8"
+      }
+    },
+    {
+      "id": "rai108_cu_11",
+      "gold": "196 de pagini",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "196",
+        "plain": "196",
+        "repeat": "196"
+      }
+    },
+    {
+      "id": "rai108_cu_12",
+      "gold": "23:30",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "23:30",
+        "plain": "23:30",
+        "repeat": "23:30"
+      }
+    },
+    {
+      "id": "rai108_te_01",
+      "gold": "03:40",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "la 03:40.",
+        "plain": "la 03:40.",
+        "repeat": "la 03:40."
+      }
+    },
+    {
+      "id": "rai108_te_02",
+      "gold": "45 de litri",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "45 de litri",
+        "plain": "45 de litri",
+        "repeat": "45 de litri"
+      }
+    },
+    {
+      "id": "rai108_te_03",
+      "gold": "7",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "7",
+        "plain": "7",
+        "repeat": "7"
+      }
+    },
+    {
+      "id": "rai108_te_04",
+      "gold": "10 bar",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "la 10 bar.",
+        "plain": "la 10 bar.",
+        "repeat": "la 10 bar."
+      }
+    },
+    {
+      "id": "rai108_te_05",
+      "gold": "18,2 kWh",
+      "ok": {
+        "original": true,
+        "plain": false,
+        "repeat": true
+      },
+      "preds": {
+        "original": "18,2 kwh",
+        "plain": "18,2",
+        "repeat": "18,2 kwh"
+      }
+    },
+    {
+      "id": "rai108_te_06",
+      "gold": "9 august",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "9 august",
+        "plain": "9 august",
+        "repeat": "9 august"
+      }
+    },
+    {
+      "id": "rai108_te_07",
+      "gold": "120 m",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "120 m",
+        "plain": "120 m",
+        "repeat": "120 m"
+      }
+    },
+    {
+      "id": "rai108_te_08",
+      "gold": "27°C",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "27°c",
+        "plain": "27°c",
+        "repeat": "27°c"
+      }
+    },
+    {
+      "id": "rai108_te_09",
+      "gold": "sertarul 5",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "5",
+        "plain": "5",
+        "repeat": "5"
+      }
+    },
+    {
+      "id": "rai108_te_10",
+      "gold": "31 ms",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "31 ms",
+        "plain": "31 ms",
+        "repeat": "31 ms"
+      }
+    },
+    {
+      "id": "rai108_te_11",
+      "gold": "5 minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "la 5 minute.",
+        "plain": "la 5 minute.",
+        "repeat": "la 5 minute."
+      }
+    },
+    {
+      "id": "rai108_te_12",
+      "gold": "20 de ore",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "20 ore",
+        "plain": "20 ore",
+        "repeat": "20 ore"
+      }
+    },
+    {
+      "id": "rai108_lo_01",
+      "gold": "Deva",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "depozitul din deva",
+        "plain": "depozitul din deva",
+        "repeat": "depozitul din deva"
+      }
+    },
+    {
+      "id": "rai108_lo_02",
+      "gold": "-18°C",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "-18°c",
+        "plain": "-18°c",
+        "repeat": "-18°c"
+      }
+    },
+    {
+      "id": "rai108_lo_03",
+      "gold": "480 kg",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "480 kg",
+        "plain": "480 kg",
+        "repeat": "480 kg"
+      }
+    },
+    {
+      "id": "rai108_lo_04",
+      "gold": "11:30",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "la 11:30.",
+        "plain": "la 11:30.",
+        "repeat": "la 11:30."
+      }
+    },
+    {
+      "id": "rai108_lo_05",
+      "gold": "850 de tone",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "850",
+        "plain": "850",
+        "repeat": "850"
+      }
+    },
+    {
+      "id": "rai108_lo_06",
+      "gold": "48 de ore",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "48 de ore",
+        "plain": "48 de ore",
+        "repeat": "48 de ore"
+      }
+    },
+    {
+      "id": "rai108_lo_07",
+      "gold": "34",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "34",
+        "plain": "34",
+        "repeat": "34"
+      }
+    },
+    {
+      "id": "rai108_lo_08",
+      "gold": "500 kg",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "500 kg",
+        "plain": "500 kg",
+        "repeat": "500 kg"
+      }
+    },
+    {
+      "id": "rai108_lo_09",
+      "gold": "06:40",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "06:40",
+        "plain": "06:40",
+        "repeat": "06:40"
+      }
+    },
+    {
+      "id": "rai108_lo_10",
+      "gold": "Dan Marinescu",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "domnului dan marinescu.",
+        "plain": "domnului dan marinescu.",
+        "repeat": "domnului dan marinescu."
+      }
+    },
+    {
+      "id": "rai108_lo_11",
+      "gold": "banda 3",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "banda 3",
+        "plain": "banda 3",
+        "repeat": "banda 3"
+      }
+    },
+    {
+      "id": "rai108_lo_12",
+      "gold": "42 de hectare",
+      "ok": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "preds": {
+        "original": "42 de hectare",
+        "plain": "42 de hectare",
+        "repeat": "42 de hectare"
+      }
+    }
+  ]
+}

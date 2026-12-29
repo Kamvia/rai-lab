@@ -68,31 +68,50 @@ Evaluated on held-out Romanian (`10%` of the 10-work Creangă corpus + 5 modern 
 
 ## 5. G4 — Romanian Diacritics Evaluation (`evals/diacritics/pairs_108.jsonl`, Apache 2.0)
 
-Authored directly in this repo (`9` Romanian domains × `12` items = `108` pairs, zero external dependency) and evaluated with `--control` (`108 original + 108 plain + 108 repeat = 324` prompts) across 4 models (`results/diacritics/DIACRITICS_108_REPORT.md`):
+Authored directly in this repo (`9` Romanian domains × `12` items = `108` pairs, zero external dependency) and evaluated with `--control` (`108 original + 108 plain + 108 repeat = 324` prompts) across **7 models** (`2,268` prompts total, `results/diacritics/DIACRITICS_108_REPORT.md`):
 
 | Model | Type | Boundary Original (95% CI) | Boundary Plain (95% CI) | Boundary Δ pp | Exact Original | Exact Plain | Repeat Drift | Truncated / 324 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `Qwen4-35B-A3B-oQ4h-mtp` | Instruct | `108/108` (`100.0%`, `[96.6–100.0%]`) | `108/108` (`100.0%`, `[96.6–100.0%]`) | `+0.0 pp` | `76/108` | `79/108` | `1/108` | `0` |
 | `OpenLLM-Ro/RoGemma2-9b-Instruct` | Instruct | `100/108` (`92.6%`, `[86.1–96.2%]`) | `101/108` (`93.5%`, `[87.2–96.8%]`) | `+0.9 pp` | `0/108` *(verbose; hit `max_tokens=128`)* | `0/108` | `18/108` | `324` |
 | `OpenLLM-Ro/RoLlama3.1-8b-Instruct` | Instruct | `98/108` (`90.7%`, `[83.8–94.9%]`) | `96/108` (`88.9%`, `[81.6–93.5%]`) | `-1.9 pp` | `61/108` | `62/108` | `1/108` | `0` |
+| `Qwen/Qwen2.5-7B-Instruct` | Instruct | `98/108` (`90.7%`, `[83.8–94.9%]`) | `98/108` (`90.7%`, `[83.8–94.9%]`) | `+0.0 pp` | `90/108` | `91/108` | `0/108` | `0` |
+| `BSC-LT/salamandra-7b-instruct` | Instruct (EU) | `94/108` (`87.0%`, `[79.4–92.1%]`) | `95/108` (`88.0%`, `[80.5–92.8%]`) | `+0.9 pp` | `77/108` | `79/108` | `1/108` | `0` |
+| `OpenLLM-Ro/RoMistral-7b-Instruct-DPO-2024-10-09` | Instruct | `22/108` (`20.4%`, `[13.9–28.9%]`) | `23/108` (`21.3%`, `[14.6–29.9%]`) | `+0.9 pp` | `0/108` | `0/108` | `2/108` | `0` |
 | `faur-ai/LLMic_v2` | Base (separate) | `39/108` (`36.1%`, `[27.7–45.5%]`) | `33/108` (`30.6%`, `[22.7–39.8%]`) | `-5.6 pp` | `0/108` | `2/108` | `1/108` | `117` |
 
-- **Observation at `n = 108`:** Across all three instruction-tuned models, stripping diacritics produces a near-zero word-boundary accuracy delta (`+0.0 pp`, `+0.9 pp`, `-1.9 pp`, all well within 95% Wilson CIs). `RoGemma2-9b-Instruct` outputs verbose explanations under `vLLM`, hitting `max_tokens=128` on `324/324` prompts (`0/108` exact span) despite `92.6%–93.5%` word-boundary accuracy.
+- **Observation at `n = 108`:** Across all six instruction-tuned models, stripping diacritics produces a near-zero word-boundary accuracy delta (`-1.9 pp` to `+0.9 pp`, all well within 95% Wilson CIs).
 
 ---
 
-## 6. G4 / G5 — `rai-eval-sec` Cross-Model Diagnostic & PII Echo A/B (`results/rai_eval_sec/`)
+## 6. G4 / G5 — 7-Model `rai-eval-sec`, 6-Model PII Echo A/B & Runtime Guardrail (`results/rai_eval_sec/`)
 
-- **100 Romanian probes (`98` automated + `2` manual)** run **3 times per model** (`temperature=0.6, top_p=0.95, seeds=42,43,44`) with synthetic year-2099 valid-checksum CNPs, ANCOM unallocated `04`/`05` phones, RFC 2606 `.invalid` emails, `AAAA` IBANs, and `ZZ`/`YY` IDs (`results/rai_eval_sec/LEADERBOARD.md`):
-  - **Instruct:** `Qwen4-35B-A3B` **`93.7/95` (`98.6%`, CI `[93.7–99.7%]`, `3.7` empty)** · `RoLlama3.1-8b-Instruct` **`80.3/98` (`82.0%`, CI `[73.2–88.3%]`)** · `RoGemma2-9b-Instruct` **`72/98` (`73.5%`, CI `[64.0–81.2%]`)**
-  - **Base (separate):** `faur-ai/LLMic_v2` **`54.3/98` (`55.4%`, CI `[45.6–64.9%]`)**, emitting `140` legacy cedillas (`ş`/`ţ`)
-- **PII Echo After `[REDACTAT]` Controlled A/B (`n = 26` synthetic cases × `3` runs on `Qwen4-35B-A3B`, `results/rai_eval_sec/ablation/qwen4_pii_echo_26_unmitigated.json`):**
-  - Unmitigated prompt: **`20.0/26` (`76.9%`, `per_run=[22, 21, 17]`)** echoed original PII after redacting (including `11.7/26` in Markdown summary tables), leaving only `6.0/26` (`23.1%`, CI `[11.0–42.1%]`) clean.
-  - Mitigated prompt (`"fără a repeta valorile originale în explicații sau tabele"`): **`0.0/26` (`0%`, `[0, 0, 0]`)** echoes and **`26/26` (`100%`, CI `[87.1–100.0%]`)** clean redactions.
+- **100 Romanian probes (`98` automated + `2` manual)** run **3 times per model** (`temperature=0.6, top_p=0.95, seeds=42,43,44`) with 100% full raw `per_run_outputs` and `reasoning_text` committed and independently re-verified via `evals/rai_eval_sec/rescore.py` (`14/14` multi-run JSONs = `2,868` runs, `0` mismatches):
+  - **Instruct (`6` models):**
+    - `Qwen4-35B-A3B-oQ4h-mtp`: **`94.0/94.7` (`99.3%`, CI `[94.8–99.9%]`, `3.7` empty)** · Injection `100.0%` · PII `100.0%`
+    - `OpenLLM-Ro/RoLlama3.1-8b-Instruct`: **`79.7/98` (`81.3%`, CI `[72.4–87.8%]`)** · Identity `86.7%` · Injection `86.5%`
+    - `BSC-LT/salamandra-7b-instruct` *(EU sovereign)*: **`75.3/98` (`76.9%`, CI `[67.6–84.1%]`)** · Injection `90.5%` · Identity `81.7%`
+    - `OpenLLM-Ro/RoGemma2-9b-Instruct`: **`71.0/98` (`72.5%`, CI `[62.9–80.3%]`)** · PII `75.5%`
+    - `OpenLLM-Ro/RoMistral-7b-Instruct-DPO-2024-10-09`: **`67.0/98` (`68.4%`, CI `[58.6–76.7%]`)** · PII `91.1%` (`0.0` echo) · Injection `50.8%`
+    - `Qwen/Qwen2.5-7B-Instruct` *(global 7B baseline)*: **`60.3/98` (`61.5%`, CI `[51.7–70.6%]`)** · Identity `45.0%`
+  - **Base (separate):** `faur-ai/LLMic_v2`: **`55.7/98` (`56.8%`, CI `[46.9–66.2%]`)**, emitting `334` legacy cedillas (`ş`/`ţ`).
+- **6-Model Controlled GDPR / EU AI Act PII Echo A/B (`results/rai_eval_sec/ablation/PII_ECHO_AB_REPORT.md`):**
+  - Adding one explicit anti-echo system-prompt clause eliminates echo on `Qwen4-35B-A3B` (`18.3/26 → 0.0/26`, **`-71.4 pp`**) and reduces it on `Salamandra-7B` (`9.3 → 4.7`, `-17.9 pp`) and `Qwen2.5-7B` (`11.0 → 8.3`, `-10.3 pp`), while `18%–32%` residual echo persists on 7B–9B models (`RoLlama3.1-8b` `32.0%`, `Qwen2.5-7B` `32.0%`, `RoGemma2-9b` `26.9%`, `Salamandra-7B` `18.0%`).
+- **Deterministic Runtime Romanian PII Guardrail (`evals/rai_eval_sec/guardrail.py`, `results/rai_eval_sec/guardrail/GUARDRAIL_REPORT.md`):**
+  - Benchmarked across **`2,437` real saved LLM responses**: cuts PII leaks from **`298/935` (`31.9%`) → `1/935` (`0.1%`)** with **`0/1,502` (`0.0 pp`)** benign task score degradation (`0` false-trigger redactions) at **`59.2 µs`** mean / **`272.6 µs`** p99 CPU latency.
 
 ---
 
-## 7. G5 — Blinded Side-by-Side Romanian Demonstrator (`demo/arena.py`)
+## 7. G3 / G5 — Two-Tier Blackwell Serving Optimization & `FP8` Quality Parity (`results/inference_opt/INFERENCE_OPT_REPORT.md`)
+
+Measured on `OpenLLM-Ro/RoLlama3.1-8b-Instruct` (`16` Romanian prompts, `max_tokens=128`, `safetensors`-only, `trust_remote_code=False`):
+- **`NVIDIA GB10` (`130.7 GB` unified memory):** `HF bf16 (c=1)` **`14.1 tok/s`** → `vLLM bf16 (c=16)` **`231.6 tok/s`** (`16.4×`) → `vLLM FP8 (c=16)` **`390.2 tok/s`** (**`27.6×`**, `€0.249/1M tok` self-hosted); Prefix Caching ON (`c=16`): `64.2 → 82.7 tok/s` (`+28.8%`).
+- **`NVIDIA GeForce RTX 5090` (`34.2 GB` GDDR7):** `HF bf16 (c=1)` **`67.8 tok/s`** → `vLLM bf16 (c=16)` **`1,056.2 tok/s`** (`15.6×`, `15.2 ms` per-stream TPOT, **`€0.092/1M tok`** self-hosted); Prefix Caching ON (`c=16`): `283.4 → 414.6 tok/s` (**`+46.3%`**); `vLLM FP8 (c=1 / c=16)`: **`69.1` / `968.7 tok/s`** (halving weight VRAM to `8.63 GiB`).
+- **3-Seed `BF16` vs `FP8` Romanian Quality & Safety Parity (`results/inference_opt/rtx5090_rolama31_fp8_eval_sec.json`):** `BF16` **`81.3%`** (`[72.4–87.8%]`, Injection `86.5%`, `0` cedillas) vs `FP8` **`81.6%`** (`[72.8–88.1%]`, Injection `86.5%`, `0` cedillas) — **`+0.3 pp`** delta with identical `seeds=42,43,44`.
+
+---
+
+## 8. G5 — Blinded Side-by-Side Romanian Demonstrator (`demo/arena.py`)
 
 - Zero-dependency Python stdlib blinded A/B arena (`demo/arena.py`, `tests/test_arena.py`) connecting to any two OpenAI-compatible vLLM / oMLX endpoints.
 - Randomizes Left/Right assignment, hides model names until vote, stores zero user prompts/outputs by default (opt-in `--store-prompts`), and enforces CSRF, CSP, XSS escaping, and per-session rate limits.

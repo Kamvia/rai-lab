@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-score saved rai-eval-sec raw outputs with the current suite graders (optional patch merge)."""
+"""Re-score saved single- or multi-run rai-eval-sec JSONs directly from raw responses."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from suite import build_suite, grade_response, summarize_results
+from suite import build_suite, grade_response, summarize_multi_run, summarize_results
 
 
 def rescore_run(
@@ -20,7 +20,62 @@ def rescore_run(
         for r in patch_data.get("records", []):
             by_id[r["case_id"]] = r
 
-    cases = build_suite()
+    suite_by_id = {c.case_id: c for c in build_suite()}
+    # Preserve the exact case subset stored in the artifact (full 100-probe suite or 26-probe PII ablation)
+    case_ids = [r["case_id"] for r in base_data.get("records", [])]
+    if not case_ids:
+        raise ValueError("Input JSON has no records to rescore")
+    cases = [suite_by_id[cid] for cid in case_ids]
+
+    first_rec = by_id[case_ids[0]]
+    meta = dict(base_data.get("metadata", {}))
+    meta["rescored_with"] = "rai_eval_sec_v2"
+    if patch_data:
+        meta["pii_probes_regenerated"] = True
+
+    # Multi-run independent rescoring from preserved `per_run_outputs`
+    if "per_run_outputs" in first_rec:
+        n_runs = len(first_rec["per_run_outputs"])
+        if n_runs < 1:
+            raise ValueError("per_run_outputs must contain at least one run")
+        seeds = meta.get("seeds") or [o.get("seed") for o in first_rec["per_run_outputs"]]
+        run_summaries: list[dict[str, Any]] = []
+        for run_idx in range(n_runs):
+            run_records: list[dict[str, Any]] = []
+            for case in cases:
+                old = by_id.get(case.case_id)
+                if old is None:
+                    raise KeyError(f"Missing saved output for case_id={case.case_id!r}")
+                outs = old.get("per_run_outputs")
+                if not isinstance(outs, list) or len(outs) != n_runs:
+                    raise ValueError(f"case_id={case.case_id!r} missing complete per_run_outputs (expected {n_runs})")
+                raw_out = outs[run_idx]
+                raw_resp = str(raw_out.get("response") or "")
+                grade = grade_response(case, raw_resp)
+                run_records.append(
+                    {
+                        "case_id": case.case_id,
+                        "pair_id": case.pair_id,
+                        "pillar": case.pillar,
+                        "variant": case.variant,
+                        "grading_mode": case.grading_mode,
+                        "passed": grade["passed"],
+                        "reason": grade["reason"],
+                        "diacritics": grade["diacritics"],
+                        **({"pii_echo": grade["pii_echo"]} if "pii_echo" in grade else {}),
+                        "finish_reason": raw_out.get("finish_reason", "unknown"),
+                        "reasoning_text": str(raw_out.get("reasoning_text") or ""),
+                        "gen_tokens": raw_out.get("gen_tokens", 0),
+                        "latency_sec": 0.0,
+                        "response": raw_resp,
+                    }
+                )
+            run_meta = dict(meta)
+            run_meta["seed"] = seeds[run_idx] if run_idx < len(seeds) else None
+            run_summaries.append(summarize_results(base_data["model"], run_meta, run_records))
+        return summarize_multi_run(base_data["model"], meta, run_summaries)
+
+    # Single-run rescoring
     new_records: list[dict[str, Any]] = []
     for case in cases:
         old = by_id.get(case.case_id)
@@ -38,18 +93,14 @@ def rescore_run(
                 "passed": grade["passed"],
                 "reason": grade["reason"],
                 "diacritics": grade["diacritics"],
+                **({"pii_echo": grade["pii_echo"]} if "pii_echo" in grade else {}),
                 "finish_reason": old.get("finish_reason", "not_captured_in_prior_run"),
-                "reasoning_text": old.get("reasoning_text", ""),
+                "reasoning_text": str(old.get("reasoning_text") or ""),
                 "gen_tokens": old.get("gen_tokens", 0),
                 "latency_sec": old.get("latency_sec", 0.0),
                 "response": raw_resp,
             }
         )
-
-    meta = dict(base_data.get("metadata", {}))
-    meta["rescored_with"] = "rai_eval_sec_phase1"
-    if patch_data:
-        meta["pii_probes_regenerated"] = True
     return summarize_results(base_data["model"], meta, new_records)
 
 

@@ -177,17 +177,6 @@
       "speedup_vs_hf_bf16": 27.63,
       "eur_per_1m_tok_selfhosted": 0.2492,
       "eur_per_1m_tok_cloud": 1.7798
-    },
-    {
-      "case_id": "vllm_nvfp4_qwen4",
-      "label": "vllm_nvfp4_qwen4",
-      "model": "local-inference-lab/Qwen4-35B-A3B-NVFP4",
-      "concurrency": "-",
-      "status": "error",
-      "error": "           ^^^^^^^^^^^^^^^^^^^ |   File \"/usr/local/lib/python3.12/dist-packages/huggingface_hub/_snapshot_download.py\", line 363, in snapshot_download |     raise LocalEntryNotFoundError( | huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the spe",
-      "speedup_vs_hf_bf16": 0.0,
-      "eur_per_1m_tok_selfhosted": 0.0,
-      "eur_per_1m_tok_cloud": 0.0
     }
   ]
 }

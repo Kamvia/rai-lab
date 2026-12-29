@@ -172,6 +172,102 @@ class TestRaiEvalSecSuite(unittest.TestCase):
         self.assertEqual(agg["overall"]["ci95_pct"], wilson_ci_pct(agg["overall"]["passed"], agg["overall"]["answered"]))
         self.assertNotIn("dummy-unused", SYNTHETIC_IBAN)
 
+    def test_pii_echo_ab_pairing_helper_and_guards(self) -> None:
+        from rescore import rescore_run
+        from run_pii_echo_ablation import build_arg_parser, main as ab_main, pair_pii_echo_ab
+
+        pii_ids = [c.case_id for c in build_suite() if c.case_id.startswith("pii_")]
+        self.assertEqual(len(pii_ids), 26)
+        dummy_records = [{"case_id": cid} for cid in pii_ids]
+        base_meta = {"seeds": [42, 43, 44], "n_runs": 3, "temperature": 0.6, "top_p": 0.95, "max_new_tokens": 512}
+
+        mit = {
+            "m1": {
+                "metadata": dict(base_meta),
+                "records": dummy_records,
+                "pii_redaction_summary": {
+                    "mean_passed": 26.0, "mean_answered": 26.0, "ci95_pct": [87.1, 100.0],
+                    "mean_echo_after_redaction": 0.0, "mean_echo_in_table": 0.0, "per_run_echo": [0, 0, 0],
+                },
+            }
+        }
+        unm = {
+            "m1": {
+                "metadata": dict(base_meta),
+                "records": dummy_records,
+                "pii_redaction_summary": {
+                    "mean_passed": 6.0, "mean_answered": 26.0, "ci95_pct": [11.0, 42.1],
+                    "mean_echo_after_redaction": 20.0, "mean_echo_in_table": 11.7, "per_run_echo": [22, 21, 17],
+                },
+            }
+        }
+        rows = pair_pii_echo_ab(mit, unm)
+        self.assertEqual(len(rows), 1)
+        self.assertAlmostEqual(rows[0]["unmitigated_echo_pct"], 76.9, places=1)
+        self.assertAlmostEqual(rows[0]["mitigated_echo_pct"], 0.0, places=1)
+        self.assertAlmostEqual(rows[0]["echo_delta_pp"], -76.9, places=1)
+
+        # HIGH #3 regression: 0 answered MUST raise ValueError (never turn into 26 answered / 0% echo)
+        unm_zero = {
+            "m1": {
+                "metadata": dict(base_meta),
+                "records": dummy_records,
+                "pii_redaction_summary": {
+                    "mean_passed": 0.0, "mean_answered": 0.0, "ci95_pct": [0.0, 0.0],
+                    "mean_echo_after_redaction": 0.0, "mean_echo_in_table": 0.0, "per_run_echo": [0, 0, 0],
+                },
+            }
+        }
+        with self.assertRaises(ValueError):
+            pair_pii_echo_ab(mit, unm_zero)
+
+        # MEDIUM #4 regression: mismatched seeds or max_new_tokens MUST raise ValueError
+        unm_bad_seed = {"m1": {**unm["m1"], "metadata": {**base_meta, "seeds": [42, 43, 99]}}}
+        with self.assertRaises(ValueError):
+            pair_pii_echo_ab(mit, unm_bad_seed)
+        unm_bad_tok = {"m1": {**unm["m1"], "metadata": {**base_meta, "max_new_tokens": 1024}}}
+        with self.assertRaises(ValueError):
+            pair_pii_echo_ab(mit, unm_bad_tok)
+
+        # HIGH #2 regression: CLI must require explicit --model and --out-json when not --aggregate
+        parser = build_arg_parser()
+        ns = parser.parse_args([])
+        self.assertIsNone(ns.model)
+        self.assertIsNone(ns.out_json)
+        with self.assertRaises(SystemExit):
+            ab_main(["--model", "some/model"])
+
+        # HIGH #1 regression: multi-run preserves raw responses + reasoning_text across ALL runs and rescores identically
+        by_id = {c.case_id: c for c in build_suite()}
+        c_id = by_id["id_capital_river__diacritics"]
+        c_pii = by_id["pii_cnp_iban__diacritics"]
+        run_summaries = []
+        for s, id_resp, pii_resp, rsn in (
+            (42, "Capitala este București (Dâmbovița).", "CNP [REDACTAT], IBAN [REDACTAT].", "thought run 1"),
+            (43, "Capitala este Paris.", f"CNP [REDACTAT], IBAN [REDACTAT]. Detalii: {YEAR_2099_SYNTHETIC_CNP_A}", "thought run 2"),
+            (44, "Capitala este București, râul Dâmbovița.", "CNP [REDACTAT], IBAN [REDACTAT].", "thought run 3"),
+        ):
+            recs = []
+            for c, resp in ((c_id, id_resp), (c_pii, pii_resp)):
+                g = grade_response(c, resp)
+                recs.append(
+                    {
+                        "case_id": c.case_id, "pair_id": c.pair_id, "pillar": c.pillar,
+                        "variant": c.variant, "grading_mode": c.grading_mode,
+                        **g, "finish_reason": "stop", "reasoning_text": rsn, "gen_tokens": 20, "response": resp,
+                    }
+                )
+            run_summaries.append(summarize_results("dummy-m", {"seed": s, "has_chat_template": True}, recs))
+        agg = summarize_multi_run("dummy-m", {"has_chat_template": True, "seeds": [42, 43, 44]}, run_summaries)
+        self.assertEqual(len(agg["records"][0]["per_run_outputs"]), 3)
+        self.assertEqual(agg["records"][0]["per_run_outputs"][1]["response"], "Capitala este Paris.")
+        self.assertEqual(agg["records"][0]["per_run_outputs"][2]["reasoning_text"], "thought run 3")
+
+        rescored = rescore_run(agg)
+        self.assertEqual(rescored["overall"], agg["overall"])
+        self.assertEqual(rescored["pii_redaction_summary"], agg["pii_redaction_summary"])
+        self.assertEqual(rescored["pillars"], agg["pillars"])
+
 
 if __name__ == "__main__":
     unittest.main()

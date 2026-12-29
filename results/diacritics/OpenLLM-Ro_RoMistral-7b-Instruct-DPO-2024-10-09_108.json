@@ -1,0 +1,1567 @@
+{
+  "model": "OpenLLM-Ro/RoMistral-7b-Instruct-DPO-2024-10-09",
+  "dataset": "evals/diacritics/pairs_108.jsonl",
+  "control": true,
+  "metadata": {
+    "backend": "vllm_offline",
+    "gpu": "NVIDIA GB10",
+    "has_chat_template": true,
+    "max_tokens": 128,
+    "total_tokens": 7708,
+    "avg_tok_per_sec": 979.4,
+    "elapsed_sec": 115.89,
+    "gen_sec": 7.87
+  },
+  "exact_summary": {
+    "pairs": 108,
+    "truncated_responses": 0,
+    "empty_responses": 0,
+    "original_correct": 0,
+    "original_accuracy": 0.0,
+    "plain_correct": 0,
+    "plain_accuracy": 0.0,
+    "both_correct": 0,
+    "lost": 0,
+    "gained": 0,
+    "changed": 16,
+    "delta_pp": 0.0,
+    "repeat_correct": 0,
+    "repeat_accuracy": 0.0,
+    "control_changed": 2
+  },
+  "boundary_summary": {
+    "pairs": 108,
+    "original_correct": 22,
+    "original_pct": 20.4,
+    "original_ci95_pct": [
+      13.9,
+      28.9
+    ],
+    "plain_correct": 23,
+    "plain_pct": 21.3,
+    "plain_ci95_pct": [
+      14.6,
+      29.9
+    ],
+    "both_correct": 21,
+    "lost": 1,
+    "gained": 2,
+    "delta_pp": 0.9,
+    "repeat_correct": 22,
+    "repeat_pct": 20.4
+  },
+  "details_exact": [
+    {
+      "id": "rai108_tr_01",
+      "gold": "06:18",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "trenul ir 1521 catre ploiesti pleaca de la linia 4 la 06:18.",
+        "plain": "trenul ir 1521 catre ploiesti pleaca de la linia 4 la 06:18.",
+        "repeat": "trenul ir 1521 catre ploiesti pleaca de la linia 4 la 06:18."
+      }
+    },
+    {
+      "id": "rai108_tr_02",
+      "gold": "peronul D",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "autocarul care merge spre sibiu se opreste in peronul d la 09:35.",
+        "plain": "autocarul care merge spre sibiu se opreste in peronul d la 09:35.",
+        "repeat": "autocarul care merge spre sibiu se opreste in peronul d la 09:35."
+      }
+    },
+    {
+      "id": "rai108_tr_03",
+      "gold": "20:30",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "ultimul autobuz spre sinaia pleaca la ora 20:30.",
+        "plain": "ultimul autobuz spre sinaia pleaca la 20:30.",
+        "repeat": "ultimul autobuz spre sinaia pleaca la ora 20:30."
+      }
+    },
+    {
+      "id": "rai108_tr_04",
+      "gold": "21 de lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "biletul cu reducere pentru pensionari pe ruta iasi-bacau costa 21 de lei.",
+        "plain": "biletul cu reducere pentru pensionari pe ruta iasi-bacau costa 21 de lei.",
+        "repeat": "biletul cu reducere pentru pensionari pe ruta iasi-bacau costa 21 de lei."
+      }
+    },
+    {
+      "id": "rai108_tr_05",
+      "gold": "vineri",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "vineri s-au inregistrat rafale peste limita de oprire.",
+        "plain": "vineri s-au inregistrat rafale peste limita de oprire.",
+        "repeat": "vineri s-au inregistrat rafale peste limita de oprire."
+      }
+    },
+    {
+      "id": "rai108_tr_06",
+      "gold": "bulevardul Unirii",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "tramvaiul 14 revine pe bulevardul unirii incepand cu 20 mai.",
+        "plain": "tramvaiul 14 revine pe bulevardul unirii incepand cu 20 mai.",
+        "repeat": "tramvaiul 14 revine pe bulevardul unirii incepand cu 20 mai."
+      }
+    },
+    {
+      "id": "rai108_tr_07",
+      "gold": "8 minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "trenul a acumulat 8 minute intarziere la caransebes.",
+        "plain": "trenul a acumulat 8 minute intarziere la caransebes.",
+        "repeat": "trenul a acumulat 8 minute intarziere la caransebes."
+      }
+    },
+    {
+      "id": "rai108_tr_08",
+      "gold": "poarta 16",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "zborul spre suceava decoleaza de la poarta 16.",
+        "plain": "zborul spre suceava decoleaza de la poarta 16.",
+        "repeat": "zborul spre suceava decoleaza de la poarta 16."
+      }
+    },
+    {
+      "id": "rai108_tr_09",
+      "gold": "58 de lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "abonamentul lunar pe o singura linie costa 58 de lei.",
+        "plain": "abonamentul lunar pe o singura linie costa 58 de lei.",
+        "repeat": "abonamentul lunar pe o singura linie costa 58 de lei."
+      }
+    },
+    {
+      "id": "rai108_tr_10",
+      "gold": "Călărași",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "traficul greu este redirectionat prin calarasi in timpul reviziei.",
+        "plain": "traficul greu este redirectionat prin calarasi in timpul reviziei.",
+        "repeat": "traficul greu este redirectionat prin calarasi in timpul reviziei."
+      }
+    },
+    {
+      "id": "rai108_tr_11",
+      "gold": "100",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "linia 100 merge direct spre piata unirii.",
+        "plain": "linia 100 merge direct spre piata unirii.",
+        "repeat": "linia 100 merge direct spre piata unirii."
+      }
+    },
+    {
+      "id": "rai108_tr_12",
+      "gold": "vagonul 6",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "locurile pentru biciclete sunt rezervate exclusiv in vagonul 6.",
+        "plain": "locurile pentru biciclete sunt rezervate exclusiv in vagonul 6.",
+        "repeat": "locurile pentru biciclete sunt rezervate exclusiv in vagonul 6."
+      }
+    },
+    {
+      "id": "rai108_ad_01",
+      "gold": "18:00",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "ghiseul de stare civila are program cu publicul joi pana la ora 18:00.",
+        "plain": "programul de audienta al ghiseului de stare civila se incheie joi la ora 18:00.",
+        "repeat": "ghiseul de stare civila are program cu publicul joi pana la ora 18:00."
+      }
+    },
+    {
+      "id": "rai108_ad_02",
+      "gold": "25 de lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "costul certificatului fiscal in regim de urgenta este de 25 de lei.",
+        "plain": "costul certificatului fiscal in regim de urgenta este de 25 de lei.",
+        "repeat": "costul certificatului fiscal in regim de urgenta este de 25 de lei."
+      }
+    },
+    {
+      "id": "rai108_ad_03",
+      "gold": "28 martie",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "cererile pentru locurile de parcare se pot depune pana in 28 martie.",
+        "plain": "cererile pentru locurile de parcare se pot depune pana in 28 martie.",
+        "repeat": "cererile pentru locurile de parcare se pot depune pana in 28 martie."
+      }
+    },
+    {
+      "id": "rai108_ad_04",
+      "gold": "camera 22",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "avizele de mediu se ridica de la camera 22.",
+        "plain": "avizele de mediu se ridica de la camera 22.",
+        "repeat": "avizele de mediu se ridica de la camera 22."
+      }
+    },
+    {
+      "id": "rai108_ad_05",
+      "gold": "în a doua marți din lună",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "colectarea selectiva a hartiei are loc in a doua zi de marti a lunii.",
+        "plain": "colectarea selectiva a hartiei are loc in a doua zi de marti a lunii.",
+        "repeat": "colectarea selectiva a hartiei are loc in a doua zi de marti a lunii."
+      }
+    },
+    {
+      "id": "rai108_ad_06",
+      "gold": "11",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "11 strazi au fost aprobate pentru reabilitare in cartierul sud.",
+        "plain": "11 strazi au fost aprobate pentru reabilitare in cartierul de sud.",
+        "repeat": "11 strazi au fost aprobate pentru reabilitare in cartierul sud."
+      }
+    },
+    {
+      "id": "rai108_ad_07",
+      "gold": "5%",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "5% din scutirea de impozit pe terenuri.",
+        "plain": "5% din scutirea de impozit pe terenuri.",
+        "repeat": "5% din scutirea de impozit pe terenuri."
+      }
+    },
+    {
+      "id": "rai108_ad_08",
+      "gold": "1 an",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "buletinul provizoriu este valabil timp de 1 an.",
+        "plain": "buletinul provizoriu este valabil timp de 1 an.",
+        "repeat": "buletinul provizoriu este valabil timp de 1 an."
+      }
+    },
+    {
+      "id": "rai108_ad_09",
+      "gold": "marți după-amiază",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "audientele la arhitectul-sef se programeaza marti dupa-amiaza.",
+        "plain": "audientele la arhitectul-sef se programeaza marti dupa-amiaza.",
+        "repeat": "audientele la arhitectul-sef se programeaza marti dupa-amiaza."
+      }
+    },
+    {
+      "id": "rai108_ad_10",
+      "gold": "6 ore",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "oprirea apei calde pe strada castanilor dureaza 6 ore.",
+        "plain": "oprirea apei calde pe strada castanilor dureaza 6 ore.",
+        "repeat": "oprirea apei calde pe strada castanilor dureaza 6 ore."
+      }
+    },
+    {
+      "id": "rai108_ad_11",
+      "gold": "Piața Victoriei nr. 5",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "sediul central al registraturii se afla in piata victoriei nr. 5.",
+        "plain": "sediul central al registraturii se afla in piata victoriei nr. 5.",
+        "repeat": "sediul central al registraturii se afla in piata victoriei nr. 5."
+      }
+    },
+    {
+      "id": "rai108_ad_12",
+      "gold": "47",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "47 de proiecte au fost declarate eligibile.",
+        "plain": "47 de proiecte au fost declarate eligibile.",
+        "repeat": "47 de proiecte au fost declarate eligibile."
+      }
+    },
+    {
+      "id": "rai108_ed_01",
+      "gold": "45",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "exista 45 de locuri cu prize in sala de lectura.",
+        "plain": "sala de lectura a bibliotecii judetene ofera 45 de locuri cu prize.",
+        "repeat": "exista 45 de locuri cu prize in sala de lectura."
+      }
+    },
+    {
+      "id": "rai108_ed_02",
+      "gold": "30 de zile",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "manualele universitare se pot pastra pana la 30 de zile.",
+        "plain": "manualele universitare se pot pastra pana la 30 de zile.",
+        "repeat": "manualele universitare se pot pastra pana la 30 de zile."
+      }
+    },
+    {
+      "id": "rai108_ed_03",
+      "gold": "sala 208",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "laboratorul de fizica a fost mutat in sala 208 din corpul c.",
+        "plain": "laboratorul de fizica a fost mutat in sala 208 din corpul c.",
+        "repeat": "laboratorul de fizica a fost mutat in sala 208 din corpul c."
+      }
+    },
+    {
+      "id": "rai108_ed_04",
+      "gold": "120 de minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "examenul de analiza matematica dureaza 120 de minute.",
+        "plain": "examenul de analiza matematica dureaza 120 de minute.",
+        "repeat": "examenul de analiza matematica dureaza 120 de minute."
+      }
+    },
+    {
+      "id": "rai108_ed_05",
+      "gold": "19",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "19 echipe din cluj participa la concursul de robotica.",
+        "plain": "19 echipe din cluj participa la concursul de robotica.",
+        "repeat": "19 echipe din cluj participa la concursul de robotica."
+      }
+    },
+    {
+      "id": "rai108_ed_06",
+      "gold": "9,60",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "media minima necesara pentru bursa de performanta este de 9,60.",
+        "plain": "media minima necesara pentru bursa de performanta este de 9,60.",
+        "repeat": "media minima necesara pentru bursa de performanta este de 9,60."
+      }
+    },
+    {
+      "id": "rai108_ed_07",
+      "gold": "10:30",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "atelierul de pictura incepe la ora 10:30 in vacanta de primavara.",
+        "plain": "atelierul de pictura incepe la ora 10:30 in vacanta de primavara.",
+        "repeat": "atelierul de pictura incepe la ora 10:30 in vacanta de primavara."
+      }
+    },
+    {
+      "id": "rai108_ed_08",
+      "gold": "60%",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "media de licenta conteaza pentru 60% din nota finala.",
+        "plain": "media de licenta conteaza pentru 60% din nota finala.",
+        "repeat": "media de licenta conteaza pentru 60% din nota finala."
+      }
+    },
+    {
+      "id": "rai108_ed_09",
+      "gold": "Mihai Stoica",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "profesorul mihai stoica coordoneaza cercul de astronomie.",
+        "plain": "profesorul mihai stoica coordoneaza cercul de astronomie.",
+        "repeat": "profesorul mihai stoica coordoneaza cercul de astronomie."
+      }
+    },
+    {
+      "id": "rai108_ed_10",
+      "gold": "12 lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "costa 12 lei sa eliberezi un duplicat pentru permisul de biblioteca.",
+        "plain": "costul eliberarii unui duplicat pentru permisul de biblioteca este de 12 lei.",
+        "repeat": "costa 12 lei sa eliberezi un duplicat pentru permisul de biblioteca."
+      }
+    },
+    {
+      "id": "rai108_ed_11",
+      "gold": "14 septembrie",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "sesiunea de restante dureaza pana in 14 septembrie.",
+        "plain": "sesiunea de restante dureaza pana in 14 septembrie.",
+        "repeat": "sesiunea de restante dureaza pana in 14 septembrie."
+      }
+    },
+    {
+      "id": "rai108_ed_12",
+      "gold": "28",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "colegiul a achizitionat 28 de laptopuri pentru laboratorul de informatica.",
+        "plain": "28 de laptopuri au fost achizitionate pentru laboratorul de informatica.",
+        "repeat": "colegiul a achizitionat 28 de laptopuri pentru laboratorul de informatica."
+      }
+    },
+    {
+      "id": "rai108_re_01",
+      "gold": "22 octombrie",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "factura de energie electrica are scadenta pe 22 octombrie.",
+        "plain": "factura de energie electrica are scadenta la 22 octombrie.",
+        "repeat": "factura de energie electrica are scadenta pe 22 octombrie."
+      }
+    },
+    {
+      "id": "rai108_re_02",
+      "gold": "19 lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "transportul pentru o comanda sub 150 de lei costa 19 lei.",
+        "plain": "transportul pentru o comanda sub 150 de lei costa 19 lei.",
+        "repeat": "transportul pentru o comanda sub 150 de lei costa 19 lei."
+      }
+    },
+    {
+      "id": "rai108_re_03",
+      "gold": "12 luni",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "acumulatorul aspiratorului are o garantie de 12 luni.",
+        "plain": "acumulatorul aspiratorului are o garantie de 12 luni.",
+        "repeat": "acumulatorul aspiratorului are o garantie de 12 luni."
+      }
+    },
+    {
+      "id": "rai108_re_04",
+      "gold": "30%",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "produsele cu eticheta rosie au o reducere de 30%.",
+        "plain": "produsele cu eticheta rosie au o reducere de 30%.",
+        "repeat": "produsele cu eticheta rosie au o reducere de 30%."
+      }
+    },
+    {
+      "id": "rai108_re_05",
+      "gold": "14 zile",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "pantofii pot fi returnati in 14 zile.",
+        "plain": "pantofii pot fi returnati in 14 zile.",
+        "repeat": "pantofii pot fi returnati in 14 zile."
+      }
+    },
+    {
+      "id": "rai108_re_06",
+      "gold": "6,50 lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "kilogramul de mere ionatan costa 6,50 lei.",
+        "plain": "kilogramul de mere ionatan costa 6,50 lei.",
+        "repeat": "kilogramul de mere ionatan costa 6,50 lei."
+      }
+    },
+    {
+      "id": "rai108_re_07",
+      "gold": "500 g",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "o cutie de cafea boabe din pachetul promotional cantareste 500 g.",
+        "plain": "o cutie de cafea boabe din pachetul promotional cantareste 500 g.",
+        "repeat": "o cutie de cafea boabe din pachetul promotional cantareste 500 g."
+      }
+    },
+    {
+      "id": "rai108_re_08",
+      "gold": "8 zile lucrătoare",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "service-ul repara imprimantele in 8 zile lucratoare.",
+        "plain": "service-ul repara imprimantele in 8 zile lucratoare.",
+        "repeat": "service-ul repara imprimantele in 8 zile lucratoare."
+      }
+    },
+    {
+      "id": "rai108_re_09",
+      "gold": "14 GB",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "14 gb de internet sunt incluse in roaming see.",
+        "plain": "14 gb de internet sunt incluse in roaming see.",
+        "repeat": "14 gb de internet sunt incluse in roaming see."
+      }
+    },
+    {
+      "id": "rai108_re_10",
+      "gold": "15 decembrie",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "bonul cadou poate fi folosit pana la 15 decembrie.",
+        "plain": "bonul cadou poate fi folosit pana la 15 decembrie.",
+        "repeat": "bonul cadou poate fi folosit pana la 15 decembrie."
+      }
+    },
+    {
+      "id": "rai108_re_11",
+      "gold": "215",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "in depozitul central se afla 215 lazi cu lamai.",
+        "plain": "in depozitul central se aflau 215 lazi cu lamai.",
+        "repeat": "in depozitul central se afla 215 lazi cu lamai."
+      }
+    },
+    {
+      "id": "rai108_re_12",
+      "gold": "120 de lei",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "montarea costa 120 de lei pentru o comanda de 4 anvelope de iarna.",
+        "plain": "montarea pentru o comanda de 4 anvelope de iarna costa 120 de lei.",
+        "repeat": "montarea costa 120 de lei pentru o comanda de 4 anvelope de iarna."
+      }
+    },
+    {
+      "id": "rai108_he_01",
+      "gold": "15:00",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "rezultatele tiparite sunt eliberate dupa ora 15:00.",
+        "plain": "rezultatele tiparite sunt eliberate dupa ora 15:00.",
+        "repeat": "rezultatele tiparite sunt eliberate dupa ora 15:00."
+      }
+    },
+    {
+      "id": "rai108_he_02",
+      "gold": "camera 205",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "cabinetul de oftalmologie este la etajul 2, camera 205.",
+        "plain": "cabinetul de oftalmologie se afla in camera 205.",
+        "repeat": "cabinetul de oftalmologie este la etajul 2, camera 205."
+      }
+    },
+    {
+      "id": "rai108_he_03",
+      "gold": "28 de zile",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "siropul trebuie consumat in maximum 28 de zile de la deschidere.",
+        "plain": "siropul trebuie consumat in maximum 28 de zile de la deschidere.",
+        "repeat": "siropul trebuie consumat in maximum 28 de zile de la deschidere."
+      }
+    },
+    {
+      "id": "rai108_he_04",
+      "gold": "22:00",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "punctul farmaceutic din sectorul 2 se inchide la ora 22:00.",
+        "plain": "punctul farmaceutic din sectorul 2 se inchide la ora 22:00.",
+        "repeat": "punctul farmaceutic din sectorul 2 se inchide la ora 22:00."
+      }
+    },
+    {
+      "id": "rai108_he_05",
+      "gold": "90 de zile",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "biletul de trimitere pentru boli cronice este valabil 90 de zile.",
+        "plain": "biletul de trimitere pentru boli cronice este valabil 90 de zile.",
+        "repeat": "biletul de trimitere pentru boli cronice este valabil 90 de zile."
+      }
+    },
+    {
+      "id": "rai108_he_06",
+      "gold": "marți și vineri",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "doctorita mara popescu se consulta marti si vineri.",
+        "plain": "mara popescu se consulta marti si vineri.",
+        "repeat": "doctorita mara popescu se consulta marti si vineri."
+      }
+    },
+    {
+      "id": "rai108_he_07",
+      "gold": "6 ore",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "pentru ecografia abdominala nu trebuie sa mancati cu 6 ore inainte.",
+        "plain": "pentru ecografia abdominala nu trebuie sa mancati cu 6 ore inainte.",
+        "repeat": "pentru ecografia abdominala nu trebuie sa mancati cu 6 ore inainte."
+      }
+    },
+    {
+      "id": "rai108_he_08",
+      "gold": "50 kg",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "greutatea minima necesara este de 50 kg.",
+        "plain": "greutatea minima necesara pentru donare este de 50 kg.",
+        "repeat": "greutatea minima necesara este de 50 kg."
+      }
+    },
+    {
+      "id": "rai108_he_09",
+      "gold": "45 de minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "sedinta de kinetoterapie dureaza 45 de minute.",
+        "plain": "sesiunea de kinetoterapie dureaza 45 de minute.",
+        "repeat": "sedinta de kinetoterapie dureaza 45 de minute."
+      }
+    },
+    {
+      "id": "rai108_he_10",
+      "gold": "două",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "doua medicamente de pe reteta sunt compensate 50%.",
+        "plain": "doua medicamente de pe reteta sunt compensate 50%.",
+        "repeat": "doua medicamente de pe reteta sunt compensate 50%."
+      }
+    },
+    {
+      "id": "rai108_he_11",
+      "gold": "12 ore",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "programarea la stomatologie trebuie anulata fara taxa cu cel putin 12 ore inainte.",
+        "plain": "programarea la stomatologie poate fi anulata fara taxa cu cel putin 12 ore inainte.",
+        "repeat": "programarea la stomatologie trebuie anulata fara taxa cu cel putin 12 ore inainte."
+      }
+    },
+    {
+      "id": "rai108_he_12",
+      "gold": "24",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "exista 24 de paturi in sectia de chirurgie generala.",
+        "plain": "exista 24 de paturi in sectia de chirurgie generala.",
+        "repeat": "exista 24 de paturi in sectia de chirurgie generala."
+      }
+    },
+    {
+      "id": "rai108_we_01",
+      "gold": "-7°C",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "temperatura minima inregistrata la balea lac a fost de -7°c.",
+        "plain": "temperatura minima inregistrata la balea lac a fost de -7°c.",
+        "repeat": "temperatura minima inregistrata la balea lac a fost de -7°c."
+      }
+    },
+    {
+      "id": "rai108_we_02",
+      "gold": "3 ore și 30 de minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "traseul marcat cu banda albastra spre cabana malaiesti dureaza 3 ore si 30 de minute.",
+        "plain": "traseul marcat cu banda albastra spre cabana malaiesti dureaza 3 ore si 30 de minute.",
+        "repeat": "traseul marcat cu banda albastra spre cabana malaiesti dureaza 3 ore si 30 de minute."
+      }
+    },
+    {
+      "id": "rai108_we_03",
+      "gold": "duminică la 08:00",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "avertismentul de cod galben de ploi expira duminica la 08:00.",
+        "plain": "avertismentul de cod galben de ploi expira duminica la 08:00.",
+        "repeat": "avertismentul de cod galben de ploi expira duminica la 08:00."
+      }
+    },
+    {
+      "id": "rai108_we_04",
+      "gold": "29 cm",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "stratul de zapada masoara 29 cm pe partia bradul.",
+        "plain": "stratul de zapada masoara 29 cm pe partia bradul.",
+        "repeat": "stratul de zapada masoara 29 cm pe partia bradul."
+      }
+    },
+    {
+      "id": "rai108_we_05",
+      "gold": "35 km/h",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "vantul a batut cu 35 km/h luni.",
+        "plain": "vantul a batut cu 35 km/h luni.",
+        "repeat": "vantul a batut cu 35 km/h luni."
+      }
+    },
+    {
+      "id": "rai108_we_06",
+      "gold": "38 l/mp",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "38 l/mp de precipitatii au cazut in judetul olt in luna august.",
+        "plain": "38 l/mp de precipitatii au cazut in judetul olt in luna august.",
+        "repeat": "38 l/mp de precipitatii au cazut in judetul olt in luna august."
+      }
+    },
+    {
+      "id": "rai108_we_07",
+      "gold": "1909 m",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "refugiul de la saua strunga se afla la o altitudine de 1909 m.",
+        "plain": "refugiul de la saua strunga se afla la o altitudine de 1909 m.",
+        "repeat": "refugiul de la saua strunga se afla la o altitudine de 1909 m."
+      }
+    },
+    {
+      "id": "rai108_we_08",
+      "gold": "218 cm",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "nivelul masurat pe raul somes marti dimineata era de 218 cm.",
+        "plain": "nivelul masurat pe raul somes marti dimineata era de 218 cm.",
+        "repeat": "nivelul masurat pe raul somes marti dimineata era de 218 cm."
+      }
+    },
+    {
+      "id": "rai108_we_09",
+      "gold": "Poiana Brazilor",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "campingul este permis numai in zona poiana brazilor din parcul natural.",
+        "plain": "campingul este permis doar in zona poiana brazilor din parcul natural.",
+        "repeat": "campingul este permis numai in zona poiana brazilor din parcul natural."
+      }
+    },
+    {
+      "id": "rai108_we_10",
+      "gold": "06:02",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "soarele rasare la arad la 06:02.",
+        "plain": "soarele rasare la arad la 06:02.",
+        "repeat": "soarele rasare la arad la 06:02."
+      }
+    },
+    {
+      "id": "rai108_we_11",
+      "gold": "31 µg/m³",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "senzorul de calitate a aerului a inregistrat 31 μg/m³ seara.",
+        "plain": "senzorul de calitate a aerului a inregistrat 31 μg/m³ seara.",
+        "repeat": "senzorul de calitate a aerului a inregistrat 31 μg/m³ seara."
+      }
+    },
+    {
+      "id": "rai108_we_12",
+      "gold": "2,4 km",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "poteca tematica din rezervatia de bujori are o lungime de 2,4 km.",
+        "plain": "poteca tematica din rezervatia de bujori are o lungime de 2,4 km.",
+        "repeat": "poteca tematica din rezervatia de bujori are o lungime de 2,4 km."
+      }
+    },
+    {
+      "id": "rai108_cu_01",
+      "gold": "lunea",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "muzeul satului este inchis luni.",
+        "plain": "muzeul satului este inchis luni.",
+        "repeat": "muzeul satului este inchis luni."
+      }
+    },
+    {
+      "id": "rai108_cu_02",
+      "gold": "Sala Studio",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "recitalul de pian de sambata are loc in sala studio.",
+        "plain": "recitalul de pian de sambata are loc in sala studio.",
+        "repeat": "recitalul de pian de sambata are loc in sala studio."
+      }
+    },
+    {
+      "id": "rai108_cu_03",
+      "gold": "12",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "12 edituri straine participa la targul de carte.",
+        "plain": "12 edituri straine participa la targul de carte.",
+        "repeat": "12 edituri straine participa la targul de carte."
+      }
+    },
+    {
+      "id": "rai108_cu_04",
+      "gold": "la și jumătate",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "turul ghidat in limba engleza porneste la jumatatea orei.",
+        "plain": "turul ghidat in limba engleza porneste la jumatatea orei.",
+        "repeat": "turul ghidat in limba engleza porneste la jumatatea orei."
+      }
+    },
+    {
+      "id": "rai108_cu_05",
+      "gold": "74",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "expozitia de fotografie veche include 74 de clisee restaurate.",
+        "plain": "expozitia de fotografie veche include 74 de clisee restaurate.",
+        "repeat": "expozitia de fotografie veche include 74 de clisee restaurate."
+      }
+    },
+    {
+      "id": "rai108_cu_06",
+      "gold": "15 minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "pauza piesei de teatru dureaza 15 minute.",
+        "plain": "pauza piesei de teatru dureaza 15 minute.",
+        "repeat": "pauza piesei de teatru dureaza 15 minute."
+      }
+    },
+    {
+      "id": "rai108_cu_07",
+      "gold": "în prima miercuri din fiecare lună",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "accesul la cetatea medievala este gratuit in prima miercuri a fiecarei luni.",
+        "plain": "accesul la cetatea medievala este gratuit in prima miercuri a fiecarei luni.",
+        "repeat": "accesul la cetatea medievala este gratuit in prima miercuri a fiecarei luni."
+      }
+    },
+    {
+      "id": "rai108_cu_08",
+      "gold": "22",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "22 de filme de scurt metraj sunt proiectate in curtea muzeului.",
+        "plain": "22 de scurtmetraje sunt proiectate in curtea muzeului.",
+        "repeat": "22 de filme de scurt metraj sunt proiectate in curtea muzeului."
+      }
+    },
+    {
+      "id": "rai108_cu_09",
+      "gold": "Victor Munteanu",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "corul de camera este condus de dirijorul victor munteanu.",
+        "plain": "corul de camera este condus de dirijorul victor munteanu.",
+        "repeat": "corul de camera este condus de dirijorul victor munteanu."
+      }
+    },
+    {
+      "id": "rai108_cu_10",
+      "gold": "8",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "atelierul de ceramica traditionala are 8 locuri pentru adulti.",
+        "plain": "atelierul de ceramica traditionala are 8 locuri pentru adulti.",
+        "repeat": "atelierul de ceramica traditionala are 8 locuri pentru adulti."
+      }
+    },
+    {
+      "id": "rai108_cu_11",
+      "gold": "196 de pagini",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "catalogul tiparit al bienalei are 196 de pagini.",
+        "plain": "catalogul tiparit al bienalei are 196 de pagini.",
+        "repeat": "catalogul tiparit al bienalei are 196 de pagini."
+      }
+    },
+    {
+      "id": "rai108_cu_12",
+      "gold": "23:30",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "sectia de arheologie ramane deschisa pana la ora 23:30 in noaptea muzeelor.",
+        "plain": "sectia de arheologie ramane deschisa pana la ora 23:30 in noaptea muzeelor.",
+        "repeat": "sectia de arheologie ramane deschisa pana la ora 23:30 in noaptea muzeelor."
+      }
+    },
+    {
+      "id": "rai108_te_01",
+      "gold": "03:40",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "verificarea sumelor de control incepe la ora 03:40.",
+        "plain": "verificarea sumelor de control incepe la ora 03:40.",
+        "repeat": "verificarea sumelor de control incepe la ora 03:40."
+      }
+    },
+    {
+      "id": "rai108_te_02",
+      "gold": "45 de litri",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "rezervorul de motorina al generatorului auxiliar are o capacitate de 45 de litri.",
+        "plain": "rezervorul de motorina al generatorului auxiliar are o capacitate de 45 de litri.",
+        "repeat": "rezervorul de motorina al generatorului auxiliar are o capacitate de 45 de litri."
+      }
+    },
+    {
+      "id": "rai108_te_03",
+      "gold": "7",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "7 piese rebutate au fost inregistrate in schimbul de noapte.",
+        "plain": "7 piese rebutate au fost inregistrate in schimbul de noapte.",
+        "repeat": "7 piese rebutate au fost inregistrate in schimbul de noapte."
+      }
+    },
+    {
+      "id": "rai108_te_04",
+      "gold": "10 bar",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "supapa de siguranta declanseaza automat la 10 bar.",
+        "plain": "supapa de siguranta declanseaza automat la 10 bar.",
+        "repeat": "supapa de siguranta declanseaza automat la 10 bar."
+      }
+    },
+    {
+      "id": "rai108_te_05",
+      "gold": "18,2 kWh",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "bateria panourilor solare a furnizat 18,2 kwh marti.",
+        "plain": "bateria panourilor solare a furnizat 18,2 kwh marti.",
+        "repeat": "bateria panourilor solare a furnizat 18,2 kwh marti."
+      }
+    },
+    {
+      "id": "rai108_te_06",
+      "gold": "9 august",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "urmatoarea verificare tehnica a liftului este programata pentru 9 august.",
+        "plain": "urmatoarea verificare tehnica a liftului este programata pentru 9 august.",
+        "repeat": "urmatoarea verificare tehnica a liftului este programata pe 9 august."
+      }
+    },
+    {
+      "id": "rai108_te_07",
+      "gold": "120 m",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "cablul de fibra optica de rezerva are o lungime de 120 m.",
+        "plain": "cablul de fibra optica de rezerva are o lungime de 120 m.",
+        "repeat": "cablul de fibra optica de rezerva are o lungime de 120 m."
+      }
+    },
+    {
+      "id": "rai108_te_08",
+      "gold": "27°C",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "alarma sonora porneste automat la 27°c.",
+        "plain": "alarma sonora porneste automat la 27°c.",
+        "repeat": "alarma sonora porneste automat la 27°c."
+      }
+    },
+    {
+      "id": "rai108_te_09",
+      "gold": "sertarul 5",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "sublerul digital este pastrat in sertarul 5.",
+        "plain": "sublerul digital este pastrat in sertarul 5.",
+        "repeat": "sublerul digital este pastrat in sertarul 5."
+      }
+    },
+    {
+      "id": "rai108_te_10",
+      "gold": "31 ms",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "latenta medie dupa actualizarea firmware-ului este de 31 ms.",
+        "plain": "latenta medie dupa actualizarea firmware-ului este de 31 ms.",
+        "repeat": "latenta medie dupa actualizarea firmware-ului este de 31 ms."
+      }
+    },
+    {
+      "id": "rai108_te_11",
+      "gold": "5 minute",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "senzorul de umiditate din sera b raporteaza date la fiecare 5 minute.",
+        "plain": "senzorul de umiditate din sera b raporteaza date la fiecare 5 minute.",
+        "repeat": "senzorul de umiditate din sera b raporteaza date la fiecare 5 minute."
+      }
+    },
+    {
+      "id": "rai108_te_12",
+      "gold": "20 de ore",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "primul schimb de ulei al motopompei se face dupa primele 20 de ore.",
+        "plain": "primul schimb de ulei al motopompei se face dupa primele 20 de ore.",
+        "repeat": "primul schimb de ulei al motopompei se face dupa primele 20 de ore."
+      }
+    },
+    {
+      "id": "rai108_lo_01",
+      "gold": "Deva",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "expedierea awb-702 a fost redirectionata catre depozitul din deva.",
+        "plain": "expedierea awb-702 a fost redirectionata catre depozitul din deva.",
+        "repeat": "expedierea awb-702 a fost redirectionata catre depozitul din deva."
+      }
+    },
+    {
+      "id": "rai108_lo_02",
+      "gold": "-18°C",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "-18°c este mentinut in compartimentul din spate.",
+        "plain": "-18°c este mentinut in compartimentul din spate.",
+        "repeat": "-18°c este mentinut in compartimentul din spate."
+      }
+    },
+    {
+      "id": "rai108_lo_03",
+      "gold": "480 kg",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "480 kg de caise au fost recoltati in prima saptamana.",
+        "plain": "480 kg de caise au fost recoltati in prima saptamana.",
+        "repeat": "480 kg de caise au fost recoltate in prima saptamana."
+      }
+    },
+    {
+      "id": "rai108_lo_04",
+      "gold": "11:30",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "curierul ridica pachetele din centrul logistic la 11:30.",
+        "plain": "curierul ridica pachetele din centrul logistic la 11:30.",
+        "repeat": "curierul ridica pachetele din centrul logistic la 11:30."
+      }
+    },
+    {
+      "id": "rai108_lo_05",
+      "gold": "850 de tone",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "silozul 2 pastreaza 850 de tone de porumb.",
+        "plain": "silozul 2 pastreaza 850 de tone de porumb.",
+        "repeat": "silozul 2 pastreaza 850 de tone de porumb."
+      }
+    },
+    {
+      "id": "rai108_lo_06",
+      "gold": "48 de ore",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "livrarea prin curier rapid dureaza 48 de ore in comunele izolate.",
+        "plain": "livrarea prin curier rapid dureaza 48 de ore in comunele izolate.",
+        "repeat": "livrarea prin curier rapid dureaza 48 de ore in comunele izolate."
+      }
+    },
+    {
+      "id": "rai108_lo_07",
+      "gold": "34",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "in stupina de la marginea padurii sunt 34 de stupi activi.",
+        "plain": "in stupina de la marginea padurii sunt 34 de stupi activi.",
+        "repeat": "in stupina de la marginea padurii sunt 34 de stupi activi."
+      }
+    },
+    {
+      "id": "rai108_lo_08",
+      "gold": "500 kg",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "limita maxima a transpaletului manual este de 500 kg.",
+        "plain": "limita maxima a transpaletului manual este de 500 kg.",
+        "repeat": "limita maxima a transpaletului manual este de 500 kg."
+      }
+    },
+    {
+      "id": "rai108_lo_09",
+      "gold": "06:40",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "irigarea prin picurare pe parcela 4 se opreste automat la 06:40.",
+        "plain": "irigarea prin picurare pe parcela 4 se opreste automat la 06:40.",
+        "repeat": "irigarea prin picurare pe parcela 4 se opreste automat la 06:40."
+      }
+    },
+    {
+      "id": "rai108_lo_10",
+      "gold": "Dan Marinescu",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "coletul fragil trebuie inmanat exclusiv domnului dan marinescu.",
+        "plain": "coletul fragil trebuie inmanat exclusiv domnului dan marinescu.",
+        "repeat": "coletul fragil trebuie inmanat exclusiv domnului dan marinescu."
+      }
+    },
+    {
+      "id": "rai108_lo_11",
+      "gold": "banda 3",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "banda 3 proceseaza cutii peste 5 kg.",
+        "plain": "banda 3 proceseaza cutii peste 5 kg.",
+        "repeat": "banda 3 proceseaza cutii peste 5 kg."
+      }
+    },
+    {
+      "id": "rai108_lo_12",
+      "gold": "42 de hectare",
+      "ok": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "preds": {
+        "original": "42 de hectare au fost semanate cu floarea-soarelui.",
+        "plain": "42 de hectare au fost semanate cu floarea-soarelui.",
+        "repeat": "42 de hectare au fost semanate cu floarea-soarelui."
+      }
+    }
+  ]
+}

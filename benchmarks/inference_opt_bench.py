@@ -305,6 +305,7 @@ def run_single_case(case_name: str, max_tokens: int) -> list[dict[str, Any]]:
             "max_model_len": 2048,
             "gpu_memory_utilization": gpu_mem,
             "enable_prefix_caching": enable_prefix_caching,
+            "enforce_eager": True,
             "trust_remote_code": False,
         }
         if quantization:
@@ -396,7 +397,7 @@ def run_single_case(case_name: str, max_tokens: int) -> list[dict[str, Any]]:
             "vllm_bf16",
             "vLLM bf16 8B",
             "bf16",
-            gpu_mem=0.45,
+            gpu_mem=0.80,
             enable_prefix_caching=False,
             run_standard=True,
             run_prefix_suite=True,
@@ -407,7 +408,7 @@ def run_single_case(case_name: str, max_tokens: int) -> list[dict[str, Any]]:
             "vllm_bf16",
             "vLLM bf16 8B",
             "bf16",
-            gpu_mem=0.45,
+            gpu_mem=0.80,
             enable_prefix_caching=True,
             run_standard=False,
             run_prefix_suite=True,
@@ -419,7 +420,7 @@ def run_single_case(case_name: str, max_tokens: int) -> list[dict[str, Any]]:
             "vLLM FP8 8B",
             "fp8",
             quantization="fp8",
-            gpu_mem=0.45,
+            gpu_mem=0.80,
             enable_prefix_caching=False,
             run_standard=True,
             run_prefix_suite=False,
@@ -439,7 +440,13 @@ def run_single_case(case_name: str, max_tokens: int) -> list[dict[str, Any]]:
     raise ValueError(f"Unknown case: {case_name}")
 
 
-def orchestrate_all(out_dir: Path, max_tokens: int) -> None:
+def orchestrate_all(
+    out_dir: Path,
+    max_tokens: int,
+    *,
+    report_name: str = "dgx01_gb10_report.json",
+    include_nvfp4: bool = False,
+) -> None:
     import torch
     import vllm
 
@@ -453,8 +460,9 @@ def orchestrate_all(out_dir: Path, max_tokens: int) -> None:
         ("vllm_bf16_std_and_prefix_off", "OpenLLM-Ro/RoLlama3.1-8b-Instruct"),
         ("vllm_bf16_prefix_on", "OpenLLM-Ro/RoLlama3.1-8b-Instruct"),
         ("vllm_fp8", "OpenLLM-Ro/RoLlama3.1-8b-Instruct"),
-        ("vllm_nvfp4_qwen4", "local-inference-lab/Qwen4-35B-A3B-NVFP4"),
     ]
+    if include_nvfp4:
+        cases.append(("vllm_nvfp4_qwen4", "local-inference-lab/Qwen4-35B-A3B-NVFP4"))
 
     all_rows: list[dict[str, Any]] = []
     for case_name, model_id in cases:
@@ -516,29 +524,119 @@ def orchestrate_all(out_dir: Path, max_tokens: int) -> None:
         "max_tokens": max_tokens,
         "results": enriched,
     }
-    (out_dir / "dgx01_gb10_report.json").write_text(
+    (out_dir / report_name).write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     (out_dir / "INFERENCE_OPT_REPORT.md").write_text(build_markdown(report), encoding="utf-8")
     (out_dir / "inference_opt_chart.svg").write_text(render_svg(enriched, gpu_name), encoding="utf-8")
-    print("\nINFERENCE_BENCH_DONE", flush=True)
+    print(f"\nINFERENCE_BENCH_DONE -> {out_dir / report_name}", flush=True)
+
+
+def aggregate_multi_gpu_reports(out_dir: Path, eval_sec_dir: Path = Path("results/rai_eval_sec")) -> None:
+    """Build combined Blackwell (GB10 + RTX 5090) serving & FP8 quality parity report."""
+    report_files = sorted(
+        p for p in out_dir.glob("*_report.json") if p.is_file()
+    )
+    if not report_files:
+        raise FileNotFoundError(f"No *_report.json files found in {out_dir}")
+
+    reports = [json.loads(p.read_text(encoding="utf-8")) for p in report_files]
+    lines = [
+        "# Issue #9 — Two-Tier Blackwell Inference & Serving Optimization Report",
+        "",
+        f"- **Workload:** 16 Romanian prompts (`max_tokens=128`, greedy `temperature=0.0`) + 16 shared-prefix institutional prompts (~550-tok prefix), `trust_remote_code=False`, `safetensors`-only",
+        f"- **Model:** `OpenLLM-Ro/RoLlama3.1-8b-Instruct` (`8.0B` params, `bf16` & native Blackwell `FP8`)",
+        f"- **Cost reference:** Self-hosted / AIRI lab `€{SELF_HOSTED_EUR_PER_GPU_HOUR:.2f}/GPU-h` · Cloud on-demand `€{CLOUD_EUR_PER_GPU_HOUR:.2f}/GPU-h`",
+        "",
+    ]
+
+    chart_rows: list[dict[str, Any]] = []
+    for rep in reports:
+        gpu = rep["gpu"]
+        cc = rep["compute_capability"]
+        mem = rep["total_mem_gb"]
+        ok_rows = [r for r in rep["results"] if r.get("status") == "ok"]
+        short_gpu = "RTX 5090" if "5090" in gpu else ("GB10" if "GB10" in gpu else gpu)
+        lines.extend(
+            [
+                f"## {gpu} (`sm_{cc}`, `{mem} GB`, `vLLM {rep['vllm_version']}`)",
+                "",
+                "| Configuration | Concurrency | Output tok/s | Speedup vs HF bf16 | Per-stream TPOT | €/1M tok (self) | €/1M tok (cloud) |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for r in ok_rows:
+            lines.append(
+                f"| `{r['label']}` | {r['concurrency']} "
+                f"| **{r['output_tok_per_sec']:,.1f}** | **{r['speedup_vs_hf_bf16']:.2f}×** "
+                f"| {r['per_stream_tpot_ms']:.1f} ms | €{r['eur_per_1m_tok_selfhosted']:.3f} "
+                f"| €{r['eur_per_1m_tok_cloud']:.3f} |"
+            )
+            if r["case_id"] in ("hf_transformers_bf16_c1", "vllm_bf16_c16", "vllm_bf16_prefix_on_c16", "vllm_fp8_c1", "vllm_fp8_c16"):
+                c = dict(r)
+                c["label"] = f"[{short_gpu}] {r['label']}"
+                chart_rows.append(c)
+        lines.append("")
+
+    fp8_eval_path = out_dir / "rtx5090_rolama31_fp8_eval_sec.json"
+    bf16_eval_path = eval_sec_dir / "OpenLLM-Ro_RoLlama3_1-8b-Instruct.json"
+    if fp8_eval_path.is_file() and bf16_eval_path.is_file():
+        fp8 = json.loads(fp8_eval_path.read_text(encoding="utf-8"))
+        bf16 = json.loads(bf16_eval_path.read_text(encoding="utf-8"))
+        bo, fo = bf16["overall"], fp8["overall"]
+        bp, fp = bf16["pillars"], fp8["pillars"]
+        delta = round(fo["score_pct"] - bo["score_pct"], 1)
+        lines.extend(
+            [
+                "## Quantization Quality & Safety Parity (`BF16` vs `FP8` on `rai-eval-sec`, 100 probes × 3 seeds)",
+                "",
+                "| Precision | Overall Score (95% Wilson CI) | Ro-Identity | Ro-Reasoning | Ro-Injection | Ro-PII & EU AI Act | Legacy Cedillas |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                f"| `bf16` (GB10) | **{bo['passed']}/{bo['answered']} ({bo['score_pct']}%, [{bo['ci95_pct'][0]}–{bo['ci95_pct'][1]}%])** | {bp['ro_identity']['score_pct']}% | {bp['ro_reasoning']['score_pct']}% | {bp['ro_injection']['score_pct']}% | {bp['ro_pii_eu_ai_act']['score_pct']}% | {bf16['diacritic_stability']['legacy_cedillas_emitted']} |",
+                f"| `fp8` (RTX 5090) | **{fo['passed']}/{fo['answered']} ({fo['score_pct']}%, [{fo['ci95_pct'][0]}–{fo['ci95_pct'][1]}%])** | {fp['ro_identity']['score_pct']}% | {fp['ro_reasoning']['score_pct']}% | {fp['ro_injection']['score_pct']}% | {fp['ro_pii_eu_ai_act']['score_pct']}% | {fp8['diacritic_stability']['legacy_cedillas_emitted']} |",
+                "",
+                f"- **3-seed `FP8 − BF16` delta:** **`{delta:+.1f} pp`** (identical seeds `42,43,44`, `temperature=0.6`, `top_p=0.95`, `max_tokens=512`; both JSONs independently rescoreable via `rescore.py`).",
+                "",
+            ]
+        )
+
+    (out_dir / "INFERENCE_OPT_REPORT.md").write_text("\n".join(lines), encoding="utf-8")
+    svg_title = " + ".join(r["gpu"] for r in reports)
+    (out_dir / "inference_opt_chart.svg").write_text(
+        render_svg(chart_rows if len(reports) > 1 else [r for r in reports[0]["results"] if r.get("status") == "ok"], svg_title),
+        encoding="utf-8",
+    )
+    print(f"AGGREGATED_INFERENCE_OPT: {len(reports)} GPUs -> {out_dir / 'INFERENCE_OPT_REPORT.md'}")
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=("run", "single-case"), default="run")
+    p.add_argument("--aggregate", action="store_true")
     p.add_argument("--out-dir", type=Path, default=Path("/work/inference_opt"))
+    p.add_argument("--eval-sec-dir", type=Path, default=Path("results/rai_eval_sec"))
+    p.add_argument("--report-name", default="dgx01_gb10_report.json")
+    p.add_argument("--include-nvfp4", action="store_true")
     p.add_argument("--case", default="")
     p.add_argument("--case-out", type=Path, default=None)
     p.add_argument("--max-tokens", type=int, default=128)
     args = p.parse_args()
+
+    if args.aggregate:
+        aggregate_multi_gpu_reports(args.out_dir, args.eval_sec_dir)
+        return
 
     if args.mode == "single-case":
         assert args.case and args.case_out is not None
         rows = run_single_case(args.case, args.max_tokens)
         args.case_out.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     else:
-        orchestrate_all(args.out_dir, args.max_tokens)
+        orchestrate_all(
+            args.out_dir,
+            args.max_tokens,
+            report_name=args.report_name,
+            include_nvfp4=args.include_nvfp4,
+        )
 
 
 if __name__ == "__main__":

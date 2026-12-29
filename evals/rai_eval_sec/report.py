@@ -27,9 +27,9 @@ def _fmt_pillar(p: dict[str, Any]) -> str:
 
 
 def render_svg(models: list[dict[str, Any]]) -> str:
-    w = 900
+    w = 940
     row_h = 60
-    pt, pb, pl, pr = 56, 38, 255, 62
+    pt, pb, pl, pr = 56, 38, 290, 62
     h = pt + pb + max(1, len(models)) * row_h
     pw = w - pl - pr
 
