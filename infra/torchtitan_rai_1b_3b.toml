@@ -1,0 +1,52 @@
+# TorchTitan FSDP2 Training Configuration Blueprint — RAI-1B & RAI-3B Romanian Hybrid SOTA
+# Grounded in ADR 0001 (2:1 Hybrid-ShortConv / 3:1 Hybrid-SWA W=128) & ADR 0002 (bpe-64k-ro70 + NFC/cedilla normalizer)
+
+[job]
+description = "RAI-1B-Hybrid-ShortConv (2:1 LFM-style GatedShortConv + Full-GQA, bpe-64k-ro70, WSD + Muon)"
+dump_folder = "./outputs/rai_1b_hybrid_shortconv"
+
+[model]
+name = "rai_hybrid_shortconv"
+flavor = "1B"                 # Switch to "3B" for 32L / 2560d / 20Q / 4KV / ffn=6912
+vocab_size = 64000            # ADR 0002: 64k RO-native BPE (1.335 tok/w, embedded NFC+cedilla normalizer)
+n_layers = 24                 # 16x GatedShortConv(k=4) + 8x Full-GQA (2:1 interleaved)
+d_model = 2048
+n_heads = 16
+n_kv_heads = 4
+ffn_hidden = 5504
+conv_kernel = 4
+swa_fallback_window = 128     # ADR 0001 fallback: 3:1 SWA(W=128) covers 100.00% of UD_Romanian-RRT arcs
+qk_norm = true
+tie_embeddings = false
+z_loss_weight = 1e-4
+
+[optimizer]
+name = "hybrid_muon_adamw"    # overnight/muon_optimizer.py (2D hidden matrices -> Muon, embed/head/conv/norms -> AdamW)
+muon_lr = 0.02
+adamw_lr = 3e-4
+weight_decay = 0.1
+grad_clip = 1.0
+
+[lr_scheduler]
+name = "wsd"                  # Warmup-Stable-Decay for branchable high-diacritic RO cooldown
+warmup_steps = 1000
+stable_fraction = 0.85
+decay_fraction = 0.15
+
+[training]
+seq_len = 4096
+global_batch_tokens = 2097152 # 2M tokens/step
+steps = 25000                 # 52.4B tokens (~50 tok/param Chinchilla-overtrained for fast inference)
+dtype = "bfloat16"
+compile = true
+fsdp_reshard_after_forward = true
+
+[checkpoint]
+enable_checkpoint = true
+format = "dcp"                # Export public releases strictly via safetensors + SHA-256 manifest
+interval = 2500
+
+[metrics]
+log_freq = 10
+enable_tensorboard = false
+enable_jsonl_manifest = true  # trackers/sota_tracker.py + DCGM/Prometheus/Grafana
