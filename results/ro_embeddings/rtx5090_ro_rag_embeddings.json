@@ -1,0 +1,478 @@
+{
+  "benchmark": "ro-rag-eval-v1",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "num_passages": 96,
+  "num_queries_total": 144,
+  "variants": [
+    "diacritics",
+    "plain",
+    "romgleza"
+  ],
+  "models": [
+    {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "short_name": "Qwen3-Emb-0.6B",
+      "license": "Apache-2.0",
+      "pooling": "last_token",
+      "query_prefix": "Instruct: Given a Romanian search query, retrieve the most relevant Romanian passage.\nQuery: ",
+      "doc_prefix": "",
+      "max_length": 512,
+      "params_m": 595.8,
+      "emb_dim": 1024,
+      "load_sec": 40.66,
+      "peak_vram_mb": 2025.5,
+      "passages_per_sec": 614.7,
+      "queries_per_sec": 1166.8,
+      "single_query_p50_ms": 14.5,
+      "single_query_p95_ms": 168.41,
+      "overall": {
+        "recall@1": 100.0,
+        "recall@3": 100.0,
+        "recall@5": 100.0,
+        "mrr@10": 100.0,
+        "ndcg@10": 100.0
+      },
+      "by_variant": {
+        "diacritics": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "plain": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "romgleza": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        }
+      },
+      "by_domain": {
+        "education_culture": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "finance_banking": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "health_emergency": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "it_cyber_ai": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "legislation_admin": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "transport_energy": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        }
+      },
+      "diacritics_mrr_delta_pp": 0.0,
+      "romgleza_mrr_delta_pp": 0.0
+    },
+    {
+      "model_id": "intfloat/multilingual-e5-large-instruct",
+      "short_name": "mE5-large-inst",
+      "license": "MIT",
+      "pooling": "mean",
+      "query_prefix": "Instruct: Given a Romanian search query, retrieve the most relevant Romanian passage.\nQuery: ",
+      "doc_prefix": "",
+      "max_length": 512,
+      "params_m": 559.9,
+      "emb_dim": 1024,
+      "load_sec": 45.04,
+      "peak_vram_mb": 1169.0,
+      "passages_per_sec": 1627.3,
+      "queries_per_sec": 2221.0,
+      "single_query_p50_ms": 5.22,
+      "single_query_p95_ms": 7.52,
+      "overall": {
+        "recall@1": 100.0,
+        "recall@3": 100.0,
+        "recall@5": 100.0,
+        "mrr@10": 100.0,
+        "ndcg@10": 100.0
+      },
+      "by_variant": {
+        "diacritics": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "plain": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "romgleza": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        }
+      },
+      "by_domain": {
+        "education_culture": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "finance_banking": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "health_emergency": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "it_cyber_ai": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "legislation_admin": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "transport_energy": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        }
+      },
+      "diacritics_mrr_delta_pp": 0.0,
+      "romgleza_mrr_delta_pp": 0.0
+    },
+    {
+      "model_id": "intfloat/multilingual-e5-base",
+      "short_name": "mE5-base",
+      "license": "MIT",
+      "pooling": "mean",
+      "query_prefix": "query: ",
+      "doc_prefix": "passage: ",
+      "max_length": 512,
+      "params_m": 278.0,
+      "emb_dim": 768,
+      "load_sec": 31.87,
+      "peak_vram_mb": 624.4,
+      "passages_per_sec": 2992.0,
+      "queries_per_sec": 3587.2,
+      "single_query_p50_ms": 3.04,
+      "single_query_p95_ms": 3.31,
+      "overall": {
+        "recall@1": 98.61,
+        "recall@3": 100.0,
+        "recall@5": 100.0,
+        "mrr@10": 99.31,
+        "ndcg@10": 99.49
+      },
+      "by_variant": {
+        "diacritics": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "plain": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "romgleza": {
+          "recall@1": 95.83,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 97.92,
+          "ndcg@10": 98.46
+        }
+      },
+      "by_domain": {
+        "education_culture": {
+          "recall@1": 95.83,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 97.92,
+          "ndcg@10": 98.46
+        },
+        "finance_banking": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "health_emergency": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "it_cyber_ai": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "legislation_admin": {
+          "recall@1": 95.83,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 97.92,
+          "ndcg@10": 98.46
+        },
+        "transport_energy": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        }
+      },
+      "diacritics_mrr_delta_pp": 0.0,
+      "romgleza_mrr_delta_pp": -2.08
+    },
+    {
+      "model_id": "sentence-transformers/LaBSE",
+      "short_name": "LaBSE",
+      "license": "Apache-2.0",
+      "pooling": "pooler",
+      "query_prefix": "",
+      "doc_prefix": "",
+      "max_length": 256,
+      "params_m": 470.9,
+      "emb_dim": 768,
+      "load_sec": 64.76,
+      "peak_vram_mb": 986.8,
+      "passages_per_sec": 3238.7,
+      "queries_per_sec": 3601.7,
+      "single_query_p50_ms": 2.84,
+      "single_query_p95_ms": 3.03,
+      "overall": {
+        "recall@1": 97.92,
+        "recall@3": 100.0,
+        "recall@5": 100.0,
+        "mrr@10": 98.96,
+        "ndcg@10": 99.23
+      },
+      "by_variant": {
+        "diacritics": {
+          "recall@1": 97.92,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 98.96,
+          "ndcg@10": 99.23
+        },
+        "plain": {
+          "recall@1": 97.92,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 98.96,
+          "ndcg@10": 99.23
+        },
+        "romgleza": {
+          "recall@1": 97.92,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 98.96,
+          "ndcg@10": 99.23
+        }
+      },
+      "by_domain": {
+        "education_culture": {
+          "recall@1": 95.83,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 97.92,
+          "ndcg@10": 98.46
+        },
+        "finance_banking": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "health_emergency": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "it_cyber_ai": {
+          "recall@1": 91.67,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 95.83,
+          "ndcg@10": 96.92
+        },
+        "legislation_admin": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "transport_energy": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        }
+      },
+      "diacritics_mrr_delta_pp": 0.0,
+      "romgleza_mrr_delta_pp": 0.0
+    },
+    {
+      "model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "short_name": "mMPNet-base-v2",
+      "license": "Apache-2.0",
+      "pooling": "mean",
+      "query_prefix": "",
+      "doc_prefix": "",
+      "max_length": 256,
+      "params_m": 278.0,
+      "emb_dim": 768,
+      "load_sec": 36.06,
+      "peak_vram_mb": 623.2,
+      "passages_per_sec": 3127.7,
+      "queries_per_sec": 3591.5,
+      "single_query_p50_ms": 2.89,
+      "single_query_p95_ms": 3.13,
+      "overall": {
+        "recall@1": 94.44,
+        "recall@3": 99.31,
+        "recall@5": 99.31,
+        "mrr@10": 96.64,
+        "ndcg@10": 97.33
+      },
+      "by_variant": {
+        "diacritics": {
+          "recall@1": 97.92,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 98.96,
+          "ndcg@10": 99.23
+        },
+        "plain": {
+          "recall@1": 95.83,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 97.92,
+          "ndcg@10": 98.46
+        },
+        "romgleza": {
+          "recall@1": 89.58,
+          "recall@3": 97.92,
+          "recall@5": 97.92,
+          "mrr@10": 93.06,
+          "ndcg@10": 94.3
+        }
+      },
+      "by_domain": {
+        "education_culture": {
+          "recall@1": 95.83,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 97.92,
+          "ndcg@10": 98.46
+        },
+        "finance_banking": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "health_emergency": {
+          "recall@1": 91.67,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 95.14,
+          "ndcg@10": 96.38
+        },
+        "it_cyber_ai": {
+          "recall@1": 100.0,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 100.0,
+          "ndcg@10": 100.0
+        },
+        "legislation_admin": {
+          "recall@1": 83.33,
+          "recall@3": 100.0,
+          "recall@5": 100.0,
+          "mrr@10": 90.97,
+          "ndcg@10": 93.3
+        },
+        "transport_energy": {
+          "recall@1": 95.83,
+          "recall@3": 95.83,
+          "recall@5": 95.83,
+          "mrr@10": 95.83,
+          "ndcg@10": 95.83
+        }
+      },
+      "diacritics_mrr_delta_pp": -1.04,
+      "romgleza_mrr_delta_pp": -5.9
+    }
+  ]
+}

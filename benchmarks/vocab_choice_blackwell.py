@@ -39,7 +39,9 @@ CANDIDATE_TOKENIZERS: tuple[tuple[str, int], ...] = (
     ("neurograf-80k", 80192),
     ("bpe-96k-ro70", 98304),
     ("bpe-128k-ro70", 131072),
+    ("salamandra-256k", 256000),
 )
+SALAMANDRA_TOK_URL = "https://huggingface.co/BSC-LT/salamandra-2b/resolve/main/tokenizer.json"
 
 # ADR 0005 non-embedding dense decoder shapes (Llama/Qwen3-style, GQA, QK-Norm, SwiGLU, tied)
 ADR0005_SHAPES: tuple[dict[str, Any], ...] = (
@@ -111,7 +113,7 @@ def download_pax_tokenizer(name: str, cache_dir: Path) -> Path:
     if dest.is_file() and dest.stat().st_size > 100_000:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
-    url = f"{SPACE_RAW_BASE}/{name}/tokenizer.json"
+    url = SALAMANDRA_TOK_URL if name == "salamandra-256k" else f"{SPACE_RAW_BASE}/{name}/tokenizer.json"
     req = Request(url, headers={"User-Agent": "rai-lab-vocab-bench/1.0"})
     with urlopen(req, timeout=60) as resp:
         data = resp.read()
@@ -424,6 +426,7 @@ def render_vocab_svg(reports: list[dict[str, Any]]) -> str:
         "neurograf-80k": "#71717a",
         "bpe-96k-ro70": "#0891b2",
         "bpe-128k-ro70": "#7c3aed",
+        "salamandra-256k": "#dc2626",
     }
     for rep in reports:
         short_gpu = "RTX 5090" if "5090" in rep["gpu"] else ("GB10" if "GB10" in rep["gpu"] else rep["gpu"])
@@ -464,9 +467,9 @@ def render_vocab_svg(reports: list[dict[str, Any]]) -> str:
 
 def build_vocab_markdown(reports: list[dict[str, Any]]) -> str:
     lines = [
-        "# ADR 0002 Complement — Vocabulary Choice (`64k` vs `80k` vs `96k` vs `128k`) on Blackwell GPUs",
+        "# ADR 0002 Complement — Vocabulary Choice (`64k` vs `80k` vs `96k` vs `128k` vs `Salamandra-256k`) on Blackwell GPUs",
         "",
-        "> **Objective:** Complement pretraining `val_bpb` vocabulary selection (`pax-k/rai` ADR 0002 & ADR 0005) with real NVIDIA Blackwell hardware measurements of **effective Romanian words/sec (`tok/s ÷ fertility`)**, **`lm_head` latency share**, and **embedding VRAM overhead** across `150M`, `500M`, and `1B` dense decoder models using Pax's frozen Apache-2.0 tokenizers (`rai-llm/rai-tokenizer-demo`).",
+        "> **Objective:** Complement pretraining `val_bpb` vocabulary selection (`pax-k/rai` ADR 0002 & ADR 0005) with real NVIDIA Blackwell hardware measurements of **effective Romanian words/sec (`tok/s ÷ fertility`)**, **`lm_head` latency share**, and **embedding VRAM overhead** across `150M`, `500M`, and `1B` dense decoder models using Pax's frozen Apache-2.0 tokenizers (`rai-llm/rai-tokenizer-demo`) plus EU multilingual reference `BSC-LT/salamandra-2b` (`256k`, 35 EU languages + code).",
         "",
         "## 1. Romanian Fertility & Diacritic Hygiene (Multi-Domain RO Benchmark Corpus)",
         "",

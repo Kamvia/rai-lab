@@ -1,0 +1,230 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "batch_sizes": [
+    1,
+    16
+  ],
+  "contexts": [
+    1024,
+    4096,
+    8192
+  ],
+  "rows": [
+    {
+      "arch": "dense_gqa",
+      "params": 124670208,
+      "context_len": 1024,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 12.0,
+      "measured_kv_state_mb": 12.0,
+      "decode_tpot_ms": 7.235,
+      "decode_agg_tok_s": 138.2,
+      "decode_agg_ro_words_s": 103.5,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "dense_gqa",
+      "params": 124670208,
+      "context_len": 4096,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 48.0,
+      "measured_kv_state_mb": 48.0,
+      "decode_tpot_ms": 4.863,
+      "decode_agg_tok_s": 205.6,
+      "decode_agg_ro_words_s": 154.0,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "dense_gqa",
+      "params": 124670208,
+      "context_len": 8192,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 96.0,
+      "measured_kv_state_mb": 96.0,
+      "decode_tpot_ms": 5.157,
+      "decode_agg_tok_s": 193.9,
+      "decode_agg_ro_words_s": 145.2,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "dense_gqa",
+      "params": 124670208,
+      "context_len": 1024,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 192.0,
+      "measured_kv_state_mb": 192.0,
+      "decode_tpot_ms": 5.179,
+      "decode_agg_tok_s": 3089.1,
+      "decode_agg_ro_words_s": 2313.6,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "dense_gqa",
+      "params": 124670208,
+      "context_len": 4096,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 768.0,
+      "measured_kv_state_mb": 768.0,
+      "decode_tpot_ms": 7.37,
+      "decode_agg_tok_s": 2171.0,
+      "decode_agg_ro_words_s": 1626.0,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "dense_gqa",
+      "params": 124670208,
+      "context_len": 8192,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 1536.0,
+      "measured_kv_state_mb": 1536.0,
+      "decode_tpot_ms": 11.121,
+      "decode_agg_tok_s": 1438.7,
+      "decode_agg_ro_words_s": 1077.5,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_swa_gqa",
+      "params": 124670208,
+      "context_len": 1024,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 5.25,
+      "measured_kv_state_mb": 5.25,
+      "decode_tpot_ms": 4.846,
+      "decode_agg_tok_s": 206.3,
+      "decode_agg_ro_words_s": 154.5,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_swa_gqa",
+      "params": 124670208,
+      "context_len": 4096,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 14.25,
+      "measured_kv_state_mb": 14.25,
+      "decode_tpot_ms": 4.832,
+      "decode_agg_tok_s": 206.9,
+      "decode_agg_ro_words_s": 155.0,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_swa_gqa",
+      "params": 124670208,
+      "context_len": 8192,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 26.25,
+      "measured_kv_state_mb": 26.25,
+      "decode_tpot_ms": 4.746,
+      "decode_agg_tok_s": 210.7,
+      "decode_agg_ro_words_s": 157.8,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_swa_gqa",
+      "params": 124670208,
+      "context_len": 1024,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 84.0,
+      "measured_kv_state_mb": 84.0,
+      "decode_tpot_ms": 4.946,
+      "decode_agg_tok_s": 3234.6,
+      "decode_agg_ro_words_s": 2422.6,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_swa_gqa",
+      "params": 124670208,
+      "context_len": 4096,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 228.0,
+      "measured_kv_state_mb": 228.0,
+      "decode_tpot_ms": 5.057,
+      "decode_agg_tok_s": 3163.7,
+      "decode_agg_ro_words_s": 2369.5,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_swa_gqa",
+      "params": 124670208,
+      "context_len": 8192,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 420.0,
+      "measured_kv_state_mb": 420.0,
+      "decode_tpot_ms": 6.318,
+      "decode_agg_tok_s": 2532.3,
+      "decode_agg_ro_words_s": 1896.6,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_shortconv_gqa",
+      "params": 124497152,
+      "context_len": 1024,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 4.04,
+      "measured_kv_state_mb": 4.04,
+      "decode_tpot_ms": 3.623,
+      "decode_agg_tok_s": 276.0,
+      "decode_agg_ro_words_s": 206.7,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_shortconv_gqa",
+      "params": 124497152,
+      "context_len": 4096,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 16.04,
+      "measured_kv_state_mb": 16.04,
+      "decode_tpot_ms": 3.66,
+      "decode_agg_tok_s": 273.2,
+      "decode_agg_ro_words_s": 204.6,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_shortconv_gqa",
+      "params": 124497152,
+      "context_len": 8192,
+      "batch_size": 1,
+      "analytical_kv_state_mb": 32.04,
+      "measured_kv_state_mb": 32.04,
+      "decode_tpot_ms": 3.664,
+      "decode_agg_tok_s": 272.9,
+      "decode_agg_ro_words_s": 204.4,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_shortconv_gqa",
+      "params": 124497152,
+      "context_len": 1024,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 64.56,
+      "measured_kv_state_mb": 64.56,
+      "decode_tpot_ms": 3.731,
+      "decode_agg_tok_s": 4288.3,
+      "decode_agg_ro_words_s": 3211.7,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_shortconv_gqa",
+      "params": 124497152,
+      "context_len": 4096,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 256.56,
+      "measured_kv_state_mb": 256.56,
+      "decode_tpot_ms": 4.212,
+      "decode_agg_tok_s": 3799.1,
+      "decode_agg_ro_words_s": 2845.3,
+      "causal_max_diff": 0.0
+    },
+    {
+      "arch": "hybrid_shortconv_gqa",
+      "params": 124497152,
+      "context_len": 8192,
+      "batch_size": 16,
+      "analytical_kv_state_mb": 512.56,
+      "measured_kv_state_mb": 512.56,
+      "decode_tpot_ms": 5.67,
+      "decode_agg_tok_s": 2821.9,
+      "decode_agg_ro_words_s": 2113.5,
+      "causal_max_diff": 0.0
+    }
+  ]
+}

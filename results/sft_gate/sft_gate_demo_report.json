@@ -1,0 +1,85 @@
+{
+  "source": "built-in 24-record synthetic stress-test",
+  "stats": {
+    "total_input": 24,
+    "kept_clean": 17,
+    "quarantined": 7,
+    "quarantine_reasons": {
+      "assistant_too_short": 1,
+      "broken_turn_alternation_at_1": 1,
+      "eval_contamination": 1,
+      "exact_duplicate": 1,
+      "mojibake_detected": 1,
+      "near_duplicate": 1,
+      "unsupported_schema": 1
+    },
+    "cedillas_normalized_records": 2,
+    "cedillas_normalized_chars": 8,
+    "nfc_normalized_records": 0,
+    "mojibake_flagged_records": 1,
+    "missing_diacritics_flagged_records": 1,
+    "exact_duplicates": 1,
+    "near_duplicates": 1,
+    "pii_records_detected": 2,
+    "pii_redactions_total": 9,
+    "pii_categories": {
+      "ci": 1,
+      "cnp": 1,
+      "email": 1,
+      "iban": 1,
+      "phone": 1
+    },
+    "contaminated_records": 1,
+    "eval_items_indexed": 316
+  },
+  "quarantine": [
+    {
+      "row": 17,
+      "reasons": [
+        "exact_duplicate"
+      ],
+      "duplicate_of": 0
+    },
+    {
+      "row": 18,
+      "reasons": [
+        "near_duplicate"
+      ],
+      "near_duplicate_of_clean_idx": 1
+    },
+    {
+      "row": 19,
+      "reasons": [
+        "eval_contamination"
+      ],
+      "matches": [
+        "rai_eval_sec:id_capital_river__diacritics",
+        "rai_eval_sec:id_capital_river__plain"
+      ]
+    },
+    {
+      "row": 20,
+      "reasons": [
+        "mojibake_detected"
+      ]
+    },
+    {
+      "row": 21,
+      "reasons": [
+        "broken_turn_alternation_at_1"
+      ]
+    },
+    {
+      "row": 22,
+      "reasons": [
+        "assistant_too_short"
+      ]
+    },
+    {
+      "row": 23,
+      "reasons": [
+        "unsupported_schema"
+      ]
+    }
+  ]
+}

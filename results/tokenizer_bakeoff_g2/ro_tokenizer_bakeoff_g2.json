@@ -1,0 +1,405 @@
+{
+  "benchmark": "ro-tokenizer-bakeoff-g2-v1",
+  "domains": [
+    "forums_romgleza",
+    "legislation_admin",
+    "literature_classic",
+    "news_economy"
+  ],
+  "cedilla_sentences": 16,
+  "clitics_count": 30,
+  "inflection_forms_count": 48,
+  "minimal_pairs_count": 20,
+  "results": [
+    {
+      "name": "pax-bpe-128k-ro70",
+      "family": "RO-native",
+      "vocab_size": 128000,
+      "normalizer": "Sequence",
+      "overall_tok_per_word": 1.2528,
+      "overall_bytes_per_tok": 5.559,
+      "words_per_1000_tok": 798.2,
+      "strip_diacritics_inflation_pct": 1.02,
+      "cedilla_exact_id_match_pct": 100.0,
+      "cedilla_token_inflation_pct": 0.0,
+      "clitics_tok_per_form": 2.4,
+      "clitics_le2_tok_pct": 66.7,
+      "inflection_tok_per_form": 2.25,
+      "inflection_stem_consistency_pct": 75.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.1902,
+          "bytes_per_tok": 6.459,
+          "strip_diac_inflation_pct": 0.52
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.2513,
+          "bytes_per_tok": 5.393,
+          "strip_diac_inflation_pct": 1.26
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.3721,
+          "bytes_per_tok": 4.712,
+          "strip_diac_inflation_pct": -0.85
+        },
+        "literature_classic": {
+          "tok_per_word": 1.1966,
+          "bytes_per_tok": 5.864,
+          "strip_diac_inflation_pct": 3.29
+        }
+      }
+    },
+    {
+      "name": "pax-bpe-96k-ro70",
+      "family": "RO-native",
+      "vocab_size": 96000,
+      "normalizer": "Sequence",
+      "overall_tok_per_word": 1.2784,
+      "overall_bytes_per_tok": 5.448,
+      "words_per_1000_tok": 782.2,
+      "strip_diacritics_inflation_pct": 0.89,
+      "cedilla_exact_id_match_pct": 100.0,
+      "cedilla_token_inflation_pct": 0.0,
+      "clitics_tok_per_form": 2.53,
+      "clitics_le2_tok_pct": 60.0,
+      "inflection_tok_per_form": 2.48,
+      "inflection_stem_consistency_pct": 91.7,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.2025,
+          "bytes_per_tok": 6.393,
+          "strip_diac_inflation_pct": 0.51
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.2723,
+          "bytes_per_tok": 5.305,
+          "strip_diac_inflation_pct": 1.23
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.3837,
+          "bytes_per_tok": 4.672,
+          "strip_diac_inflation_pct": 0.84
+        },
+        "literature_classic": {
+          "tok_per_word": 1.2528,
+          "bytes_per_tok": 5.601,
+          "strip_diac_inflation_pct": 0.9
+        }
+      }
+    },
+    {
+      "name": "neurograf-80k (raw)",
+      "family": "RO-native",
+      "vocab_size": 80192,
+      "normalizer": "none",
+      "overall_tok_per_word": 1.3011,
+      "overall_bytes_per_tok": 5.353,
+      "words_per_1000_tok": 768.6,
+      "strip_diacritics_inflation_pct": 1.09,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": 89.77,
+      "clitics_tok_per_form": 2.4,
+      "clitics_le2_tok_pct": 63.3,
+      "inflection_tok_per_form": 2.19,
+      "inflection_stem_consistency_pct": 75.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.2331,
+          "bytes_per_tok": 6.234,
+          "strip_diac_inflation_pct": 1.49
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.2356,
+          "bytes_per_tok": 5.462,
+          "strip_diac_inflation_pct": 1.27
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.4709,
+          "bytes_per_tok": 4.395,
+          "strip_diac_inflation_pct": -0.4
+        },
+        "literature_classic": {
+          "tok_per_word": 1.2697,
+          "bytes_per_tok": 5.527,
+          "strip_diac_inflation_pct": 2.21
+        }
+      }
+    },
+    {
+      "name": "neurograf-80k (+cedilla fix)",
+      "family": "RO-native-patched",
+      "vocab_size": 80192,
+      "normalizer": "patched:NFC+cedilla",
+      "overall_tok_per_word": 1.3011,
+      "overall_bytes_per_tok": 5.353,
+      "words_per_1000_tok": 768.6,
+      "strip_diacritics_inflation_pct": 1.09,
+      "cedilla_exact_id_match_pct": 100.0,
+      "cedilla_token_inflation_pct": 0.0,
+      "clitics_tok_per_form": 2.4,
+      "clitics_le2_tok_pct": 63.3,
+      "inflection_tok_per_form": 2.19,
+      "inflection_stem_consistency_pct": 75.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.2331,
+          "bytes_per_tok": 6.234,
+          "strip_diac_inflation_pct": 1.49
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.2356,
+          "bytes_per_tok": 5.462,
+          "strip_diac_inflation_pct": 1.27
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.4709,
+          "bytes_per_tok": 4.395,
+          "strip_diac_inflation_pct": -0.4
+        },
+        "literature_classic": {
+          "tok_per_word": 1.2697,
+          "bytes_per_tok": 5.527,
+          "strip_diac_inflation_pct": 2.21
+        }
+      }
+    },
+    {
+      "name": "pax-bpe-64k-ro70",
+      "family": "RO-native",
+      "vocab_size": 64000,
+      "normalizer": "Sequence",
+      "overall_tok_per_word": 1.3352,
+      "overall_bytes_per_tok": 5.216,
+      "words_per_1000_tok": 749.0,
+      "strip_diacritics_inflation_pct": 0.74,
+      "cedilla_exact_id_match_pct": 100.0,
+      "cedilla_token_inflation_pct": 0.0,
+      "clitics_tok_per_form": 2.53,
+      "clitics_le2_tok_pct": 60.0,
+      "inflection_tok_per_form": 2.65,
+      "inflection_stem_consistency_pct": 91.7,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.2822,
+          "bytes_per_tok": 5.995,
+          "strip_diac_inflation_pct": 0.48
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.3037,
+          "bytes_per_tok": 5.177,
+          "strip_diac_inflation_pct": 0.8
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.4419,
+          "bytes_per_tok": 4.484,
+          "strip_diac_inflation_pct": 0.0
+        },
+        "literature_classic": {
+          "tok_per_word": 1.3146,
+          "bytes_per_tok": 5.338,
+          "strip_diac_inflation_pct": 1.71
+        }
+      }
+    },
+    {
+      "name": "salamandra-2b-256k",
+      "family": "EU-35-lang",
+      "vocab_size": 256000,
+      "normalizer": "none",
+      "overall_tok_per_word": 1.6122,
+      "overall_bytes_per_tok": 4.32,
+      "words_per_1000_tok": 620.3,
+      "strip_diacritics_inflation_pct": 3.0,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": -3.02,
+      "clitics_tok_per_form": 4.47,
+      "clitics_le2_tok_pct": 0.0,
+      "inflection_tok_per_form": 2.83,
+      "inflection_stem_consistency_pct": 100.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.6074,
+          "bytes_per_tok": 4.782,
+          "strip_diac_inflation_pct": 4.58
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.5236,
+          "bytes_per_tok": 4.43,
+          "strip_diac_inflation_pct": 4.81
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.5872,
+          "bytes_per_tok": 4.073,
+          "strip_diac_inflation_pct": 1.1
+        },
+        "literature_classic": {
+          "tok_per_word": 1.736,
+          "bytes_per_tok": 4.042,
+          "strip_diac_inflation_pct": 1.62
+        }
+      }
+    },
+    {
+      "name": "gemma-2-256k",
+      "family": "Multilingual",
+      "vocab_size": 256000,
+      "normalizer": "Replace",
+      "overall_tok_per_word": 1.8395,
+      "overall_bytes_per_tok": 3.786,
+      "words_per_1000_tok": 543.6,
+      "strip_diacritics_inflation_pct": -3.09,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": 2.28,
+      "clitics_tok_per_form": 4.9,
+      "clitics_le2_tok_pct": 0.0,
+      "inflection_tok_per_form": 4.02,
+      "inflection_stem_consistency_pct": 100.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.8282,
+          "bytes_per_tok": 4.205,
+          "strip_diac_inflation_pct": -0.67
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.7749,
+          "bytes_per_tok": 3.802,
+          "strip_diac_inflation_pct": -2.06
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.6802,
+          "bytes_per_tok": 3.848,
+          "strip_diac_inflation_pct": -1.04
+        },
+        "literature_classic": {
+          "tok_per_word": 2.073,
+          "bytes_per_tok": 3.385,
+          "strip_diac_inflation_pct": -7.59
+        }
+      }
+    },
+    {
+      "name": "mistral-tekken-131k",
+      "family": "Multilingual",
+      "vocab_size": 131072,
+      "normalizer": "none",
+      "overall_tok_per_word": 1.9361,
+      "overall_bytes_per_tok": 3.597,
+      "words_per_1000_tok": 516.5,
+      "strip_diacritics_inflation_pct": -2.71,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": 21.09,
+      "clitics_tok_per_form": 4.17,
+      "clitics_le2_tok_pct": 0.0,
+      "inflection_tok_per_form": 4.27,
+      "inflection_stem_consistency_pct": 100.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.9755,
+          "bytes_per_tok": 3.891,
+          "strip_diac_inflation_pct": -0.93
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.8691,
+          "bytes_per_tok": 3.611,
+          "strip_diac_inflation_pct": -2.52
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.7558,
+          "bytes_per_tok": 3.682,
+          "strip_diac_inflation_pct": 0.33
+        },
+        "literature_classic": {
+          "tok_per_word": 2.1461,
+          "bytes_per_tok": 3.27,
+          "strip_diac_inflation_pct": -6.81
+        }
+      }
+    },
+    {
+      "name": "llama-3.1-128k",
+      "family": "Multilingual",
+      "vocab_size": 128256,
+      "normalizer": "none",
+      "overall_tok_per_word": 2.2315,
+      "overall_bytes_per_tok": 3.121,
+      "words_per_1000_tok": 448.1,
+      "strip_diacritics_inflation_pct": -11.33,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": -1.75,
+      "clitics_tok_per_form": 4.57,
+      "clitics_le2_tok_pct": 0.0,
+      "inflection_tok_per_form": 5.08,
+      "inflection_stem_consistency_pct": 100.0,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 2.2699,
+          "bytes_per_tok": 3.386,
+          "strip_diac_inflation_pct": -8.65
+        },
+        "legislation_admin": {
+          "tok_per_word": 2.1257,
+          "bytes_per_tok": 3.175,
+          "strip_diac_inflation_pct": -11.08
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.9767,
+          "bytes_per_tok": 3.271,
+          "strip_diac_inflation_pct": -7.35
+        },
+        "literature_classic": {
+          "tok_per_word": 2.5562,
+          "bytes_per_tok": 2.745,
+          "strip_diac_inflation_pct": -16.7
+        }
+      }
+    },
+    {
+      "name": "qwen3-152k",
+      "family": "Multilingual",
+      "vocab_size": 151669,
+      "normalizer": "NFC",
+      "overall_tok_per_word": 2.2472,
+      "overall_bytes_per_tok": 3.099,
+      "words_per_1000_tok": 445.0,
+      "strip_diacritics_inflation_pct": -11.06,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": -1.01,
+      "clitics_tok_per_form": 3.57,
+      "clitics_le2_tok_pct": 33.3,
+      "inflection_tok_per_form": 4.08,
+      "inflection_stem_consistency_pct": 91.7,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 2.2822,
+          "bytes_per_tok": 3.368,
+          "strip_diac_inflation_pct": -8.6
+        },
+        "legislation_admin": {
+          "tok_per_word": 2.178,
+          "bytes_per_tok": 3.099,
+          "strip_diac_inflation_pct": -10.82
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.9709,
+          "bytes_per_tok": 3.28,
+          "strip_diac_inflation_pct": -7.08
+        },
+        "literature_classic": {
+          "tok_per_word": 2.5562,
+          "bytes_per_tok": 2.745,
+          "strip_diac_inflation_pct": -16.26
+        }
+      }
+    }
+  ]
+}
