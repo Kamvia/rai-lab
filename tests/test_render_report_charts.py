@@ -50,11 +50,16 @@ class TestRenderReportCharts(unittest.TestCase):
                 REPO_ROOT / "SOTA_STACK_AND_SPRINT01_PROPOSAL.md",
                 REPO_ROOT / "evals" / "rai_eval_sec" / "README.md",
                 REPO_ROOT / "evals" / "diacritics" / "README.md",
+                REPO_ROOT / "evals" / "lm_eval_tasks" / "README.md",
             ]
         )
         for md in reports:
             txt = md.read_text(encoding="utf-8")
-            imgs = re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", txt)
+            imgs = [
+                rel
+                for rel in re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", txt)
+                if not rel.startswith(("http://", "https://"))
+            ]
             self.assertGreaterEqual(len(imgs), 1, f"Report/README missing embedded SVG chart: {md}")
             for rel in imgs:
                 target = (md.parent / rel).resolve()
