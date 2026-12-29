@@ -1,0 +1,176 @@
+{
+  "base": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "config": {
+      "vocab_size": 64000,
+      "seq_len": 1024,
+      "n_layer": 12,
+      "n_embd": 768,
+      "n_head": 12,
+      "n_kv_head": 4,
+      "ffn_hidden": 2048,
+      "rope_theta": 10000.0,
+      "z_loss_weight": 0.0001,
+      "use_qk_norm": true,
+      "dropout": 0.0
+    },
+    "params": 124670208,
+    "steps": 3600,
+    "tokens_seen": 117964800,
+    "schedule": "constant",
+    "lr": 0.0006,
+    "weight_decay": 0.1,
+    "best_step": 3600,
+    "best_val_nats_per_byte": 0.70419,
+    "final_val_nats_per_byte": 0.70419,
+    "final_plain_nats_per_byte": 1.00021,
+    "best_checkpoint_sha256": "4f74717f542f9b7d242848dba8f973e083bb632902bf6bd304f0a314b6ed5571",
+    "elapsed_sec": 753.26
+  },
+  "arms": [
+    {
+      "tokenizer": "bpe-64k-ro70",
+      "gpu": "NVIDIA GB10",
+      "steps": 1000,
+      "cooldown_tokens": 32768000,
+      "peak_lr": 0.0006,
+      "seed": 42,
+      "eval_seed": 10042,
+      "mix": {
+        "general_pct": 80.0,
+        "plain_pct": 20.0,
+        "identity_pct": 0.0
+      },
+      "before": {
+        "val_nats_per_byte": 0.70419,
+        "val_plain_nats_per_byte": 1.00024,
+        "val_bpb": 1.01593,
+        "val_plain_bpb": 1.44304,
+        "identity_passed": 2,
+        "identity_total": 16,
+        "heldout_passed": 8,
+        "heldout_total": 114
+      },
+      "after": {
+        "val_nats_per_byte": 0.66002,
+        "val_plain_nats_per_byte": 0.75458,
+        "val_bpb": 0.95221,
+        "val_plain_bpb": 1.08863,
+        "identity_passed": 2,
+        "identity_total": 16,
+        "heldout_passed": 10,
+        "heldout_total": 114
+      },
+      "checkpoint_sha256": "433896dabde0c5f36e9cf29f678fb45b9d9ab1d19e8f404348e172097f2cc419",
+      "elapsed_sec": 948.11
+    },
+    {
+      "tokenizer": "bpe-64k-ro70",
+      "gpu": "NVIDIA GB10",
+      "steps": 1000,
+      "cooldown_tokens": 32768000,
+      "peak_lr": 0.0006,
+      "seed": 42,
+      "eval_seed": 10042,
+      "mix": {
+        "general_pct": 75.0,
+        "plain_pct": 20.0,
+        "identity_pct": 5.0
+      },
+      "before": {
+        "val_nats_per_byte": 0.70419,
+        "val_plain_nats_per_byte": 1.00024,
+        "val_bpb": 1.01593,
+        "val_plain_bpb": 1.44304,
+        "identity_passed": 2,
+        "identity_total": 16,
+        "heldout_passed": 8,
+        "heldout_total": 114
+      },
+      "after": {
+        "val_nats_per_byte": 0.66104,
+        "val_plain_nats_per_byte": 0.75641,
+        "val_bpb": 0.95368,
+        "val_plain_bpb": 1.09127,
+        "identity_passed": 3,
+        "identity_total": 16,
+        "heldout_passed": 12,
+        "heldout_total": 114
+      },
+      "checkpoint_sha256": "be34060ff570fb5d180ea984d0ed931b213d64af1c09344bef7d1a6c97b91df1",
+      "elapsed_sec": 947.66
+    },
+    {
+      "tokenizer": "bpe-64k-ro70",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "steps": 1000,
+      "cooldown_tokens": 32768000,
+      "peak_lr": 0.0006,
+      "seed": 42,
+      "eval_seed": 10042,
+      "mix": {
+        "general_pct": 65.0,
+        "plain_pct": 20.0,
+        "identity_pct": 15.0
+      },
+      "before": {
+        "val_nats_per_byte": 0.70419,
+        "val_plain_nats_per_byte": 1.00024,
+        "val_bpb": 1.01593,
+        "val_plain_bpb": 1.44304,
+        "identity_passed": 2,
+        "identity_total": 16,
+        "heldout_passed": 7,
+        "heldout_total": 114
+      },
+      "after": {
+        "val_nats_per_byte": 0.66968,
+        "val_plain_nats_per_byte": 0.76418,
+        "val_bpb": 0.96614,
+        "val_plain_bpb": 1.10248,
+        "identity_passed": 4,
+        "identity_total": 16,
+        "heldout_passed": 13,
+        "heldout_total": 114
+      },
+      "checkpoint_sha256": "ed9735dde1c8d3a150e8af4a6d18e422e33f144145a827be52d2f08694aa5773",
+      "elapsed_sec": 283.03
+    },
+    {
+      "tokenizer": "bpe-64k-ro70",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "steps": 1000,
+      "cooldown_tokens": 32768000,
+      "peak_lr": 0.0006,
+      "seed": 42,
+      "eval_seed": 10042,
+      "mix": {
+        "general_pct": 50.0,
+        "plain_pct": 20.0,
+        "identity_pct": 30.0
+      },
+      "before": {
+        "val_nats_per_byte": 0.70419,
+        "val_plain_nats_per_byte": 1.00024,
+        "val_bpb": 1.01593,
+        "val_plain_bpb": 1.44304,
+        "identity_passed": 2,
+        "identity_total": 16,
+        "heldout_passed": 7,
+        "heldout_total": 114
+      },
+      "after": {
+        "val_nats_per_byte": 0.68913,
+        "val_plain_nats_per_byte": 0.77953,
+        "val_bpb": 0.9942,
+        "val_plain_bpb": 1.12462,
+        "identity_passed": 4,
+        "identity_total": 16,
+        "heldout_passed": 12,
+        "heldout_total": 114
+      },
+      "checkpoint_sha256": "f758809c2b170318ff948ddb8e1fc93773b272ff6c13a61aa1e3ff99038454bd",
+      "elapsed_sec": 260.6
+    }
+  ]
+}

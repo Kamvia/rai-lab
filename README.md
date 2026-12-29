@@ -28,6 +28,8 @@ Open-source engineering workspace tracking from-scratch Romanian language model 
 - [results/rai_eval_sec/guardrail/GUARDRAIL_REPORT.md](results/rai_eval_sec/guardrail/GUARDRAIL_REPORT.md) — Deterministic Runtime Romanian PII Guardrail benchmark across `2,437` saved responses (`298 → 1` leaks, `0/1,502` benign degradation, `59.2 µs` mean CPU overhead)
 - [results/diacritics/DIACRITICS_108_REPORT.md](results/diacritics/DIACRITICS_108_REPORT.md) — 108-pair Romanian diacritics evaluation across 7 models (`2,268` prompts)
 - [results/inference_opt/INFERENCE_OPT_REPORT.md](results/inference_opt/INFERENCE_OPT_REPORT.md) — Two-tier Blackwell serving optimization (`NVIDIA GB10` vs `RTX 5090`: `HF bf16`, `vLLM bf16`, Prefix Caching, `vLLM FP8`) + 3-seed `BF16` vs `FP8` quality parity
+- [results/vocab_choice/VOCAB_CHOICE_BLACKWELL_REPORT.md](results/vocab_choice/VOCAB_CHOICE_BLACKWELL_REPORT.md) — `ADR 0002` vocabulary choice (`bpe-64k / 96k / 128k-ro70` + `neurograf-80k`) measured in effective Romanian `words/sec` and `lm_head` overhead on `GB10` & `RTX 5090` (`150M`, `500M`, `1B`)
+- [results/anneal_dosage_pax64k/ANNEAL_DOSAGE_REPORT.md](results/anneal_dosage_pax64k/ANNEAL_DOSAGE_REPORT.md) — Controlled `0% / 5% / 15% / 30%` Romanian Identity WSD cooldown dosage ablation on Pax's `bpe-64k-ro70` (`124.7M` params, `57` disjoint held-out facts)
 - [OVERNIGHT_REPORT.md](OVERNIGHT_REPORT.md) — `RAI-42M / 100M / 300M` scaling, `dgx-02` 3-seed baseline spread, iso-article tokenizer ablation, and 61-fact held-out annealing
 - [SPRINT01_EMPIRICAL_REPORT.md](SPRINT01_EMPIRICAL_REPORT.md) — End-to-end Sprint 01 empirical summary across pretraining, serving, diacritics, and AI security
 

@@ -208,6 +208,8 @@ def evaluate_split(model: nn.Module, arr: np.memmap, batch_size: int, seq_len: i
 def compute_lr(step: int, total_steps: int, peak_lr: float, warmup: int, schedule: str) -> float:
     if step <= warmup:
         return peak_lr * (step / max(1, warmup))
+    if schedule == "constant":
+        return peak_lr
     if schedule == "wsd":
         decay_start = int(total_steps * 0.85)
         if step < decay_start:
@@ -287,7 +289,7 @@ def main() -> None:
     p.add_argument("--lr", type=float, default=6e-4)
     p.add_argument("--weight-decay", type=float, default=0.1)
     p.add_argument("--dropout", type=float, default=0.0)
-    p.add_argument("--schedule", choices=("wsd", "cosine"), default="wsd")
+    p.add_argument("--schedule", choices=("wsd", "cosine", "constant"), default="wsd")
     p.add_argument("--no-qk-norm", action="store_true")
     p.add_argument("--eval-interval", type=int, default=500)
     p.add_argument("--eval-batches", type=int, default=25)

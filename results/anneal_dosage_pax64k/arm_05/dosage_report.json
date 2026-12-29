@@ -1,0 +1,36 @@
+{
+  "tokenizer": "bpe-64k-ro70",
+  "gpu": "NVIDIA GB10",
+  "steps": 1000,
+  "cooldown_tokens": 32768000,
+  "peak_lr": 0.0006,
+  "seed": 42,
+  "eval_seed": 10042,
+  "mix": {
+    "general_pct": 75.0,
+    "plain_pct": 20.0,
+    "identity_pct": 5.0
+  },
+  "before": {
+    "val_nats_per_byte": 0.70419,
+    "val_plain_nats_per_byte": 1.00024,
+    "val_bpb": 1.01593,
+    "val_plain_bpb": 1.44304,
+    "identity_passed": 2,
+    "identity_total": 16,
+    "heldout_passed": 8,
+    "heldout_total": 114
+  },
+  "after": {
+    "val_nats_per_byte": 0.66104,
+    "val_plain_nats_per_byte": 0.75641,
+    "val_bpb": 0.95368,
+    "val_plain_bpb": 1.09127,
+    "identity_passed": 3,
+    "identity_total": 16,
+    "heldout_passed": 12,
+    "heldout_total": 114
+  },
+  "checkpoint_sha256": "be34060ff570fb5d180ea984d0ed931b213d64af1c09344bef7d1a6c97b91df1",
+  "elapsed_sec": 947.66
+}

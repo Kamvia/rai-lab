@@ -1,0 +1,658 @@
+{
+  "gpu": "NVIDIA GB10",
+  "compute_capability": "121",
+  "total_mem_gb": 130.7,
+  "torch_version": "2.13.0+cu130",
+  "fertility": {
+    "bpe-64k-ro70": {
+      "vocab_actual": 64000,
+      "words_evaluated": 313,
+      "tokens_ro": 421,
+      "tokens_plain": 431,
+      "tokens_per_word_ro": 1.345,
+      "tokens_per_word_plain": 1.377,
+      "bytes_per_token_ro": 5.6485,
+      "words_per_1000_tokens": 743.5,
+      "strip_diacritics_inflation_pct": 2.38,
+      "normalizes_legacy_cedillas": true
+    },
+    "neurograf-80k": {
+      "vocab_actual": 80192,
+      "words_evaluated": 313,
+      "tokens_ro": 395,
+      "tokens_plain": 403,
+      "tokens_per_word_ro": 1.262,
+      "tokens_per_word_plain": 1.2875,
+      "bytes_per_token_ro": 6.0203,
+      "words_per_1000_tokens": 792.4,
+      "strip_diacritics_inflation_pct": 2.03,
+      "normalizes_legacy_cedillas": false
+    },
+    "bpe-96k-ro70": {
+      "vocab_actual": 96000,
+      "words_evaluated": 313,
+      "tokens_ro": 401,
+      "tokens_plain": 407,
+      "tokens_per_word_ro": 1.2812,
+      "tokens_per_word_plain": 1.3003,
+      "bytes_per_token_ro": 5.9302,
+      "words_per_1000_tokens": 780.5,
+      "strip_diacritics_inflation_pct": 1.5,
+      "normalizes_legacy_cedillas": true
+    },
+    "bpe-128k-ro70": {
+      "vocab_actual": 128000,
+      "words_evaluated": 313,
+      "tokens_ro": 395,
+      "tokens_plain": 397,
+      "tokens_per_word_ro": 1.262,
+      "tokens_per_word_plain": 1.2684,
+      "bytes_per_token_ro": 6.0203,
+      "words_per_1000_tokens": 792.4,
+      "strip_diacritics_inflation_pct": 0.51,
+      "normalizes_legacy_cedillas": true
+    }
+  },
+  "matrix": [
+    {
+      "shape": "150M",
+      "tokenizer": "bpe-64k-ro70",
+      "vocab_padded": 65536,
+      "fertility_tok_per_word": 1.345,
+      "elapsed_sec": 5.8,
+      "params": {
+        "body_params": 75518208,
+        "embed_params": 50331648,
+        "total_tied_params": 125849856,
+        "embed_share_pct": 39.99
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 4,
+        "seq_len": 1024,
+        "step_ms": 122.41,
+        "lm_head_ce_fwd_ms": 10.46,
+        "lm_head_ce_fwd_share_pct": 8.54,
+        "train_tok_per_sec": 33460.5,
+        "train_words_per_sec": 24877.7,
+        "peak_vram_gb": 4.77
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 337.7,
+          "decode_words_per_sec": 251.08,
+          "per_stream_tpot_ms": 2.96,
+          "lm_head_ms": 0.432,
+          "lm_head_share_pct": 14.59
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 1131.4,
+          "decode_words_per_sec": 841.19,
+          "per_stream_tpot_ms": 3.54,
+          "lm_head_ms": 0.445,
+          "lm_head_share_pct": 12.59
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 2894.6,
+          "decode_words_per_sec": 2152.12,
+          "per_stream_tpot_ms": 5.53,
+          "lm_head_ms": 0.446,
+          "lm_head_share_pct": 8.07
+        }
+      }
+    },
+    {
+      "shape": "150M",
+      "tokenizer": "neurograf-80k",
+      "vocab_padded": 80192,
+      "fertility_tok_per_word": 1.262,
+      "elapsed_sec": 3.1,
+      "params": {
+        "body_params": 75518208,
+        "embed_params": 61587456,
+        "total_tied_params": 137105664,
+        "embed_share_pct": 44.92
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 4,
+        "seq_len": 1024,
+        "step_ms": 132.66,
+        "lm_head_ce_fwd_ms": 13.48,
+        "lm_head_ce_fwd_share_pct": 10.16,
+        "train_tok_per_sec": 30875.5,
+        "train_words_per_sec": 24465.53,
+        "peak_vram_gb": 5.32
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 324.6,
+          "decode_words_per_sec": 257.21,
+          "per_stream_tpot_ms": 3.08,
+          "lm_head_ms": 0.529,
+          "lm_head_share_pct": 17.18
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 1126.6,
+          "decode_words_per_sec": 892.71,
+          "per_stream_tpot_ms": 3.55,
+          "lm_head_ms": 0.543,
+          "lm_head_share_pct": 15.3
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 2839.3,
+          "decode_words_per_sec": 2249.84,
+          "per_stream_tpot_ms": 5.64,
+          "lm_head_ms": 0.549,
+          "lm_head_share_pct": 9.75
+        }
+      }
+    },
+    {
+      "shape": "150M",
+      "tokenizer": "bpe-96k-ro70",
+      "vocab_padded": 98304,
+      "fertility_tok_per_word": 1.2812,
+      "elapsed_sec": 3.4,
+      "params": {
+        "body_params": 75518208,
+        "embed_params": 75497472,
+        "total_tied_params": 151015680,
+        "embed_share_pct": 49.99
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 4,
+        "seq_len": 1024,
+        "step_ms": 142.85,
+        "lm_head_ce_fwd_ms": 16.03,
+        "lm_head_ce_fwd_share_pct": 11.22,
+        "train_tok_per_sec": 28674.0,
+        "train_words_per_sec": 22380.58,
+        "peak_vram_gb": 5.99
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 309.6,
+          "decode_words_per_sec": 241.65,
+          "per_stream_tpot_ms": 3.23,
+          "lm_head_ms": 0.642,
+          "lm_head_share_pct": 19.86
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 1090.5,
+          "decode_words_per_sec": 851.16,
+          "per_stream_tpot_ms": 3.67,
+          "lm_head_ms": 0.657,
+          "lm_head_share_pct": 17.91
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 2790.4,
+          "decode_words_per_sec": 2177.96,
+          "per_stream_tpot_ms": 5.73,
+          "lm_head_ms": 0.667,
+          "lm_head_share_pct": 11.63
+        }
+      }
+    },
+    {
+      "shape": "150M",
+      "tokenizer": "bpe-128k-ro70",
+      "vocab_padded": 131072,
+      "fertility_tok_per_word": 1.262,
+      "elapsed_sec": 3.9,
+      "params": {
+        "body_params": 75518208,
+        "embed_params": 100663296,
+        "total_tied_params": 176181504,
+        "embed_share_pct": 57.14
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 4,
+        "seq_len": 1024,
+        "step_ms": 163.84,
+        "lm_head_ce_fwd_ms": 22.86,
+        "lm_head_ce_fwd_share_pct": 13.95,
+        "train_tok_per_sec": 24999.7,
+        "train_words_per_sec": 19809.59,
+        "peak_vram_gb": 7.22
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 292.5,
+          "decode_words_per_sec": 231.77,
+          "per_stream_tpot_ms": 3.42,
+          "lm_head_ms": 0.858,
+          "lm_head_share_pct": 25.09
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 1032.7,
+          "decode_words_per_sec": 818.3,
+          "per_stream_tpot_ms": 3.87,
+          "lm_head_ms": 0.87,
+          "lm_head_share_pct": 22.46
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 2628.2,
+          "decode_words_per_sec": 2082.57,
+          "per_stream_tpot_ms": 6.09,
+          "lm_head_ms": 0.9,
+          "lm_head_share_pct": 14.78
+        }
+      }
+    },
+    {
+      "shape": "500M",
+      "tokenizer": "bpe-64k-ro70",
+      "vocab_padded": 65536,
+      "fertility_tok_per_word": 1.345,
+      "elapsed_sec": 6.4,
+      "params": {
+        "body_params": 416875520,
+        "embed_params": 83886080,
+        "total_tied_params": 500761600,
+        "embed_share_pct": 16.75
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 2,
+        "seq_len": 1024,
+        "step_ms": 217.25,
+        "lm_head_ce_fwd_ms": 6.34,
+        "lm_head_ce_fwd_share_pct": 2.92,
+        "train_tok_per_sec": 9426.8,
+        "train_words_per_sec": 7008.77,
+        "peak_vram_gb": 7.14
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 110.4,
+          "decode_words_per_sec": 82.08,
+          "per_stream_tpot_ms": 9.06,
+          "lm_head_ms": 0.83,
+          "lm_head_share_pct": 9.16
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 374.8,
+          "decode_words_per_sec": 278.66,
+          "per_stream_tpot_ms": 10.67,
+          "lm_head_ms": 0.694,
+          "lm_head_share_pct": 6.5
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 862.0,
+          "decode_words_per_sec": 640.89,
+          "per_stream_tpot_ms": 18.56,
+          "lm_head_ms": 0.721,
+          "lm_head_share_pct": 3.88
+        }
+      }
+    },
+    {
+      "shape": "500M",
+      "tokenizer": "neurograf-80k",
+      "vocab_padded": 80192,
+      "fertility_tok_per_word": 1.262,
+      "elapsed_sec": 6.6,
+      "params": {
+        "body_params": 416875520,
+        "embed_params": 102645760,
+        "total_tied_params": 519521280,
+        "embed_share_pct": 19.76
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 2,
+        "seq_len": 1024,
+        "step_ms": 224.07,
+        "lm_head_ce_fwd_ms": 7.82,
+        "lm_head_ce_fwd_share_pct": 3.49,
+        "train_tok_per_sec": 9140.2,
+        "train_words_per_sec": 7242.63,
+        "peak_vram_gb": 7.5
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 107.7,
+          "decode_words_per_sec": 85.34,
+          "per_stream_tpot_ms": 9.28,
+          "lm_head_ms": 1.019,
+          "lm_head_share_pct": 10.98
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 364.3,
+          "decode_words_per_sec": 288.67,
+          "per_stream_tpot_ms": 10.98,
+          "lm_head_ms": 0.858,
+          "lm_head_share_pct": 7.81
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 844.5,
+          "decode_words_per_sec": 669.18,
+          "per_stream_tpot_ms": 18.95,
+          "lm_head_ms": 0.882,
+          "lm_head_share_pct": 4.66
+        }
+      }
+    },
+    {
+      "shape": "500M",
+      "tokenizer": "bpe-96k-ro70",
+      "vocab_padded": 98304,
+      "fertility_tok_per_word": 1.2812,
+      "elapsed_sec": 6.9,
+      "params": {
+        "body_params": 416875520,
+        "embed_params": 125829120,
+        "total_tied_params": 542704640,
+        "embed_share_pct": 23.19
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 2,
+        "seq_len": 1024,
+        "step_ms": 232.36,
+        "lm_head_ce_fwd_ms": 9.57,
+        "lm_head_ce_fwd_share_pct": 4.12,
+        "train_tok_per_sec": 8813.9,
+        "train_words_per_sec": 6879.41,
+        "peak_vram_gb": 7.93
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 105.0,
+          "decode_words_per_sec": 81.95,
+          "per_stream_tpot_ms": 9.53,
+          "lm_head_ms": 1.252,
+          "lm_head_share_pct": 13.14
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 360.1,
+          "decode_words_per_sec": 281.06,
+          "per_stream_tpot_ms": 11.11,
+          "lm_head_ms": 1.049,
+          "lm_head_share_pct": 9.45
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 840.7,
+          "decode_words_per_sec": 656.18,
+          "per_stream_tpot_ms": 19.03,
+          "lm_head_ms": 1.08,
+          "lm_head_share_pct": 5.67
+        }
+      }
+    },
+    {
+      "shape": "500M",
+      "tokenizer": "bpe-128k-ro70",
+      "vocab_padded": 131072,
+      "fertility_tok_per_word": 1.262,
+      "elapsed_sec": 7.4,
+      "params": {
+        "body_params": 416875520,
+        "embed_params": 167772160,
+        "total_tied_params": 584647680,
+        "embed_share_pct": 28.7
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 2,
+        "seq_len": 1024,
+        "step_ms": 248.12,
+        "lm_head_ce_fwd_ms": 13.5,
+        "lm_head_ce_fwd_share_pct": 5.44,
+        "train_tok_per_sec": 8254.1,
+        "train_words_per_sec": 6540.49,
+        "peak_vram_gb": 8.71
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 100.1,
+          "decode_words_per_sec": 79.32,
+          "per_stream_tpot_ms": 9.99,
+          "lm_head_ms": 1.677,
+          "lm_head_share_pct": 16.79
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 348.8,
+          "decode_words_per_sec": 276.39,
+          "per_stream_tpot_ms": 11.47,
+          "lm_head_ms": 1.402,
+          "lm_head_share_pct": 12.22
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 832.9,
+          "decode_words_per_sec": 659.98,
+          "per_stream_tpot_ms": 19.21,
+          "lm_head_ms": 1.442,
+          "lm_head_share_pct": 7.51
+        }
+      }
+    },
+    {
+      "shape": "1B",
+      "tokenizer": "bpe-64k-ro70",
+      "vocab_padded": 65536,
+      "fertility_tok_per_word": 1.345,
+      "elapsed_sec": 8.3,
+      "params": {
+        "body_params": 858876928,
+        "embed_params": 117440512,
+        "total_tied_params": 976317440,
+        "embed_share_pct": 12.03
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 1,
+        "seq_len": 1024,
+        "step_ms": 221.04,
+        "lm_head_ce_fwd_ms": 3.84,
+        "lm_head_ce_fwd_share_pct": 1.74,
+        "train_tok_per_sec": 4632.6,
+        "train_words_per_sec": 3444.31,
+        "peak_vram_gb": 8.69
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 66.7,
+          "decode_words_per_sec": 49.59,
+          "per_stream_tpot_ms": 14.99,
+          "lm_head_ms": 1.229,
+          "lm_head_share_pct": 8.2
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 254.5,
+          "decode_words_per_sec": 189.22,
+          "per_stream_tpot_ms": 15.72,
+          "lm_head_ms": 0.992,
+          "lm_head_share_pct": 6.31
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 584.3,
+          "decode_words_per_sec": 434.42,
+          "per_stream_tpot_ms": 27.38,
+          "lm_head_ms": 1.016,
+          "lm_head_share_pct": 3.71
+        }
+      }
+    },
+    {
+      "shape": "1B",
+      "tokenizer": "neurograf-80k",
+      "vocab_padded": 80192,
+      "fertility_tok_per_word": 1.262,
+      "elapsed_sec": 8.5,
+      "params": {
+        "body_params": 858876928,
+        "embed_params": 143704064,
+        "total_tied_params": 1002580992,
+        "embed_share_pct": 14.33
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 1,
+        "seq_len": 1024,
+        "step_ms": 226.84,
+        "lm_head_ce_fwd_ms": 4.79,
+        "lm_head_ce_fwd_share_pct": 2.11,
+        "train_tok_per_sec": 4514.1,
+        "train_words_per_sec": 3576.94,
+        "peak_vram_gb": 8.96
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 65.6,
+          "decode_words_per_sec": 51.98,
+          "per_stream_tpot_ms": 15.25,
+          "lm_head_ms": 1.509,
+          "lm_head_share_pct": 9.9
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 248.8,
+          "decode_words_per_sec": 197.15,
+          "per_stream_tpot_ms": 16.08,
+          "lm_head_ms": 1.216,
+          "lm_head_share_pct": 7.56
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 589.9,
+          "decode_words_per_sec": 467.43,
+          "per_stream_tpot_ms": 27.12,
+          "lm_head_ms": 1.233,
+          "lm_head_share_pct": 4.55
+        }
+      }
+    },
+    {
+      "shape": "1B",
+      "tokenizer": "bpe-96k-ro70",
+      "vocab_padded": 98304,
+      "fertility_tok_per_word": 1.2812,
+      "elapsed_sec": 8.9,
+      "params": {
+        "body_params": 858876928,
+        "embed_params": 176160768,
+        "total_tied_params": 1035037696,
+        "embed_share_pct": 17.02
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 1,
+        "seq_len": 1024,
+        "step_ms": 234.09,
+        "lm_head_ce_fwd_ms": 5.83,
+        "lm_head_ce_fwd_share_pct": 2.49,
+        "train_tok_per_sec": 4374.4,
+        "train_words_per_sec": 3414.3,
+        "peak_vram_gb": 9.36
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 63.2,
+          "decode_words_per_sec": 49.33,
+          "per_stream_tpot_ms": 15.81,
+          "lm_head_ms": 1.858,
+          "lm_head_share_pct": 11.75
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 245.9,
+          "decode_words_per_sec": 191.93,
+          "per_stream_tpot_ms": 16.27,
+          "lm_head_ms": 1.48,
+          "lm_head_share_pct": 9.09
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 582.7,
+          "decode_words_per_sec": 454.81,
+          "per_stream_tpot_ms": 27.46,
+          "lm_head_ms": 1.504,
+          "lm_head_share_pct": 5.48
+        }
+      }
+    },
+    {
+      "shape": "1B",
+      "tokenizer": "bpe-128k-ro70",
+      "vocab_padded": 131072,
+      "fertility_tok_per_word": 1.262,
+      "elapsed_sec": 9.6,
+      "params": {
+        "body_params": 858876928,
+        "embed_params": 234881024,
+        "total_tied_params": 1093757952,
+        "embed_share_pct": 21.47
+      },
+      "train": {
+        "status": "ok",
+        "batch_size": 1,
+        "seq_len": 1024,
+        "step_ms": 246.8,
+        "lm_head_ce_fwd_ms": 8.0,
+        "lm_head_ce_fwd_share_pct": 3.24,
+        "train_tok_per_sec": 4149.2,
+        "train_words_per_sec": 3287.8,
+        "peak_vram_gb": 10.12
+      },
+      "decode": {
+        "c1": {
+          "concurrency": 1,
+          "decode_tok_per_sec": 61.3,
+          "decode_words_per_sec": 48.57,
+          "per_stream_tpot_ms": 16.32,
+          "lm_head_ms": 2.598,
+          "lm_head_share_pct": 15.92
+        },
+        "c4": {
+          "concurrency": 4,
+          "decode_tok_per_sec": 238.9,
+          "decode_words_per_sec": 189.3,
+          "per_stream_tpot_ms": 16.74,
+          "lm_head_ms": 2.003,
+          "lm_head_share_pct": 11.96
+        },
+        "c16": {
+          "concurrency": 16,
+          "decode_tok_per_sec": 567.9,
+          "decode_words_per_sec": 450.0,
+          "per_stream_tpot_ms": 28.17,
+          "lm_head_ms": 2.057,
+          "lm_head_share_pct": 7.3
+        }
+      }
+    }
+  ]
+}

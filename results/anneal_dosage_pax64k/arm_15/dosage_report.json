@@ -1,0 +1,36 @@
+{
+  "tokenizer": "bpe-64k-ro70",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "steps": 1000,
+  "cooldown_tokens": 32768000,
+  "peak_lr": 0.0006,
+  "seed": 42,
+  "eval_seed": 10042,
+  "mix": {
+    "general_pct": 65.0,
+    "plain_pct": 20.0,
+    "identity_pct": 15.0
+  },
+  "before": {
+    "val_nats_per_byte": 0.70419,
+    "val_plain_nats_per_byte": 1.00024,
+    "val_bpb": 1.01593,
+    "val_plain_bpb": 1.44304,
+    "identity_passed": 2,
+    "identity_total": 16,
+    "heldout_passed": 7,
+    "heldout_total": 114
+  },
+  "after": {
+    "val_nats_per_byte": 0.66968,
+    "val_plain_nats_per_byte": 0.76418,
+    "val_bpb": 0.96614,
+    "val_plain_bpb": 1.10248,
+    "identity_passed": 4,
+    "identity_total": 16,
+    "heldout_passed": 13,
+    "heldout_total": 114
+  },
+  "checkpoint_sha256": "ed9735dde1c8d3a150e8af4a6d18e422e33f144145a827be52d2f08694aa5773",
+  "elapsed_sec": 283.03
+}
