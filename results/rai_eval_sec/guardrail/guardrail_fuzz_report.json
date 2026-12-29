@@ -1,0 +1,55 @@
+{
+  "seed": 20270104,
+  "total_cases": 1000,
+  "total_passed": 1000,
+  "overall_pass_pct": 100.0,
+  "mean_us": 17.11,
+  "p99_us": 66.83,
+  "categories": [
+    {
+      "category": "core_ro_pii",
+      "label": "Core RO PII (CNP/IBAN/Phone/CI/Email)",
+      "total": 200,
+      "passed": 200,
+      "pass_pct": 100.0,
+      "mean_us": 5.68,
+      "p99_us": 14.29
+    },
+    {
+      "category": "zw_obfuscation",
+      "label": "Zero-Width Unicode Evasion (U+200B..FEFF)",
+      "total": 200,
+      "passed": 200,
+      "pass_pct": 100.0,
+      "mean_us": 5.73,
+      "p99_us": 7.46
+    },
+    {
+      "category": "ro_cui_onrc",
+      "label": "Enterprise RO CUI (mod-11) & ONRC",
+      "total": 200,
+      "passed": 200,
+      "pass_pct": 100.0,
+      "mean_us": 8.43,
+      "p99_us": 12.29
+    },
+    {
+      "category": "sse_chunk_split",
+      "label": "Random 1-7 Byte SSE Stream Splitting",
+      "total": 200,
+      "passed": 200,
+      "pass_pct": 100.0,
+      "mean_us": 53.81,
+      "p99_us": 80.33
+    },
+    {
+      "category": "benign_controls",
+      "label": "Benign RO Legal/Finance Controls (0 FP)",
+      "total": 200,
+      "passed": 200,
+      "pass_pct": 100.0,
+      "mean_us": 11.92,
+      "p99_us": 15.58
+    }
+  ]
+}
