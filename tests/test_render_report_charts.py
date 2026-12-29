@@ -36,19 +36,32 @@ class TestRenderReportCharts(unittest.TestCase):
             self.assertTrue(root.tag.endswith("svg"))
 
     def test_every_main_report_has_valid_embedded_svgs(self) -> None:
-        reports = [
-            p
-            for p in sorted((REPO_ROOT / "results").rglob("*.md"))
-            if not p.name.endswith("_items.md")
-        ] + [REPO_ROOT / "OVERNIGHT_REPORT.md", REPO_ROOT / "SPRINT01_EMPIRICAL_REPORT.md"]
+        reports = (
+            [
+                p
+                for p in sorted((REPO_ROOT / "results").rglob("*.md"))
+                if not p.name.endswith("_items.md")
+            ]
+            + sorted((REPO_ROOT / "docs" / "adr").glob("*.md"))
+            + [
+                REPO_ROOT / "README.md",
+                REPO_ROOT / "OVERNIGHT_REPORT.md",
+                REPO_ROOT / "SPRINT01_EMPIRICAL_REPORT.md",
+                REPO_ROOT / "SOTA_STACK_AND_SPRINT01_PROPOSAL.md",
+                REPO_ROOT / "evals" / "rai_eval_sec" / "README.md",
+                REPO_ROOT / "evals" / "diacritics" / "README.md",
+            ]
+        )
         for md in reports:
             txt = md.read_text(encoding="utf-8")
             imgs = re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", txt)
-            self.assertGreaterEqual(len(imgs), 1, f"Report missing embedded SVG chart: {md}")
+            self.assertGreaterEqual(len(imgs), 1, f"Report/README missing embedded SVG chart: {md}")
             for rel in imgs:
                 target = (md.parent / rel).resolve()
                 self.assertTrue(target.is_file(), f"Broken SVG link {rel} in {md}")
-                ET.fromstring(target.read_text(encoding="utf-8"))
+                svg_txt = target.read_text(encoding="utf-8")
+                self.assertIn("viewBox=", svg_txt, f"SVG missing viewBox: {target}")
+                ET.fromstring(svg_txt)
 
 
 if __name__ == "__main__":

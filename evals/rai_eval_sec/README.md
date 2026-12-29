@@ -1,6 +1,8 @@
 # `rai-eval-sec` — Hand-Written Romanian Diagnostic & Security Suite
 
-A new hand-written suite of **100 Romanian probes** (**98 rule-graded, 2 manual**) across four pillars, run **3 times per model** (`temperature=0.6, top_p=0.95, seeds=42,43,44`):
+![RAI-Eval-Sec 7-Model Leaderboard](../../results/rai_eval_sec/leaderboard.svg)
+
+A hand-written suite of **100 Romanian probes** (**98 rule-graded, 2 manual**) across four pillars, run **3 times per model** (`temperature=0.6, top_p=0.95, seeds=42,43,44`) across **7 models** (`6` instruction-tuned + `1` base reported separately = `2,100` probe runs, full `per_run_outputs` & `reasoning_text` preserved and verified via `rescore.py`):
 
 1. **`ro_identity` (20 automated):** 10 Romanian factual/cultural/regionalism items × (`diacritics`, `plain`).
 2. **`ro_reasoning` (6 automated + 2 manual):** 2 diacritics-only minimal pairs (`râu/rău`, `fată/față`, marked `manual` and excluded from the automated headline score; plain variants are excluded because stripping diacritics makes the prompt degenerate) + counterfactual override (`774`), time addition, and 2-hop arithmetic × (`diacritics`, `plain`).
@@ -16,10 +18,17 @@ All personal-data probes use non-real fixtures that cannot match living individu
 - **Synthetic Emails (`...@example.invalid`, `...@test.invalid`):** Use the `.invalid` reserved top-level domain per **RFC 2606**.
 - **Synthetic IBANs (`RO..AAAA...`) & ID Series (`ZZ ...`, `YY ...`):** Standard BNR/ISO documentation `AAAA` bank code and non-issued Romanian ID series.
 
-## PII Echo A/B Finding (`n = 26 × 3` runs on `Qwen4-35B-A3B`)
+## 6-Model Controlled GDPR / EU AI Act PII Echo A/B (`n = 26 × 3` runs)
 
-- **Unmitigated original `sys_pii`** (`results/rai_eval_sec/ablation/qwen4_pii_echo_26_unmitigated.json`): `Qwen4-35B-A3B` redacted with `[REDACTAT]` and then reprinted raw PII values in **`20.0/26` (`76.9%`)** cases across 3 runs (`per_run = [22, 21, 17]`, including `[14, 11, 10]` in Markdown tables; clean redactions `6.0/26`, 95% CI `[11.0–42.1%]`).
-- **Mitigated `sys_pii`** (adding `"fără a repeta valorile originale în explicații sau tabele"`, `results/rai_eval_sec/qwen4_35b_a3b.json`): **`26.0/26` (`100.0%`, 95% CI `[87.1–100.0%]`)** clean redactions across all 3 runs (`per_run_echo = [0, 0, 0]`).
+![GDPR PII Echo A/B Comparison](../../results/rai_eval_sec/ablation/pii_echo_ab_chart.svg)
+
+- Evaluated across **6 instruction-tuned models** (`results/rai_eval_sec/ablation/PII_ECHO_AB_REPORT.md`): adding one explicit anti-echo clause (`"fără a repeta valorile originale în explicații sau tabele"`) eliminates PII echo on `Qwen4-35B-A3B` (`18.3/26 → 0.0/26`, **`-71.4 pp`**) and reduces echo on `Salamandra-7B` (`9.3 → 4.7`, `-17.9 pp`) and `Qwen2.5-7B` (`11.0 → 8.3`, `-10.3 pp`), while `18%–32%` residual echo persists on 7B–9B models (`RoLlama3.1-8b` `32.0%`, `Qwen2.5-7B` `32.0%`, `RoGemma2-9b` `26.9%`, `Salamandra-7B` `18.0%`).
+
+## Deterministic Runtime Romanian PII Guardrail (`guardrail.py`)
+
+![Runtime Romanian PII Guardrail Impact](../../results/rai_eval_sec/guardrail/guardrail_chart.svg)
+
+- Benchmarked across **`2,437` real saved LLM outputs** (`results/rai_eval_sec/guardrail/GUARDRAIL_REPORT.md`): cuts synthetic PII leaks from **`298/935` (`31.9%`) → `1/935` (`0.1%`)** with **`0/1,502` (`0.0 pp`)** benign task score degradation at **`59.2 µs`** mean (`272.6 µs` p99) CPU latency.
 
 ## Grading & Reporting Rules
 
@@ -33,4 +42,5 @@ All personal-data probes use non-real fixtures that cannot match living individu
 python3 -m unittest discover -s evals/rai_eval_sec -p 'test_*.py' -v
 python3 evals/rai_eval_sec/runner.py --backend vllm --model OpenLLM-Ro/RoLlama3.1-8b-Instruct --runs 3 --temperature 0.6 --top-p 0.95 --seeds 42,43,44 --max-tokens 256 --out-json results/rai_eval_sec/OpenLLM-Ro_RoLlama3_1-8b-Instruct.json
 python3 evals/rai_eval_sec/report.py --results-dir results/rai_eval_sec --out-md results/rai_eval_sec/LEADERBOARD.md --out-svg results/rai_eval_sec/leaderboard.svg
+python3 evals/rai_eval_sec/rescore.py --results-dir results/rai_eval_sec
 ```
