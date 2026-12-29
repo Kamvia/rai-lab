@@ -1,0 +1,51 @@
+{
+  "trial": 8,
+  "label": "t8-rai100m-long-wd015",
+  "params": {
+    "n_layer": 12,
+    "n_embd": 768,
+    "n_head": 12,
+    "n_kv_head": 4,
+    "ffn_hidden": 2048,
+    "seq_len": 1024,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "steps": 4000,
+    "lr": 0.0006,
+    "wd": 0.15,
+    "schedule": "wsd",
+    "qk_norm": true
+  },
+  "objective_name": "val_nats_per_byte (Romanian Wikipedia BPE-32k, dgx-02)",
+  "objective_value": 0.64108,
+  "secondary_metrics": {
+    "gpu": "NVIDIA GB10",
+    "config": {
+      "vocab_size": 32768,
+      "seq_len": 1024,
+      "n_layer": 12,
+      "n_embd": 768,
+      "n_head": 12,
+      "n_kv_head": 4,
+      "ffn_hidden": 2048,
+      "rope_theta": 10000.0,
+      "z_loss_weight": 0.0001,
+      "use_qk_norm": true,
+      "dropout": 0.0
+    },
+    "params": 100684032,
+    "steps": 4000,
+    "tokens_seen": 131072000,
+    "schedule": "wsd",
+    "lr": 0.0006,
+    "weight_decay": 0.15,
+    "best_step": 4000,
+    "best_val_nats_per_byte": 0.64108,
+    "final_val_nats_per_byte": 0.64108,
+    "final_plain_nats_per_byte": 0.92063,
+    "best_checkpoint_sha256": "35c3f70ffceeead7a171b5ea386cf189a5bf2886f87757a2a7e483a469a627e7",
+    "elapsed_sec": 2781.85
+  },
+  "decision": "keep",
+  "elapsed_sec": 2786.343
+}

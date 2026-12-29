@@ -1,0 +1,99 @@
+{
+  "baseline_label": "t1-baseline-wsd-lr8e4",
+  "baseline_params": 41952768,
+  "tokens_seen": 81920000,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "val_nats_per_byte": {
+    "values": [
+      0.7059,
+      0.70583,
+      0.72342
+    ],
+    "mean": 0.71172,
+    "min": 0.70583,
+    "max": 0.72342,
+    "spread": 0.01759,
+    "threshold_2x_spread": 0.03518
+  },
+  "val_plain_nats_per_byte": {
+    "values": [
+      1.01537,
+      1.01379,
+      1.00077
+    ],
+    "mean": 1.00998,
+    "min": 1.00077,
+    "max": 1.01537,
+    "spread": 0.0146,
+    "threshold_2x_spread": 0.0292
+  },
+  "iso_parameter_comparisons": [
+    {
+      "trial": 2,
+      "label": "t2-cosine-lr8e4",
+      "params": 41952768,
+      "val_npb": 0.72132,
+      "diff_vs_baseline_mean": 0.0096,
+      "abs_diff": 0.0096,
+      "exceeds_2x_spread": false,
+      "verdict": "within_2x_seed_spread_not_validated"
+    },
+    {
+      "trial": 3,
+      "label": "t3-wsd-lr12e4",
+      "params": 41952768,
+      "val_npb": 0.70028,
+      "diff_vs_baseline_mean": -0.01144,
+      "abs_diff": 0.01144,
+      "exceeds_2x_spread": false,
+      "verdict": "within_2x_seed_spread_not_validated"
+    },
+    {
+      "trial": 4,
+      "label": "t4-no-qknorm-ablation",
+      "params": 41951744,
+      "val_npb": 0.70991,
+      "diff_vs_baseline_mean": -0.00181,
+      "abs_diff": 0.00181,
+      "exceeds_2x_spread": false,
+      "verdict": "within_2x_seed_spread_not_validated"
+    },
+    {
+      "trial": 7,
+      "label": "t7-ctx2048-wsd",
+      "params": 41952768,
+      "val_npb": 0.71226,
+      "diff_vs_baseline_mean": 0.00054,
+      "abs_diff": 0.00054,
+      "exceeds_2x_spread": false,
+      "verdict": "within_2x_seed_spread_not_validated"
+    }
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "best_val_nats_per_byte": 0.7059,
+      "final_plain_nats_per_byte": 1.01537,
+      "best_checkpoint_sha256": "fd1c6632af4e1f1cd8d47a8a7b435eb64f744b7376996eb0321fa7aaea1f73f3",
+      "elapsed_sec": 887.89
+    },
+    {
+      "seed": 43,
+      "best_val_nats_per_byte": 0.70583,
+      "final_plain_nats_per_byte": 1.01379,
+      "best_checkpoint_sha256": "9a449095296a98c988808f057b82c03ce0acaec5b574851616db063dd21ae17f",
+      "elapsed_sec": 891.33
+    },
+    {
+      "seed": 44,
+      "best_val_nats_per_byte": 0.72342,
+      "final_plain_nats_per_byte": 1.00077,
+      "best_checkpoint_sha256": "efc0b5c7b131113f92ba5b914c35fb232677ac83ad7ecd83b81e5ef2650cf29f",
+      "elapsed_sec": 872.04
+    }
+  ]
+}

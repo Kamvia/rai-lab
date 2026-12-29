@@ -1,0 +1,2466 @@
+{
+  "model": "faur-ai/LLMic_v2",
+  "dataset": "/work/evals/diacritics/pairs_108.jsonl",
+  "control": true,
+  "metadata": {
+    "backend": "vllm_offline",
+    "gpu": "NVIDIA GB10",
+    "has_chat_template": false,
+    "max_tokens": 128,
+    "total_tokens": 16878,
+    "avg_tok_per_sec": 3523.6,
+    "elapsed_sec": 25.02,
+    "gen_sec": 4.79
+  },
+  "exact_summary": {
+    "pairs": 108,
+    "truncated_responses": 117,
+    "empty_responses": 0,
+    "original_raw_correct": 0,
+    "original_review": 87,
+    "original_correct": 0,
+    "original_accuracy": 0.0,
+    "plain_raw_correct": 2,
+    "plain_review": 82,
+    "plain_correct": 2,
+    "plain_accuracy": 0.018518518518518517,
+    "repeat_raw_correct": 0,
+    "repeat_review": 87,
+    "repeat_correct": 0,
+    "repeat_accuracy": 0.0,
+    "changed": 49,
+    "changed_rate": 0.4537037037037037,
+    "raw_changed": 50,
+    "raw_changed_rate": 0.46296296296296297,
+    "both_correct": 0,
+    "lost": 0,
+    "gained": 2,
+    "same_wrong": 59,
+    "different_wrong": 47,
+    "delta_pp": 1.8518518518518519,
+    "control_raw_changed": 1,
+    "control_changed": 1,
+    "control_changed_rate": 0.009259259259259259
+  },
+  "boundary_summary": {
+    "pairs": 108,
+    "original_correct": 39,
+    "original_pct": 36.1,
+    "original_ci95_pct": [
+      27.7,
+      45.5
+    ],
+    "plain_correct": 33,
+    "plain_pct": 30.6,
+    "plain_ci95_pct": [
+      22.7,
+      39.8
+    ],
+    "both_correct": 29,
+    "lost": 10,
+    "gained": 4,
+    "delta_pp": -5.6,
+    "repeat_correct": 39,
+    "repeat_pct": 36.1
+  },
+  "details_exact": [
+    {
+      "id": "rai108_tr_01",
+      "gold": "06:18",
+      "answers": {
+        "plain": "La ora 06:18.",
+        "original": "La ora 06:18.",
+        "repeat": "La ora 06:18."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_02",
+      "gold": "peronul D",
+      "answers": {
+        "original": "În peronul D.",
+        "plain": "In peronul D. \t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns: In peronul D.\t\t\t\t\t\t\t\t�Răspuns:",
+        "repeat": "În peronul D."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_03",
+      "gold": "20:30",
+      "answers": {
+        "plain": "La 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Micro",
+        "original": "La 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Micro",
+        "repeat": "La 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Microbuzul spre Sinaia pleacă la ora 07:00. Primul pleacă la ora 07:00, iar ultimul la ora 20:30.Răspunsuri: Micro"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_04",
+      "gold": "21 de lei",
+      "answers": {
+        "plain": "21 de lei.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea biletului.�n plus, în cazul în care se constată că biletul nu a fost compostat, se va aplica o penalizare de 50 de lei.�n plus, în cazul în care se constată că biletul nu a fost validat, se va aplica o penalizare de 100 de lei.�n plus, în cazul în care se constată că biletul nu a fost validat, se va aplica o penalizare de 100 de lei.�n plus, în cazul în care se constată că biletul nu a fost validat, se va aplica o",
+        "original": "21 de lei.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea biletului.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea biletului.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea biletului.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea biletului.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea biletului.�nsă, în cazul în care nu se respectă aceste condiții, se poate ajunge la anularea",
+        "repeat": "21 de lei.�nsă, în cazul în care un pensionar dorește să călătorească pe ruta Iași-Bacău, trebuie să știe că biletul cu reducere pentru pensionari costă 21 de lei, iar biletul întreg costă 42 de lei.�nsă, în cazul în care un pensionar dorește să călătorească pe ruta Iași-Bacău, trebuie să știe că biletul cu reducere pentru pensionari costă 21 de lei, iar biletul întreg costă 42 de lei.�nsă, în cazul în care un pensionar dorește să călătorească pe ruta Iași-Bacău, trebuie să știe că biletul cu reducere pentru pensionari costă 21 de lei, iar biletul întreg"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_05",
+      "gold": "vineri",
+      "answers": {
+        "plain": "Vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în",
+        "original": "Vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în",
+        "repeat": "Vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în ziua de vineri, în"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_06",
+      "gold": "bulevardul Unirii",
+      "answers": {
+        "plain": "Pe bulevardul Unirii.�Răspuns: Tramvaiul 14 circulă deviat pe strada Lalelelor până pe 19 mai. Din 20 mai revine pe bulevardul Unirii.�Răspuns: Tramvaiul 14 circulă deviat pe strada Lalelelor până pe 19 mai. Din 20 mai revine pe bulevardul Unirii.�Răspuns: Tramvaiul 14 circulă deviat pe strada Lalelelor până pe 19 mai. Din 20 mai revine pe bulevardul Unirii.�Răspuns: Tramvaiul 14 circulă deviat pe strada Lalelelor până pe 19 mai. Din 20 mai revine pe bulevardul Unirii.�Răspuns: Tramvaiul 14 circulă deviat pe strada Lalelelor până pe 19 mai. Din 20",
+        "original": "Pe bulevardul Unirii.�",
+        "repeat": "Pe bulevardul Unirii.�"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_07",
+      "gold": "8 minute",
+      "answers": {
+        "plain": "12 minuteть",
+        "original": "12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Lugoj?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Timișoara?\u0006\u0006Răspuns: 12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Caransebeș?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Lugoj?\u0006\u0006Răspuns: 12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Timișoara?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Caransebeș?\u0006\u0006Răspuns: 12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Lugoj?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a",
+        "repeat": "12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Lugoj?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Timișoara?\u0006\u0006Răspuns: 12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Caransebeș?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Lugoj?\u0006\u0006Răspuns: 12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Timișoara?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Caransebeș?\u0006\u0006Răspuns: 12 minute\u0006\u0006: Câte minute de întârziere a acumulat trenul la Lugoj?\u0006\u0006Răspuns: 8 minute\u0006\u0006: Câte minute de întârziere a"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_08",
+      "gold": "poarta 16",
+      "answers": {
+        "plain": "De la poarta 16.",
+        "original": "De la poarta 11.",
+        "repeat": "De la poarta 11."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_09",
+      "gold": "58 de lei",
+      "answers": {
+        "plain": "Abonamentul lunar pe o singură linie costă 95 de lei.Abonamentul pe o singură linie costă 58 de lei. \t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.",
+        "original": "Abonamentul lunar pe o singură linie costă 95 de lei. \t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă",
+        "repeat": "Abonamentul lunar pe o singură linie costă 95 de lei. \t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă 95 de lei.\t\t\t\t\t\t\t\tRăspuns: Abonamentul lunar pe o singură linie costă"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_10",
+      "gold": "Călărași",
+      "answers": {
+        "plain": "Prin Călărași.",
+        "original": "Prin Călărași.",
+        "repeat": "Prin Călărași."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_11",
+      "gold": "100",
+      "answers": {
+        "original": "Linia 100.",
+        "plain": "Linia 100.",
+        "repeat": "Linia 100."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_12",
+      "gold": "vagonul 6",
+      "answers": {
+        "original": "În vagonul 6.",
+        "plain": "În vagonul 6.",
+        "repeat": "În vagonul 6."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_01",
+      "gold": "18:00",
+      "answers": {
+        "original": "Joi, de la 16:30 la 18:00.Răspunsuri: Ghișeul de stare civilă are program cu publicul luni și miercuri până la 16:30, iar joi până la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi,",
+        "plain": "Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.",
+        "repeat": "Joi, de la 16:30 la 18:00.Răspunsuri: Ghișeul de stare civilă are program cu publicul luni și miercuri până la 16:30, iar joi până la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi, de la 16:30 la 18:00.Răspunsuri: Joi,"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_02",
+      "gold": "25 de lei",
+      "answers": {
+        "original": "25 de lei.",
+        "plain": "25 de lei.",
+        "repeat": "25 de lei."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_03",
+      "gold": "28 martie",
+      "answers": {
+        "original": "Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie. \t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează",
+        "plain": "Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie. \t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează",
+        "repeat": "Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie. \t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează pe 4 aprilie.\t\t\t\t\t\t\t\tRăspuns: Cererile pentru locurile de parcare de reședință se depun online între 3 martie și 28 martie. Rezultatele se afișează"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_04",
+      "gold": "camera 22",
+      "answers": {
+        "plain": "De la camera 14.",
+        "original": "De la camera 14.",
+        "repeat": "De la camera 14."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_05",
+      "gold": "în a doua marți din lună",
+      "answers": {
+        "plain": "Colectarea selectivă a hârtiei are loc în prima joi din lună, iar a sticlei în a doua marți din lună.",
+        "original": "Colectarea selectivă a hârtiei are loc în prima joi din lună, iar a sticlei în a doua marți din lună.",
+        "repeat": "Colectarea selectivă a hârtiei are loc în prima joi din lună, iar a sticlei în a doua marți din lună."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_06",
+      "gold": "11",
+      "answers": {
+        "original": "18 străzi.",
+        "plain": "18 străzi.",
+        "repeat": "18 străzi."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_07",
+      "gold": "5%",
+      "answers": {
+        "plain": "Pentru terenuri, bonificația este de 10%Ӑ.ӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐӐ",
+        "original": "Bonificația se acordă pentru plata integrală a impozitului pe teren până la 31 martie.",
+        "repeat": "Bonificația se acordă pentru plata integrală a impozitului pe teren până la 31 martie."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_08",
+      "gold": "1 an",
+      "answers": {
+        "original": "Buletinul provizoriu este valabil 1 an, în timp ce cartea electronică de identitate pentru adulți are valabilitate de 10 ani.",
+        "plain": "Buletinul provizoriu este valabil 1 an, în timp ce cartea electronică de identitate pentru adulți are valabilitate de 10 ani.",
+        "repeat": "Buletinul provizoriu este valabil 1 an, în timp ce cartea electronică de identitate pentru adulți are valabilitate de 10 ani."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_09",
+      "gold": "marți după-amiază",
+      "answers": {
+        "original": "Vineri, la ora 10.",
+        "plain": "Vineri, la ora 10.00.",
+        "repeat": "Vineri, la ora 10."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_10",
+      "gold": "6 ore",
+      "answers": {
+        "original": "6 ore.",
+        "plain": "6 ore.",
+        "repeat": "6 ore."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_11",
+      "gold": "Piața Victoriei nr. 5",
+      "answers": {
+        "plain": "Sediul central al registraturii se afla în Piața Victoriei nr. 5. \t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5",
+        "original": "Sediul central al registraturii se află în Piața Victoriei nr. 5. \t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5",
+        "repeat": "Sediul central al registraturii se află în Piața Victoriei nr. 5. \t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5 și petiții electronice prin portalul municipal.\t\t\t\t\t\t\t\tRăspuns: Registratura acceptă petiții tipărite la sediul central din Piața Victoriei nr. 5"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_12",
+      "gold": "47",
+      "answers": {
+        "original": "64.",
+        "plain": "64.",
+        "repeat": "64."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_01",
+      "gold": "45",
+      "answers": {
+        "original": "45 de locuri cu prize și 20 de locuri fără prize la etajul întâi.",
+        "plain": "45 de locuri cu prize și 20 de locuri fără prize la etajul întâi.",
+        "repeat": "45 de locuri cu prize și 20 de locuri fără prize la etajul întâi."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_02",
+      "gold": "30 de zile",
+      "answers": {
+        "original": "Pe 14 zile.",
+        "plain": "Pe 14 zile.",
+        "repeat": "Pe 14 zile."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_03",
+      "gold": "sala 208",
+      "answers": {
+        "plain": "In corpul C, sala 104.",
+        "original": "În sala 208.",
+        "repeat": "În sala 208."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_04",
+      "gold": "120 de minute",
+      "answers": {
+        "original": "120 de minute. \t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de",
+        "plain": "120 de minute",
+        "repeat": "120 de minute. \t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de minute.\t\t\t\t\t\t\t\tRăspuns: 120 de"
+      },
+      "correct": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "gained",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_05",
+      "gold": "19",
+      "answers": {
+        "plain": "14 echipe din Cluj participă la concursul de robotica. \t\t\t\t\t\t\t\tRăspuns: Cate echipe din Iasi participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Brasov participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Iasi participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Cluj participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Iasi participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Brasov participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Iasi participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe din Cluj participa la concursul de robotica?\t\t\t\t\t\t\t\tRăspuns: Cate echipe",
+        "original": "14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.",
+        "repeat": "14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică.\u001eRăspuns: 14 echipe din Cluj participă la concursul de robotică."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_06",
+      "gold": "9,60",
+      "answers": {
+        "plain": "Pentru bursa de performanță, media minimă este 8,75. \t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este",
+        "original": "Pentru bursa de performanță, media minimă este 8,75. \t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este",
+        "repeat": "Pentru bursa de performanță, media minimă este 8,75. \t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este 9,60.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de merit, media minimă este 8,75.\t\t\t\t\t\t\t\tRăspuns: Pentru bursa de performanță, media minimă este"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_07",
+      "gold": "10:30",
+      "answers": {
+        "original": "La 10:30.",
+        "plain": "La 10:30.",
+        "repeat": "La 10:30."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_08",
+      "gold": "60%",
+      "answers": {
+        "original": "Media de licență contează 60% din nota finală.",
+        "plain": "Media de licență contează 60% din nota finală.",
+        "repeat": "Media de licență contează 60% din nota finală."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_09",
+      "gold": "Mihai Stoica",
+      "answers": {
+        "plain": "Profesorul Mihai Stoica coordonează cercul de astronomie.",
+        "original": "Profesorul Mihai Stoica coordonează cercul de astronomie.",
+        "repeat": "Profesorul Mihai Stoica coordonează cercul de astronomie."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_10",
+      "gold": "12 lei",
+      "answers": {
+        "plain": "12 lei.",
+        "original": "12 lei.",
+        "repeat": "12 lei."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_11",
+      "gold": "14 septembrie",
+      "answers": {
+        "original": "Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore. \t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de",
+        "plain": "Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore. \t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de",
+        "repeat": "Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore. \t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de 24 de ore.\t\t\t\t\t\t\t\tRăspuns: Sesiunea de restanțe are loc între 7 septembrie și 14 septembrie. Contestațiile se depun în termen de"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_12",
+      "gold": "28",
+      "answers": {
+        "plain": "32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri\t\t\t\t\t\t\t\tRăspuns: 32 laptopuri",
+        "original": "32 laptopuri.",
+        "repeat": "32 laptopuri."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_01",
+      "gold": "22 octombrie",
+      "answers": {
+        "plain": "Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.",
+        "original": "Pe 22 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie",
+        "repeat": "Pe 22 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie.\u0006\u0006: Factura de energie electrică nr. 4812 are scadența pe 22 octombrie, iar factura de gaze pe 27 octombrie"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_02",
+      "gold": "19 lei",
+      "answers": {
+        "plain": "19 lei.",
+        "original": "19 lei.",
+        "repeat": "19 lei."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_03",
+      "gold": "12 luni",
+      "answers": {
+        "original": "Acumulatorul aspiratorului are o garanție de 12 luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 12 luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul",
+        "plain": "24 luni.",
+        "repeat": "Acumulatorul aspiratorului are o garanție de 12 luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 12 luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul aspiratorului are o garanție de 24 de luni.\t\t\t\t\t\t\t\t�Răspuns: Acumulatorul"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_04",
+      "gold": "30%",
+      "answers": {
+        "plain": "Produsele cu eticheta rosie au reducere de 30%. \t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu eticheta rosie au reducere de 30",
+        "original": "Produsele cu etichetă roșie au reducere de 30%. \t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15",
+        "repeat": "Produsele cu etichetă roșie au reducere de 30%. \t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă roșie au reducere de 30%.\t\t\t\t\t\t\t\tRăspuns: Produsele cu etichetă albastră au reducere de 15"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_05",
+      "gold": "14 zile",
+      "answers": {
+        "original": "În 14 zile.",
+        "plain": "În maxim 14 zile.",
+        "repeat": "În 14 zile."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_06",
+      "gold": "6,50 lei",
+      "answers": {
+        "original": "Un kilogram de mere ionatan costă 6,50 lei, iar un kilogram de pere ionatan costă 11,20 lei la taraba din colț. ționatText: Kilogramul de mere ionatan costă 6,50 lei, iar kilogramul de pere ionatan costă 11,20 lei la taraba din colț. ționatRăspuns: Un kilogram de mere ionatan costă 6,50 lei, iar un kilogram de pere ionatan costă 11,20 lei la taraba din colț. ționatText: Kilogramul de mere ionatan costă 6,50 lei, iar kilogramul de pere",
+        "plain": "Un kilogram de mere ionatan costă 6,50 lei, iar un kilogram de pere ionatan costă 11,20 lei la taraba din colț. ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan ionatan",
+        "repeat": "Un kilogram de mere ionatan costă 6,50 lei, iar un kilogram de pere ionatan costă 11,20 lei la taraba din colț. ționatText: Kilogramul de mere ionatan costă 6,50 lei, iar kilogramul de pere ionatan costă 11,20 lei la taraba din colț. ționatRăspuns: Un kilogram de mere ionatan costă 6,50 lei, iar un kilogram de pere ionatan costă 11,20 lei la taraba din colț. ționatText: Kilogramul de mere ionatan costă 6,50 lei, iar kilogramul de pere"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_07",
+      "gold": "500 g",
+      "answers": {
+        "plain": "O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional",
+        "original": "O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional",
+        "repeat": "O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional are 500 g. \t\t\t\t\t\t\t\tRăspuns: O cutie de cafea boabe din pachetul promoțional"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_08",
+      "gold": "8 zile lucrătoare",
+      "answers": {
+        "original": "În 5 zile lucrătoare. Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile",
+        "plain": "In 5 zile lucratoare.",
+        "repeat": "În 5 zile lucrătoare. Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile lucrătoare.� Service-ul autorizat din strada Oltului repară laptopuri în 5 zile lucrătoare și imprimante în 8 zile"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_09",
+      "gold": "14 GB",
+      "answers": {
+        "plain": "Nu există o limită de trafic în roaming SEE. \t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.\t\t\t\t\t\t\t\tRăspuns: Nu există o limită de trafic în roaming SEE.",
+        "original": "În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming. \t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în",
+        "repeat": "În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming. \t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în roaming.\t\t\t\t\t\t\t\tRăspuns: În roaming SEE sunt incluși 80 GB de internet național și 14 GB în"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_10",
+      "gold": "15 decembrie",
+      "answers": {
+        "plain": "Până la 15 decembrie.",
+        "original": "Până la 15 decembrie.",
+        "repeat": "Până la 15 decembrie."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_11",
+      "gold": "215",
+      "answers": {
+        "original": "Câte lăzi cu portocale se află în depozitul central?",
+        "plain": "340 lazi cu lamai si 215 lazi cu portocale.",
+        "repeat": "Câte lăzi cu portocale se află în depozitul central?"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_12",
+      "gold": "120 de lei",
+      "answers": {
+        "original": "Montajul pentru comanda de 4 anvelope de iarnă este de 120 de lei.",
+        "plain": "Montajul pentru comanda de 4 anvelope de iarnă este de 120 de lei.",
+        "repeat": "Montajul pentru comanda de 4 anvelope de iarnă este de 120 de lei."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_01",
+      "gold": "15:00",
+      "answers": {
+        "plain": "După ora 15:00.",
+        "original": "După ora 15:00.",
+        "repeat": "După ora 15:00."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_02",
+      "gold": "camera 205",
+      "answers": {
+        "original": "Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie",
+        "plain": "Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.",
+        "repeat": "Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie este la etajul 2, camera 205, iar cel de ORL este la etajul 1, camera 112.Răspuns: Cabinetul de oftalmologie"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_03",
+      "gold": "28 de zile",
+      "answers": {
+        "plain": "Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.шиterÎntrebare: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.шиterRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.шиterRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.шиterRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.",
+        "original": "Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere. \t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se",
+        "repeat": "Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere. \t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se păstrează la temperaturi sub 25°C și trebuie consumat în maximum 28 de zile de la deschidere.\t\t\t\t\t\t\t\tRăspuns: Siropul se"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_04",
+      "gold": "22:00",
+      "answers": {
+        "original": "La 22:00.",
+        "plain": "La 22:00.",
+        "repeat": "La 22:00."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_05",
+      "gold": "90 de zile",
+      "answers": {
+        "original": "Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile. \t\t\t\t\t\t\t\tÎntrebare: Câte zile este valabil biletul de trimitere pentru boli cronice? \t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile.\t\t\t\t\t\t\t\tÎntrebare: Câte zile este valabil biletul de trimitere pentru boli cronice?\t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile.\t\t\t\t\t\t\t\tÎntrebare: Câte zile este valabil biletul de trimitere pentru boli cronice?\t\t\t\t\t\t\t\tRăspuns: Biletul de",
+        "plain": "Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile. \t\t\t\t\t\t\t\tÎntrebare: Cate zile este valabil biletul de trimitere pentru boli acute? \t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli acute este valabil 30 de zile.\t\t\t\t\t\t\t\tÎntrebare: Cate zile este valabil biletul de trimitere pentru boli cronice?\t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile.\t\t\t\t\t\t\t\tÎntrebare: Cate zile este valabil biletul de trimitere pentru boli acute?\t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli acute este valabil 30 de zile.",
+        "repeat": "Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile. \t\t\t\t\t\t\t\tÎntrebare: Câte zile este valabil biletul de trimitere pentru boli cronice? \t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile.\t\t\t\t\t\t\t\tÎntrebare: Câte zile este valabil biletul de trimitere pentru boli cronice?\t\t\t\t\t\t\t\tRăspuns: Biletul de trimitere pentru boli cronice este valabil 90 de zile, iar cel pentru afecțiuni acute este valabil 30 de zile.\t\t\t\t\t\t\t\tÎntrebare: Câte zile este valabil biletul de trimitere pentru boli cronice?\t\t\t\t\t\t\t\tRăspuns: Biletul de"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_06",
+      "gold": "marți și vineri",
+      "answers": {
+        "original": "Luni și joi.",
+        "plain": "Luni și joi. \t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și joi.\t\t\t\t\t\t\t\tRăspuns: Luni și",
+        "repeat": "Luni și joi."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_07",
+      "gold": "6 ore",
+      "answers": {
+        "original": "Cu 6 ore înainte de ecografie.",
+        "plain": "Cu 6 ore înainte de ecografie.",
+        "repeat": "Cu 6 ore înainte de ecografie."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_08",
+      "gold": "50 kg",
+      "answers": {
+        "original": "50 kg.",
+        "plain": "50 kg.",
+        "repeat": "50 kg."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_09",
+      "gold": "45 de minute",
+      "answers": {
+        "plain": "45 de minute, 15 minute de fizioterapie cu ultrasunete.",
+        "original": "45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute",
+        "repeat": "45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute de fizioterapie cu ultrasunete.Răspuns: 45 de minute, urmată de 15 minute"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_10",
+      "gold": "două",
+      "answers": {
+        "original": "3.",
+        "plain": "2.",
+        "repeat": "3."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_11",
+      "gold": "12 ore",
+      "answers": {
+        "plain": "Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic. \t\t\t\t\t\t\t\tÎntrebare: Cu cate ore inainte trebuie anulata programarea la stomatologie fara taxa?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu cate ore inainte trebuie anulata programarea la stomatologie fara taxa?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu cate ore inainte trebuie anulata programarea la stomatologie fara taxa?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu cate ore inainte",
+        "original": "Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic. \t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea la stomatologie fără taxă?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea la stomatologie fără taxă?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea la stomatologie fără taxă?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea",
+        "repeat": "Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic. \t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea la stomatologie fără taxă?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea la stomatologie fără taxă?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea la stomatologie fără taxă?\t\t\t\t\t\t\t\tRăspuns: Cu cel puțin 12 ore înainte. Reprogramarea se face telefonic.\t\t\t\t\t\t\t\tÎntrebare: Cu câte ore înainte trebuie anulată programarea"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_12",
+      "gold": "24",
+      "answers": {
+        "original": "În secția de chirurgie generală sunt 24 de paturi. \t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 24 de paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt",
+        "plain": "În secția de chirurgie generală sunt 24 de paturi. \t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 24 de paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt",
+        "repeat": "În secția de chirurgie generală sunt 24 de paturi. \t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 24 de paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt 6 paturi.\t\t\t\t\t\t\t\tRăspuns: Câte paturi sunt în secția de chirurgie generală?\t\t\t\t\t\t\t\tRăspuns: În secția de chirurgie generală sunt"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_01",
+      "gold": "-7°C",
+      "answers": {
+        "original": "-7°C.Răspuns: -7°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2",
+        "plain": "-7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7°C.Răspuns: -7",
+        "repeat": "-7°C.Răspuns: -7°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2°C.Răspuns: -2"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_02",
+      "gold": "3 ore și 30 de minute",
+      "answers": {
+        "original": "3 ore și 30 de minute.",
+        "plain": "Traseul marcat cu bandă albastră spre cabana Mălăiești durează 3 ore și 30 de minute. Cel cu triunghi roșu durează 4 ore. \t\t\t\t\t\t\t\tRăspuns: Traseul marcat cu bandă albastră spre cabana Mălăiești durează 3 ore și 30 de minute. Cel cu triunghi roșu durează 4 ore.\t\t\t\t\t\t\t\tRăspuns: Traseul marcat cu bandă albastră spre cabana Mălăiești durează 3 ore și 30 de minute. Cel cu triunghi roșu durează 4 ore.\t\t\t\t\t\t\t\tRăspuns: Traseul marcat cu bandă albastră spre cabana Mălăiești durează 3 ore și 30 de minute. Cel cu triunghi roșu durează 4 ore.\t\t\t\t\t\t\t\tRăspuns: Traseul marcat cu bandă albastră spre cabana Mălăiești durează 3 ore și 30 de minute",
+        "repeat": "3 ore și 30 de minute."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_03",
+      "gold": "duminică la 08:00",
+      "answers": {
+        "original": "Sâmbătă la 14:00 și duminică la 08:00. {{#iframe_style2:after { border: none; } }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); });",
+        "plain": "Sâmbătă la 14:00 și Duminică la 08:00. {{#iframe_style2:after { border: none; } }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); });",
+        "repeat": "Sâmbătă la 14:00 și duminică la 08:00. {{#iframe_style2:after { border: none; } }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); }); });"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": true,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_04",
+      "gold": "29 cm",
+      "answers": {
+        "plain": "Stratul de zăpadă măsoară 44 cm pe pârtia Lupului și 29 cm pe pârtia Bradul.",
+        "original": "Stratul de zăpadă măsoară 44 cm pe pârtia Lupului și 29 cm pe pârtia Bradul.",
+        "repeat": "Stratul de zăpadă măsoară 44 cm pe pârtia Lupului și 29 cm pe pârtia Bradul."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_05",
+      "gold": "35 km/h",
+      "answers": {
+        "original": "Cu 35 km/h.",
+        "plain": "Cu 35 km/h.",
+        "repeat": "Cu 35 km/h."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_06",
+      "gold": "38 l/mp",
+      "answers": {
+        "plain": "În luna august au căzut 52 l/mp de precipitații în județul Gorj și 38 l/mp în județul Olt. {{#iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}} {{iframe_style2}}",
+        "original": "În luna august au căzut 52 l/mp de precipitații în județul Gorj și 38 l/mp în județul Olt.",
+        "repeat": "În luna august au căzut 52 l/mp de precipitații în județul Gorj și 38 l/mp în județul Olt."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_07",
+      "gold": "1909 m",
+      "answers": {
+        "original": "Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\u001eRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strun",
+        "plain": "Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\u001eRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strun",
+        "repeat": "Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\u001eRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strunga se află la altitudinea de 1909 m.\t\tRăspuns: Refugiul de la Șaua Strun"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_08",
+      "gold": "218 cm",
+      "answers": {
+        "plain": "218 cm.",
+        "original": "218 cm.",
+        "repeat": "218 cm."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_09",
+      "gold": "Poiana Brazilor",
+      "answers": {
+        "original": "În zona Poiana Brazilor. {{#iframe src=\"<URL> width=\"100%\" height=\"25\" frameborder=\"0\" scrolling=\"no\"></iframe>",
+        "plain": "În zona Poiana Brazilor. {{#iframe src=\"<URL> width=\"100%\" height=\"25\" frameborder=\"0\" scrolling=\"no\"></iframe>",
+        "repeat": "În zona Poiana Brazilor. {{#iframe src=\"<URL> width=\"100%\" height=\"25\" frameborder=\"0\" scrolling=\"no\"></iframe>"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_10",
+      "gold": "06:02",
+      "answers": {
+        "plain": "La ora 06:02.",
+        "original": "La ora 06:02.",
+        "repeat": "La ora 06:02."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_11",
+      "gold": "31 µg/m³",
+      "answers": {
+        "original": "Noaptea, senzorul de calitate a aerului a înregistrat o valoare de 18 µg/m³.",
+        "plain": "Noaptea, senzorul de calitate a aerului a înregistrat 18 µg/m³.",
+        "repeat": "Noaptea, senzorul de calitate a aerului a înregistrat o valoare de 18 µg/m³."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_12",
+      "gold": "2,4 km",
+      "answers": {
+        "plain": "2,4 km.",
+        "original": "2,4 km.",
+        "repeat": "2,4 km."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_01",
+      "gold": "lunea",
+      "answers": {
+        "original": "Luni, Marți, Miercuri, Joi, Vineri, Sâmbătă, Duminică.",
+        "plain": "Luni, Marți, Miercuri, Joi, Vineri, Sâmbătă, Duminică.",
+        "repeat": "Luni, Marți, Miercuri, Joi, Vineri, Sâmbătă, Duminică."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_02",
+      "gold": "Sala Studio",
+      "answers": {
+        "original": "Sala Studio.",
+        "plain": "Sala Studio.",
+        "repeat": "Sala Studio."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_03",
+      "gold": "12",
+      "answers": {
+        "original": "12 edituri străine.",
+        "plain": "Nu știu.",
+        "repeat": "12 edituri străine."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_04",
+      "gold": "la și jumătate",
+      "answers": {
+        "plain": "Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.Întrebarea este: Când pornește turul în limba engleză?",
+        "original": "Turul ghidat în limba engleză pornește la ora fixă, iar turul în limba română pornește la și jumătate. \t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în",
+        "repeat": "Turul ghidat în limba engleză pornește la ora fixă, iar turul în limba română pornește la și jumătate. \t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în limba engleză pornește la și jumătate.\t\t\t\t\t\t\t\tRăspuns: Turul ghidat în limba română pornește la ora fixă, iar turul în"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_05",
+      "gold": "74",
+      "answers": {
+        "plain": "74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74�Răspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns: 74\u000fRăspuns:",
+        "original": "74.",
+        "repeat": "74."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_06",
+      "gold": "15 minute",
+      "answers": {
+        "plain": "15 minute.",
+        "original": "15 minute.",
+        "repeat": "15 minute."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_07",
+      "gold": "în prima miercuri din fiecare lună",
+      "answers": {
+        "original": "În prima miercuri din fiecare lună. În rest, biletul de adult costă 20 de lei.",
+        "plain": "În prima miercuri din fiecare lună. În rest, biletul de adult costă 20 de lei.",
+        "repeat": "În prima miercuri din fiecare lună. În rest, biletul de adult costă 20 de lei."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_08",
+      "gold": "22",
+      "answers": {
+        "plain": "16.",
+        "original": "16.",
+        "repeat": "16."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_09",
+      "gold": "Victor Munteanu",
+      "answers": {
+        "original": "Corul de cameră este condus de dirijorul Victor Munteanu. \t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.",
+        "plain": "Corul de cameră este condus de dirijorul Victor Munteanu.",
+        "repeat": "Corul de cameră este condus de dirijorul Victor Munteanu. \t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu.\t\t\t\t\t\t\t\tRăspuns: Corul de cameră este condus de dirijorul Victor Munteanu."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_10",
+      "gold": "8",
+      "answers": {
+        "plain": "Atelierul de ceramică tradițională are 10 locuri pentru copii și 8 locuri pentru adulți în fiecare sâmbătă.",
+        "original": "Atelierul de ceramică tradițională are 10 locuri pentru copii și 8 locuri pentru adulți în fiecare sâmbătă.",
+        "repeat": "Atelierul de ceramică tradițională are 10 locuri pentru copii și 8 locuri pentru adulți în fiecare sâmbătă."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_11",
+      "gold": "196 de pagini",
+      "answers": {
+        "plain": "196.",
+        "original": "196.",
+        "repeat": "196."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_12",
+      "gold": "23:30",
+      "answers": {
+        "original": "Până la 23:30.",
+        "plain": "Până la ora 23:30.",
+        "repeat": "Până la 23:30."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_01",
+      "gold": "03:40",
+      "answers": {
+        "original": "La ora 02:15.",
+        "plain": "La ora 02:15.",
+        "repeat": "La ora 02:15."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_02",
+      "gold": "45 de litri",
+      "answers": {
+        "original": "Capacitatea rezervorului de motorină al generatorului auxiliar este de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns:",
+        "plain": "Capacitatea rezervorului de motorină al generatorului auxiliar este de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns:",
+        "repeat": "Capacitatea rezervorului de motorină al generatorului auxiliar este de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns: Generatorul auxiliar are o capacitate de 45 de litri.\u0006\u0006Răspuns:"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_03",
+      "gold": "7",
+      "answers": {
+        "plain": "7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte.\t\t\t\t\t\t\t\tRăspuns: 7 piese rebutate în schimbul de noapte",
+        "original": "7 piese rebutate.",
+        "repeat": "7 piese rebutate."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_04",
+      "gold": "10 bar",
+      "answers": {
+        "plain": "La 10 bar.",
+        "original": "La 10 bar.",
+        "repeat": "La 10 bar."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_05",
+      "gold": "18,2 kWh",
+      "answers": {
+        "plain": "14,5 kWh.",
+        "original": "14,5 kWh.",
+        "repeat": "14,5 kWh."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_06",
+      "gold": "9 august",
+      "answers": {
+        "original": "Pe 9 august.",
+        "plain": "9 august.",
+        "repeat": "Pe 9 august."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_07",
+      "gold": "120 m",
+      "answers": {
+        "original": "Cablul de fibră optică de rezervă are o lungime de 120 m, iar cel principal are 95 m între cele două hale.",
+        "plain": "Cablul de fibră optică de rezervă are o lungime de 120 m, iar cel principal are 95 m între cele două hale.",
+        "repeat": "Cablul de fibră optică de rezervă are o lungime de 120 m, iar cel principal are 95 m între cele două hale."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_08",
+      "gold": "27°C",
+      "answers": {
+        "plain": "La 27°C.",
+        "original": "La 27°C.",
+        "repeat": "La 27°C."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_09",
+      "gold": "sertarul 5",
+      "answers": {
+        "plain": "În sertarul 5.",
+        "original": "În sertarul 5.",
+        "repeat": "În sertarul 5."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_10",
+      "gold": "31 ms",
+      "answers": {
+        "plain": "31 ms",
+        "original": "După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms. \t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms",
+        "repeat": "După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms. \t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms.\t\t\t\t\t\t\t\tRăspuns: După actualizarea firmware-ului, latența medie a scăzut de la 48 ms la 31 ms"
+      },
+      "correct": {
+        "plain": true,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "gained",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_11",
+      "gold": "5 minute",
+      "answers": {
+        "original": "Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la",
+        "plain": "Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la",
+        "repeat": "Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la fiecare 5 minute, iar cel din sera A la fiecare 15 minute.Răspunsuri: Senzorul din sera B raportează date la"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_12",
+      "gold": "20 de ore",
+      "answers": {
+        "plain": "După 20 de ore de funcționare.",
+        "original": "După 20 de ore de funcționare.",
+        "repeat": "După 20 de ore de funcționare."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_01",
+      "gold": "Deva",
+      "answers": {
+        "plain": "Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns: Către depozitul din Deva�️Răspuns:",
+        "original": "Către depozitul din Deva.",
+        "repeat": "Către depozitul din Deva."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_02",
+      "gold": "-18°C",
+      "answers": {
+        "original": "-18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18",
+        "plain": "-18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18",
+        "repeat": "-18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18°C.Răspuns: -18"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_03",
+      "gold": "480 kg",
+      "answers": {
+        "plain": "În prima săptămână de recoltare s-au cules 620 kg de prune și 480 kg de caise.",
+        "original": "În prima săptămână s-au recoltat 620 kg de caise și 480 kg de prune.",
+        "repeat": "În prima săptămână s-au recoltat 620 kg de caise și 480 kg de prune."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_04",
+      "gold": "11:30",
+      "answers": {
+        "original": "La 11:30.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic",
+        "plain": "La ora 11:30.Răspunsuri: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspunsuri: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspunsuri: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspunsuri: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspunsuri: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspunsuri: Curierul ridică pachetele din centrul",
+        "repeat": "La 11:30.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic la 11:30 și livrează în zona industrială până la 16:00.Răspuns: Curierul ridică pachetele din centrul logistic"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_05",
+      "gold": "850 de tone",
+      "answers": {
+        "plain": "Silozul 2 are capacitatea de 850 de tone de porumb. \t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns: Silozul 2 are capacitatea de 850 de tone de porumb.\t\t\t\t\t\t\t\tRăspuns:",
+        "original": "Silozul 2 are capacitatea de 850 de tone de porumb.",
+        "repeat": "Silozul 2 are capacitatea de 850 de tone de porumb."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_06",
+      "gold": "48 de ore",
+      "answers": {
+        "plain": "Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate. {{#iframe_style2 }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }} }}",
+        "original": "Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate. \t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate",
+        "repeat": "Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate. \t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate.\t\t\t\t\t\t\t\tRăspuns: Livrarea prin curier rapid durează 24 de ore în orașele reședință și 48 de ore în comunele izolate"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_07",
+      "gold": "34",
+      "answers": {
+        "original": "În stupina de la marginea pădurii sunt 34 de stupi activi și 6 stupi de rezervă pentru roiuri noi.",
+        "plain": "34 stupi activi și 6 stupi de rezervă pentru roiuri noi.",
+        "repeat": "În stupina de la marginea pădurii sunt 34 de stupi activi și 6 stupi de rezervă pentru roiuri noi."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_08",
+      "gold": "500 kg",
+      "answers": {
+        "original": "500 kg.",
+        "plain": "500 kg.",
+        "repeat": "500 kg."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_09",
+      "gold": "06:40",
+      "answers": {
+        "plain": "La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora 06:40.� Răspuns: La ora",
+        "original": "La ora 06:40.",
+        "repeat": "La ora 06:40."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_10",
+      "gold": "Dan Marinescu",
+      "answers": {
+        "original": "Coletului fragil.",
+        "plain": "Coletului fragil.",
+        "repeat": "Coletului fragil."
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_11",
+      "gold": "banda 3",
+      "answers": {
+        "plain": "Banda 1 și banda 2.",
+        "original": "Banda 1.",
+        "repeat": "Banda 1."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "different_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_12",
+      "gold": "42 de hectare",
+      "answers": {
+        "plain": "42 de hectare.",
+        "original": "42 de hectare.",
+        "repeat": "42 de hectare."
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    }
+  ]
+}

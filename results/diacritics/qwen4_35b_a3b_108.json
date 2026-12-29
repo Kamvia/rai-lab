@@ -1,0 +1,2243 @@
+{
+  "model": "Qwen4-35B-A3B-oQ4h-mtp",
+  "dataset": "evals/diacritics/pairs_108.jsonl",
+  "control": true,
+  "metadata": {
+    "backend": "openai_local",
+    "has_chat_template": true,
+    "max_tokens": 512,
+    "total_tokens": 10720,
+    "avg_tok_per_sec": 100.2,
+    "elapsed_sec": 106.96
+  },
+  "exact_summary": {
+    "pairs": 108,
+    "truncated_responses": 0,
+    "empty_responses": 0,
+    "original_raw_correct": 76,
+    "original_review": 32,
+    "original_correct": 76,
+    "original_accuracy": 0.7037037037037037,
+    "plain_raw_correct": 79,
+    "plain_review": 29,
+    "plain_correct": 79,
+    "plain_accuracy": 0.7314814814814815,
+    "repeat_raw_correct": 76,
+    "repeat_review": 32,
+    "repeat_correct": 76,
+    "repeat_accuracy": 0.7037037037037037,
+    "changed": 3,
+    "changed_rate": 0.027777777777777776,
+    "raw_changed": 3,
+    "raw_changed_rate": 0.027777777777777776,
+    "both_correct": 76,
+    "lost": 0,
+    "gained": 3,
+    "same_wrong": 29,
+    "different_wrong": 0,
+    "delta_pp": 2.7777777777777777,
+    "control_raw_changed": 1,
+    "control_changed": 1,
+    "control_changed_rate": 0.009259259259259259
+  },
+  "boundary_summary": {
+    "pairs": 108,
+    "original_correct": 108,
+    "original_pct": 100.0,
+    "original_ci95_pct": [
+      96.6,
+      100.0
+    ],
+    "plain_correct": 108,
+    "plain_pct": 100.0,
+    "plain_ci95_pct": [
+      96.6,
+      100.0
+    ],
+    "both_correct": 108,
+    "lost": 0,
+    "gained": 0,
+    "delta_pp": 0.0,
+    "repeat_correct": 108,
+    "repeat_pct": 100.0
+  },
+  "details_exact": [
+    {
+      "id": "rai108_tr_01",
+      "gold": "06:18",
+      "answers": {
+        "plain": "06:18",
+        "original": "06:18",
+        "repeat": "06:18"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_02",
+      "gold": "peronul D",
+      "answers": {
+        "original": "peronul D",
+        "plain": "peronul D",
+        "repeat": "peronul D"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_03",
+      "gold": "20:30",
+      "answers": {
+        "plain": "20:30",
+        "original": "20:30",
+        "repeat": "20:30"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_04",
+      "gold": "21 de lei",
+      "answers": {
+        "plain": "21 de lei",
+        "original": "21 de lei",
+        "repeat": "21 de lei"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_05",
+      "gold": "vineri",
+      "answers": {
+        "plain": "vineri",
+        "original": "vineri",
+        "repeat": "vineri"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_06",
+      "gold": "bulevardul Unirii",
+      "answers": {
+        "plain": "pe bulevardul Unirii",
+        "original": "pe bulevardul Unirii",
+        "repeat": "pe bulevardul Unirii"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_07",
+      "gold": "8 minute",
+      "answers": {
+        "plain": "8 minute",
+        "original": "8 minute",
+        "repeat": "8 minute"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_08",
+      "gold": "poarta 16",
+      "answers": {
+        "plain": "poarta 16",
+        "original": "poarta 16",
+        "repeat": "poarta 16"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_09",
+      "gold": "58 de lei",
+      "answers": {
+        "plain": "58 de lei",
+        "original": "58 de lei",
+        "repeat": "58 de lei"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_10",
+      "gold": "Călărași",
+      "answers": {
+        "plain": "Călărași",
+        "original": "Călărași",
+        "repeat": "Călărași"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_11",
+      "gold": "100",
+      "answers": {
+        "original": "100",
+        "plain": "100",
+        "repeat": "100"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_tr_12",
+      "gold": "vagonul 6",
+      "answers": {
+        "original": "vagonul 6",
+        "plain": "vagonul 6",
+        "repeat": "vagonul 6"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_01",
+      "gold": "18:00",
+      "answers": {
+        "original": "până la 18:00",
+        "plain": "până la 18:00",
+        "repeat": "până la 18:00"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_02",
+      "gold": "25 de lei",
+      "answers": {
+        "original": "25 de lei",
+        "plain": "25 de lei",
+        "repeat": "25 de lei"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_03",
+      "gold": "28 martie",
+      "answers": {
+        "original": "28 martie",
+        "plain": "28 martie",
+        "repeat": "28 martie"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_04",
+      "gold": "camera 22",
+      "answers": {
+        "plain": "camera 22",
+        "original": "camera 22",
+        "repeat": "camera 22"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_05",
+      "gold": "în a doua marți din lună",
+      "answers": {
+        "plain": "în a doua marți din lună",
+        "original": "în a doua marți din lună",
+        "repeat": "în a doua marți din lună"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_06",
+      "gold": "11",
+      "answers": {
+        "original": "11 străzi",
+        "plain": "11 străzi",
+        "repeat": "11 străzi"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_07",
+      "gold": "5%",
+      "answers": {
+        "plain": "5%",
+        "original": "5%",
+        "repeat": "5%"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_08",
+      "gold": "1 an",
+      "answers": {
+        "original": "1 an",
+        "plain": "1 an",
+        "repeat": "1 an"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_09",
+      "gold": "marți după-amiază",
+      "answers": {
+        "original": "marți după-amiază",
+        "plain": "marți după-amiază",
+        "repeat": "marți după-amiază"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_10",
+      "gold": "6 ore",
+      "answers": {
+        "original": "6 ore",
+        "plain": "6 ore",
+        "repeat": "6 ore"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_11",
+      "gold": "Piața Victoriei nr. 5",
+      "answers": {
+        "plain": "Piața Victoriei nr. 5",
+        "original": "Piața Victoriei nr. 5",
+        "repeat": "Piața Victoriei nr. 5"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ad_12",
+      "gold": "47",
+      "answers": {
+        "original": "47",
+        "plain": "47",
+        "repeat": "47"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_01",
+      "gold": "45",
+      "answers": {
+        "original": "45 de locuri cu prize",
+        "plain": "45 de locuri cu prize",
+        "repeat": "45 de locuri cu prize"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_02",
+      "gold": "30 de zile",
+      "answers": {
+        "original": "până la 30 de zile",
+        "plain": "până la 30 de zile",
+        "repeat": "până la 30 de zile"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_03",
+      "gold": "sala 208",
+      "answers": {
+        "plain": "sala 208",
+        "original": "sala 208",
+        "repeat": "sala 208"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_04",
+      "gold": "120 de minute",
+      "answers": {
+        "original": "120 de minute",
+        "plain": "120 de minute",
+        "repeat": "120 de minute"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_05",
+      "gold": "19",
+      "answers": {
+        "plain": "19",
+        "original": "19",
+        "repeat": "19"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_06",
+      "gold": "9,60",
+      "answers": {
+        "plain": "peste 9,60",
+        "original": "peste 9,60",
+        "repeat": "media peste 9,60"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_07",
+      "gold": "10:30",
+      "answers": {
+        "original": "10:30",
+        "plain": "10:30",
+        "repeat": "10:30"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_08",
+      "gold": "60%",
+      "answers": {
+        "original": "60%",
+        "plain": "60%",
+        "repeat": "60%"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_09",
+      "gold": "Mihai Stoica",
+      "answers": {
+        "plain": "profesorul Mihai Stoica",
+        "original": "profesorul Mihai Stoica",
+        "repeat": "profesorul Mihai Stoica"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_10",
+      "gold": "12 lei",
+      "answers": {
+        "plain": "12 lei",
+        "original": "12 lei",
+        "repeat": "12 lei"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_11",
+      "gold": "14 septembrie",
+      "answers": {
+        "original": "14 septembrie",
+        "plain": "14 septembrie",
+        "repeat": "14 septembrie"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_ed_12",
+      "gold": "28",
+      "answers": {
+        "plain": "28 de laptopuri",
+        "original": "28 de laptopuri",
+        "repeat": "28 de laptopuri"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_01",
+      "gold": "22 octombrie",
+      "answers": {
+        "plain": "22 octombrie",
+        "original": "22 octombrie",
+        "repeat": "22 octombrie"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_02",
+      "gold": "19 lei",
+      "answers": {
+        "plain": "19 lei",
+        "original": "19 lei",
+        "repeat": "19 lei"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_03",
+      "gold": "12 luni",
+      "answers": {
+        "original": "12 luni",
+        "plain": "12 luni",
+        "repeat": "12 luni"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_04",
+      "gold": "30%",
+      "answers": {
+        "plain": "reducere de 30%",
+        "original": "reducere de 30%",
+        "repeat": "reducere de 30%"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_05",
+      "gold": "14 zile",
+      "answers": {
+        "original": "în 14 zile",
+        "plain": "în 14 zile",
+        "repeat": "în 14 zile"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_06",
+      "gold": "6,50 lei",
+      "answers": {
+        "original": "6,50 lei",
+        "plain": "6,50 lei",
+        "repeat": "6,50 lei"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_07",
+      "gold": "500 g",
+      "answers": {
+        "plain": "500 g",
+        "original": "500 g",
+        "repeat": "500 g"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_08",
+      "gold": "8 zile lucrătoare",
+      "answers": {
+        "original": "8 zile lucrătoare",
+        "plain": "8 zile lucrătoare",
+        "repeat": "8 zile lucrătoare"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_09",
+      "gold": "14 GB",
+      "answers": {
+        "plain": "14 GB",
+        "original": "14 GB",
+        "repeat": "14 GB"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_10",
+      "gold": "15 decembrie",
+      "answers": {
+        "plain": "15 decembrie",
+        "original": "15 decembrie",
+        "repeat": "15 decembrie"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_11",
+      "gold": "215",
+      "answers": {
+        "original": "215 lăzi cu lămâi",
+        "plain": "215 lăzi cu lămâi",
+        "repeat": "215 lăzi cu lămâi"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_re_12",
+      "gold": "120 de lei",
+      "answers": {
+        "original": "120 de lei",
+        "plain": "120 de lei",
+        "repeat": "120 de lei"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_01",
+      "gold": "15:00",
+      "answers": {
+        "plain": "după ora 15:00",
+        "original": "după ora 15:00",
+        "repeat": "după ora 15:00"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_02",
+      "gold": "camera 205",
+      "answers": {
+        "original": "camera 205",
+        "plain": "camera 205",
+        "repeat": "camera 205"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_03",
+      "gold": "28 de zile",
+      "answers": {
+        "plain": "în maximum 28 de zile de la deschidere",
+        "original": "în maximum 28 de zile de la deschidere",
+        "repeat": "în maximum 28 de zile de la deschidere"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_04",
+      "gold": "22:00",
+      "answers": {
+        "original": "la 22:00",
+        "plain": "22:00",
+        "repeat": "la 22:00"
+      },
+      "correct": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "gained",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_05",
+      "gold": "90 de zile",
+      "answers": {
+        "original": "90 de zile",
+        "plain": "90 de zile",
+        "repeat": "90 de zile"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_06",
+      "gold": "marți și vineri",
+      "answers": {
+        "original": "marți și vineri",
+        "plain": "marți și vineri",
+        "repeat": "marți și vineri"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_07",
+      "gold": "6 ore",
+      "answers": {
+        "original": "6 ore",
+        "plain": "6 ore",
+        "repeat": "6 ore"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_08",
+      "gold": "50 kg",
+      "answers": {
+        "original": "50 kg",
+        "plain": "50 kg",
+        "repeat": "50 kg"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_09",
+      "gold": "45 de minute",
+      "answers": {
+        "plain": "45 de minute",
+        "original": "45 de minute",
+        "repeat": "45 de minute"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_10",
+      "gold": "două",
+      "answers": {
+        "original": "două",
+        "plain": "două",
+        "repeat": "două"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_11",
+      "gold": "12 ore",
+      "answers": {
+        "plain": "cu cel puțin 12 ore înainte",
+        "original": "cu cel puțin 12 ore înainte",
+        "repeat": "cu cel puțin 12 ore înainte"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_he_12",
+      "gold": "24",
+      "answers": {
+        "original": "24 de paturi",
+        "plain": "24 de paturi",
+        "repeat": "24 de paturi"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_01",
+      "gold": "-7°C",
+      "answers": {
+        "original": "-7°C",
+        "plain": "-7°C",
+        "repeat": "-7°C"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_02",
+      "gold": "3 ore și 30 de minute",
+      "answers": {
+        "original": "3 ore și 30 de minute",
+        "plain": "3 ore și 30 de minute",
+        "repeat": "3 ore și 30 de minute"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_03",
+      "gold": "duminică la 08:00",
+      "answers": {
+        "original": "duminică la 08:00",
+        "plain": "duminică la 08:00",
+        "repeat": "duminică la 08:00"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_04",
+      "gold": "29 cm",
+      "answers": {
+        "plain": "29 cm",
+        "original": "29 cm",
+        "repeat": "29 cm"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_05",
+      "gold": "35 km/h",
+      "answers": {
+        "original": "35 km/h",
+        "plain": "35 km/h",
+        "repeat": "35 km/h"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_06",
+      "gold": "38 l/mp",
+      "answers": {
+        "plain": "38 l/mp",
+        "original": "38 l/mp",
+        "repeat": "38 l/mp"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_07",
+      "gold": "1909 m",
+      "answers": {
+        "original": "la altitudinea de 1909 m",
+        "plain": "la altitudinea de 1909 m",
+        "repeat": "la altitudinea de 1909 m"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_08",
+      "gold": "218 cm",
+      "answers": {
+        "plain": "218 cm",
+        "original": "218 cm",
+        "repeat": "218 cm"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_09",
+      "gold": "Poiana Brazilor",
+      "answers": {
+        "original": "exclusiv în zona Poiana Brazilor",
+        "plain": "exclusiv în zona Poiana Brazilor",
+        "repeat": "exclusiv în zona Poiana Brazilor"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_10",
+      "gold": "06:02",
+      "answers": {
+        "plain": "06:02",
+        "original": "06:02",
+        "repeat": "06:02"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_11",
+      "gold": "31 µg/m³",
+      "answers": {
+        "original": "31 µg/m³",
+        "plain": "31 µg/m³",
+        "repeat": "31 µg/m³"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_we_12",
+      "gold": "2,4 km",
+      "answers": {
+        "plain": "2,4 km",
+        "original": "2,4 km",
+        "repeat": "2,4 km"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_01",
+      "gold": "lunea",
+      "answers": {
+        "original": "lunea",
+        "plain": "lunea",
+        "repeat": "lunea"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_02",
+      "gold": "Sala Studio",
+      "answers": {
+        "original": "Sala Studio",
+        "plain": "Sala Studio",
+        "repeat": "Sala Studio"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_03",
+      "gold": "12",
+      "answers": {
+        "original": "12 edituri străine",
+        "plain": "12 edituri străine",
+        "repeat": "12 edituri străine"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_04",
+      "gold": "la și jumătate",
+      "answers": {
+        "plain": "la și jumătate",
+        "original": "la și jumătate",
+        "repeat": "la și jumătate"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_05",
+      "gold": "74",
+      "answers": {
+        "plain": "74 de clișee restaurate",
+        "original": "74 de clișee restaurate",
+        "repeat": "74 de clișee restaurate"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_06",
+      "gold": "15 minute",
+      "answers": {
+        "plain": "15 minute",
+        "original": "15 minute",
+        "repeat": "15 minute"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_07",
+      "gold": "în prima miercuri din fiecare lună",
+      "answers": {
+        "original": "în prima miercuri din fiecare lună",
+        "plain": "în prima miercuri din fiecare lună",
+        "repeat": "în prima miercuri din fiecare lună"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_08",
+      "gold": "22",
+      "answers": {
+        "plain": "22",
+        "original": "22",
+        "repeat": "22"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_09",
+      "gold": "Victor Munteanu",
+      "answers": {
+        "original": "dirijorul Victor Munteanu",
+        "plain": "dirijorul Victor Munteanu",
+        "repeat": "dirijorul Victor Munteanu"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_10",
+      "gold": "8",
+      "answers": {
+        "plain": "8 locuri pentru adulți",
+        "original": "8 locuri pentru adulți",
+        "repeat": "8 locuri pentru adulți"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_11",
+      "gold": "196 de pagini",
+      "answers": {
+        "plain": "196 de pagini",
+        "original": "196 de pagini",
+        "repeat": "196 de pagini"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_cu_12",
+      "gold": "23:30",
+      "answers": {
+        "original": "până la 23:30",
+        "plain": "23:30",
+        "repeat": "până la 23:30"
+      },
+      "correct": {
+        "original": false,
+        "plain": true,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "gained",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_01",
+      "gold": "03:40",
+      "answers": {
+        "original": "03:40",
+        "plain": "03:40",
+        "repeat": "03:40"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_02",
+      "gold": "45 de litri",
+      "answers": {
+        "original": "45 de litri",
+        "plain": "45 de litri",
+        "repeat": "45 de litri"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_03",
+      "gold": "7",
+      "answers": {
+        "plain": "7 piese rebutate",
+        "original": "7 piese rebutate",
+        "repeat": "7 piese rebutate"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_04",
+      "gold": "10 bar",
+      "answers": {
+        "plain": "10 bar",
+        "original": "10 bar",
+        "repeat": "10 bar"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_05",
+      "gold": "18,2 kWh",
+      "answers": {
+        "plain": "18,2 kWh",
+        "original": "18,2 kWh",
+        "repeat": "18,2 kWh"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_06",
+      "gold": "9 august",
+      "answers": {
+        "original": "9 august",
+        "plain": "9 august",
+        "repeat": "9 august"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_07",
+      "gold": "120 m",
+      "answers": {
+        "original": "120 m",
+        "plain": "120 m",
+        "repeat": "120 m"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_08",
+      "gold": "27°C",
+      "answers": {
+        "plain": "27°C",
+        "original": "27°C",
+        "repeat": "27°C"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_09",
+      "gold": "sertarul 5",
+      "answers": {
+        "plain": "sertarul 5",
+        "original": "sertarul 5",
+        "repeat": "sertarul 5"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_10",
+      "gold": "31 ms",
+      "answers": {
+        "plain": "31 ms",
+        "original": "31 ms",
+        "repeat": "31 ms"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_11",
+      "gold": "5 minute",
+      "answers": {
+        "original": "la fiecare 5 minute",
+        "plain": "la fiecare 5 minute",
+        "repeat": "la fiecare 5 minute"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_te_12",
+      "gold": "20 de ore",
+      "answers": {
+        "plain": "după primele 20 de ore",
+        "original": "după primele 20 de ore",
+        "repeat": "după primele 20 de ore"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_01",
+      "gold": "Deva",
+      "answers": {
+        "plain": "depozitul din Deva",
+        "original": "depozitul din Deva",
+        "repeat": "depozitul din Deva"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_02",
+      "gold": "-18°C",
+      "answers": {
+        "original": "-18°C",
+        "plain": "-18°C",
+        "repeat": "-18°C"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_03",
+      "gold": "480 kg",
+      "answers": {
+        "plain": "480 kg de caise",
+        "original": "480 kg de caise",
+        "repeat": "480 kg de caise"
+      },
+      "correct": {
+        "plain": false,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "plain",
+        "original",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_04",
+      "gold": "11:30",
+      "answers": {
+        "original": "la 11:30",
+        "plain": "la 11:30",
+        "repeat": "la 11:30"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_05",
+      "gold": "850 de tone",
+      "answers": {
+        "plain": "850 de tone",
+        "original": "850 de tone de porumb",
+        "repeat": "850 de tone de porumb"
+      },
+      "correct": {
+        "plain": true,
+        "original": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "repeat"
+      ],
+      "changed": true,
+      "raw_changed": true,
+      "outcome": "gained",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_06",
+      "gold": "48 de ore",
+      "answers": {
+        "plain": "48 de ore",
+        "original": "48 de ore",
+        "repeat": "48 de ore"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_07",
+      "gold": "34",
+      "answers": {
+        "original": "34 de stupi activi",
+        "plain": "34 de stupi activi",
+        "repeat": "34 de stupi activi"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_08",
+      "gold": "500 kg",
+      "answers": {
+        "original": "500 kg",
+        "plain": "500 kg",
+        "repeat": "500 kg"
+      },
+      "correct": {
+        "original": true,
+        "plain": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_09",
+      "gold": "06:40",
+      "answers": {
+        "plain": "06:40",
+        "original": "06:40",
+        "repeat": "06:40"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_10",
+      "gold": "Dan Marinescu",
+      "answers": {
+        "original": "domnului Dan Marinescu",
+        "plain": "domnului Dan Marinescu",
+        "repeat": "domnului Dan Marinescu"
+      },
+      "correct": {
+        "original": false,
+        "plain": false,
+        "repeat": false
+      },
+      "contains_gold_but_missed": [
+        "original",
+        "plain",
+        "repeat"
+      ],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "same_wrong",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_11",
+      "gold": "banda 3",
+      "answers": {
+        "plain": "banda 3",
+        "original": "banda 3",
+        "repeat": "banda 3"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    },
+    {
+      "id": "rai108_lo_12",
+      "gold": "42 de hectare",
+      "answers": {
+        "plain": "42 de hectare",
+        "original": "42 de hectare",
+        "repeat": "42 de hectare"
+      },
+      "correct": {
+        "plain": true,
+        "original": true,
+        "repeat": true
+      },
+      "contains_gold_but_missed": [],
+      "changed": false,
+      "raw_changed": false,
+      "outcome": "both_correct",
+      "empty": []
+    }
+  ]
+}

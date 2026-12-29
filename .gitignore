@@ -1,0 +1,28 @@
+# Weights, checkpoints, and raw/tokenized datasets stay strictly out of Git
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.gz
+*.parquet
+*.sqlite3
+*.db
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Local-only personal outreach drafts (never tracked in Git)
+ENTRY_PLAYBOOK_4JAN.md
+DISCORD_POSTS_4JAN.md
+
+# Python / OS / Editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+._*

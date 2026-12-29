@@ -1,0 +1,29 @@
+{
+  "host": "dgx-01",
+  "label": "w1-bpe1024-6L-d025",
+  "params": {
+    "tokenizer": "bpe",
+    "vocab_size": 1024,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 252,
+    "block_size": 192,
+    "batch_size": 32,
+    "steps": 900,
+    "lr": 0.0012,
+    "weight_decay": 0.08,
+    "dropout": 0.25
+  },
+  "nats_per_byte": 1.390275,
+  "best_val_loss": 2.7305,
+  "final_val_loss": 2.7329,
+  "overfit_gap": 0.0024,
+  "val_bytes_per_token": 1.964,
+  "best_step": 800,
+  "params_count": 4833612,
+  "tok_per_sec": 174363.8,
+  "train_sec": 31.713,
+  "wall_sec": 36.74,
+  "decision": "keep",
+  "wave": 1
+}

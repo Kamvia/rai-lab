@@ -1,0 +1,11 @@
+{"timestamp": "2026-12-28T21:31:25Z", "step": 1, "node": "prepare_cluster", "next_node": "propose_wave", "elapsed_sec": 37.383}
+{"timestamp": "2026-12-28T21:31:25Z", "step": 2, "node": "propose_wave", "next_node": "dispatch_parallel", "elapsed_sec": 0.0}
+{"timestamp": "2026-12-28T21:32:03Z", "step": 3, "node": "dispatch_parallel", "next_node": "evaluate_wave", "elapsed_sec": 37.76}
+{"timestamp": "2026-12-28T21:32:03Z", "step": 4, "node": "evaluate_wave", "next_node": "propose_wave", "elapsed_sec": 0.001}
+{"timestamp": "2026-12-28T21:32:03Z", "step": 5, "node": "propose_wave", "next_node": "dispatch_parallel", "elapsed_sec": 0.0}
+{"timestamp": "2026-12-28T21:33:10Z", "step": 6, "node": "dispatch_parallel", "next_node": "evaluate_wave", "elapsed_sec": 66.63}
+{"timestamp": "2026-12-28T21:33:10Z", "step": 7, "node": "evaluate_wave", "next_node": "propose_wave", "elapsed_sec": 0.001}
+{"timestamp": "2026-12-28T21:33:10Z", "step": 8, "node": "propose_wave", "next_node": "dispatch_parallel", "elapsed_sec": 0.0}
+{"timestamp": "2026-12-28T21:34:37Z", "step": 9, "node": "dispatch_parallel", "next_node": "evaluate_wave", "elapsed_sec": 87.344}
+{"timestamp": "2026-12-28T21:34:37Z", "step": 10, "node": "evaluate_wave", "next_node": "finalize", "elapsed_sec": 0.001}
+{"timestamp": "2026-12-28T21:34:42Z", "step": 11, "node": "finalize", "next_node": "__END__", "elapsed_sec": 5.371}

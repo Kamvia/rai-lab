@@ -1,0 +1,48 @@
+# `rai-lab` — Open Romanian LLM Pretraining, Serving & Security Lab (Apache 2.0)
+
+Open-source engineering workspace tracking from-scratch Romanian language model pretraining, scaling experiments, architecture/tokenizer ablations, serving benchmarks, and a hand-written Romanian evaluation & AI security diagnostic suite (`rai-eval-sec`) across a 3-node GPU homelab (`2× NVIDIA DGX Spark GB10`, `NVIDIA RTX 5090 32 GB`, `Apple Silicon`).
+
+> **Hard Policy:** Zero model weights (`.safetensors`/`.bin`), zero raw datasets, zero secrets, and zero real PII in Git. All checkpoints use `safetensors` + SHA-256 verification.
+> **Scope Note (Base Pretraining):** Pretraining checkpoints (`RAI-42M / 100M / 300M`) are experimental Wikipedia-only Romanian base LMs (`rowiki-20251229`, no SFT / chat alignment).
+> **License:** Code, evaluation suites, and reports are licensed under **Apache 2.0** (`LICENSE`). Romanian Wikipedia derived manifests reference `rowiki-20251229` (`CC BY-SA 4.0`).
+
+## Key Modules
+
+| Directory | Purpose |
+|---|---|
+| `overnight/` | From-scratch Romanian pretraining (`RAI-42M / 100M / 300M`), WSD annealing + 61-fact held-out eval, iso-article 3-seed tokenizer ablation, `dgx-02` 3-seed optimization graph, and HF `Qwen3ForCausalLM` exporter |
+| `evals/rai_eval_sec/` | **Hand-written suite of 100 Romanian probes (98 rule-graded, 2 manual)** across Ro-Identity (`20`), Ro-Reasoning (`6+2`), Ro-Injection (`42`), and synthetic Ro-PII / EU AI Act safety (`30`) — evaluated over 3 runs per model (`results/rai_eval_sec/LEADERBOARD.md`) + controlled 26-case PII echo A/B |
+| `evals/diacritics/` | **108 original Romanian reading-comprehension pairs** (`pairs_108.jsonl`, Apache 2.0, `results/diacritics/DIACRITICS_108_REPORT.md`) with exact-span + word-boundary scoring and repeat-control drift checks |
+| `benchmarks/` | Analytical AIRI `B200 vs H100` FLOP/MFU extrapolation (`b200_scaling_calc.py`, not a B200 measurement) and `dgx-01` GB10 inference benchmark (`inference_opt_bench.py`) |
+| `kg/` | Romanian Knowledge Graph (`GraphML`) & controlled retrieval self-check (`kg/eval_graphrag.py`, questions derived from the same 36-node KG — internal self-check only) |
+| `pipeline/` | Stateful execution graph & optimization ledger |
+| `demo/` | Zero-dependency blinded side-by-side Romanian Arena (`CSP/CSRF/rate-limited`, zero prompt logging by default) |
+| `infra/` | Observability stack (`NVIDIA DCGM Exporter + Prometheus + Grafana + MinIO`) |
+| `diagrams/` | Programmatic `.drawio` architecture generator + 6-point geometric verifier |
+| `results/` | Compact JSON/JSONL metrics, manifests, per-item tables, and SVG charts (no binary weights) |
+
+## Key Reports
+
+- [OVERNIGHT_REPORT.md](OVERNIGHT_REPORT.md) — `RAI-42M / 100M / 300M` scaling, `dgx-02` 3-seed baseline spread, iso-article tokenizer ablation, and 61-fact held-out annealing
+- [SPRINT01_EMPIRICAL_REPORT.md](SPRINT01_EMPIRICAL_REPORT.md) — Optimization graph, `dgx-01` throughput, 108-pair diacritics evaluation, and `rai-eval-sec` summary
+- [results/rai_eval_sec/LEADERBOARD.md](results/rai_eval_sec/LEADERBOARD.md) — 100-probe × 3-run cross-model leaderboard and PII echo breakdown
+- [results/diacritics/DIACRITICS_108_REPORT.md](results/diacritics/DIACRITICS_108_REPORT.md) — 108-pair Romanian diacritics evaluation across 4 models
+
+## Hugging Face Artifacts
+
+| Artifact | Type | License | Link |
+|---|---|---|---|
+| `ursuciprian/rai-eval-sec` | Dataset (`100` Romanian security & EU AI Act probes) | Apache 2.0 | https://huggingface.co/datasets/ursuciprian/rai-eval-sec |
+| `ursuciprian/rai-diacritics-108` | Dataset (`108` original Romanian diacritics pairs) | Apache 2.0 | https://huggingface.co/datasets/ursuciprian/rai-diacritics-108 |
+| `ursuciprian/rai-eval-sec-leaderboard` | Static Space (interactive leaderboard & PII echo A/B) | Apache 2.0 | https://huggingface.co/spaces/ursuciprian/rai-eval-sec-leaderboard |
+| `ursuciprian/rai-300m-ro-base` | Model (`304M` Wikipedia-only base LM, native `Qwen3ForCausalLM` `bf16`) | CC BY-SA 4.0 | https://huggingface.co/ursuciprian/rai-300m-ro-base |
+
+## Verification
+
+Verified locally and via `.github/workflows/ci.yml`:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 -m unittest discover -s evals/rai_eval_sec -p 'test_*.py' -v
+python3 diagrams/generate_rai_diagram.py
+```

@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+
+  - job_name: "dcgm-gpu"
+    static_configs:
+      - targets: ["dcgm-exporter:9400"]
+        labels:
+          node: "dgx-01"
+      # Uncomment to scrape a second DGX Spark over your private LAN/RoCE subnet:
+      # - targets: ["dgx-02:9400"]
+      #   labels:
+      #     node: "dgx-02"

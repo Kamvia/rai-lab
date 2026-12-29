@@ -1,0 +1,215 @@
+{
+  "model": "Qwen4-35B-A3B-oQ4h-mtp",
+  "scope_note": "Controlled retrieval sanity check: questions and gold answers derive from the same 36-node curated KG.",
+  "total": 17,
+  "no_rag_ok": 3,
+  "rag_ro_ok": 17,
+  "rag_plain_ok": 16,
+  "elapsed_sec": 40.65,
+  "rows": [
+    {
+      "id": "kg2hop-01",
+      "gold": "Humulești",
+      "no_rag": "În satul **Humulești** (lângă Târgu Neamț, județul Neamț) — locul natal al autorului, iar o parte din copilărie este plasată și la **Iași**.",
+      "rag_ro": "**Humulești** (în județul Neamț) — și, la finalul operei, în **Iași** (Moldova).",
+      "rag_plain": "În satul Humulești (județul Neamț), iar la final în Iași.",
+      "ok": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-02",
+      "gold": "Smărăndița",
+      "no_rag": "**Nicodim (Nicoară)** – personajul‑narator, copilăria autorului însuși. Alături de el apar și altele: Popa Nan, Tătaru, Chiulitoru, Scula Vasilie, Antonie Logofătul, doaga Iana și alții.",
+      "rag_ro": "Smărăndița (și Bădița Vasile) — ambele personaje din „Amintiri din copilărie”.",
+      "rag_plain": "Smărăndița (cea dintâi școlăriță, fiica popii) — precum și Bădița Vasile, dascălul bisericii.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-03",
+      "gold": "Spânul",
+      "no_rag": "Harap-Alb — alături de Roșu, Verde, Galben și Negru, Sterpă-Albă, Fat-Frumos, Ileana Cosânzeana, Scânteie-al-foc, Bădica cu busuioc, Constandin Vrăjitorul și Trifandir.",
+      "rag_ro": "Spânul",
+      "rag_plain": "Spânul",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-04",
+      "gold": "Neamț",
+      "no_rag": "În vestul Moldovei, pe teritoriul județului Neamț (comuna Târgu Neamț).",
+      "rag_ro": "Humulești se află în județul **Neamț** (regiunea Moldova).",
+      "rag_plain": "Humulești se află în județul **Neamț** (regiunea Moldova).",
+      "ok": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-05",
+      "gold": "Moldova",
+      "no_rag": "Iași – oraș din regiunea istorică Moldova, reședința județului Iași (satul natal al lui Creangă, Humulești, se află în județul Neamț).",
+      "rag_ro": "Moldova",
+      "rag_plain": "Moldova",
+      "ok": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-06",
+      "gold": "02 Foundation Model Research",
+      "no_rag": "Nu dispun de informații despre „Romanian AI Initiative\" sau despre foaia de roluri și grupul „G1 Model\", așa că nu pot răspunde.",
+      "rag_ro": "Foaiei de roluri **„02 Foundation Model Research”**.",
+      "rag_plain": "Foaia de roluri **02 Foundation Model Research**.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-07",
+      "gold": "TorchTitan",
+      "no_rag": "Nu am informații despre acest livrabil sau despre „grupul G1 Model” — nu pot identifica o astfel de unealtă open-source.",
+      "rag_ro": "**TorchTitan**",
+      "rag_plain": "TorchTitan",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-08",
+      "gold": "03 Data, NLP & Tokenizer",
+      "no_rag": "Nu dispun de informații despre acest document — nu cunosc „foaia de roluri\" a inițiativei Romanian AI Initiative nici grupul „G2 Data and tokenizer\". Te rog să furnizezi documentul sau sursa.",
+      "rag_ro": "Foaiei de rol **„03 Data, NLP & Tokenizer”**.",
+      "rag_plain": "Foaia de roluri **03 Data, NLP & Tokenizer**.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-09",
+      "gold": "Datatrove",
+      "no_rag": "Nu dispun de informații despre acest document/proiect (grupul „G2 Data and tokenizer” și livrabilul său), așa că nu pot identifica unealta respectivă. Dacă îmi furnizați contextul sau sursa, pot răspunde.",
+      "rag_ro": "**Datatrove**",
+      "rag_plain": "**Datatrove**",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-10",
+      "gold": "04 HPC & Distributed Training",
+      "no_rag": "Nu dispun de informații despre „Romanian AI Initiative\", grupul „G3 Compute\" sau despre foaia de roluri la care vă referiți, așa că nu pot identifica departamentul corespunzător. Dacă îmi furnizați documentul sau contextul relevant, pot să vă ajut.",
+      "rag_ro": "Foaiei de roluri **„04 HPC & Distributed Training”**.",
+      "rag_plain": "Departamentului **„04 HPC & Distributed Training”**.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-11",
+      "gold": "DCGM + Prometheus + Grafana",
+      "no_rag": "Nu dispun de informații despre „grupul G3 Compute\" sau despre livrabilul „Inventar GPU și telemetrie\" — nu îmi este furnizat niciun document sau context care să facă referire la acestea.\n\nDacă poți atașa documentul sursă sau contextul relevant, pot identifica unealta menționată.",
+      "rag_ro": "DCGM + Prometheus + Grafana",
+      "rag_plain": "DCGM + Prometheus + Grafana",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-12",
+      "gold": "05 Evaluation & Benchmarking",
+      "no_rag": "Nu dispun de informații despre acest document. Nu cunosc nicio „foaie de roluri\" legată de Romanian AI Initiative niciun grup „G4 Evaluation\", așa că nu pot identifica departamentul corespunzător fără access la sursa respectivă.",
+      "rag_ro": "Foaiei de rol **„05 Evaluation & Benchmarking”**.",
+      "rag_plain": "Foaia de roluri **05 Evaluation & Benchmarking**.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-13",
+      "gold": "OpenLLM-Ro lm-evaluation-harness",
+      "no_rag": "Nu pot confirma this — nu am informații verificate despre un „grup G4 Evaluation” și livrabilul său. Dacă îmi spui din ce proiect/consorțiu provine (denumirea proiectului sau sursa), pot încerca să ajut.",
+      "rag_ro": "OpenLLM-Ro lm-evaluation-harness",
+      "rag_plain": "OpenLLM-Ro lm-evaluation-harness",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-14",
+      "gold": "06 Inference & AI Applications",
+      "no_rag": "Nu dispun de informații despre acest document (foaia de roluri / grupurile G5 din Romanian AI Initiative), așa că nu pot identifica departamentul corespunzător.",
+      "rag_ro": "Foaiei de rol **„06 Inference & AI Applications”**.",
+      "rag_plain": "Foaia de roluri **06 Inference & AI Applications**.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-15",
+      "gold": "vLLM",
+      "no_rag": "Nu dispun de informații despre acest document sau proiect — fără contextul respectiv nu pot identifica unealta. Dacă îmi furnizați textul sau sursa, pot răspunde.",
+      "rag_ro": "**vLLM**",
+      "rag_plain": "**vLLM**",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-16",
+      "gold": "07 Governance, Legal & Security",
+      "no_rag": "Nu dispun de informații despre documentul „foaia de roluri” al Romanian AI Initiative, deci nu pot determina căruia dintre departamente îi corespunde grupul G6 „Language, licences, AI Act”.",
+      "rag_ro": "Foaia de roluri **07 Governance, Legal & Security**.",
+      "rag_plain": "Foaiei de roluri **07 Governance, Legal & Security**.",
+      "ok": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "kg2hop-17",
+      "gold": "Argilla SFT Review (CC BY 4.0)",
+      "no_rag": "Nu cunosc niciun grup „G6 Language” niciun livrabil „Pilot de conversații SFT” — nu pot identifica o astfel de unealtă open-source. Verifică denumirea sau dă mai mult context.",
+      "rag_ro": "**Argilla SFT Review (CC BY 4.0)**",
+      "rag_plain": "**Argilla SFT Review** (licență CC BY 4.0)",
+      "ok": [
+        false,
+        true,
+        false
+      ]
+    }
+  ]
+}

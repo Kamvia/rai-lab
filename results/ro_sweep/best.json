@@ -1,0 +1,28 @@
+{
+  "trial": 5,
+  "label": "bpe1024-6L-drop025",
+  "params": {
+    "tokenizer": "bpe",
+    "vocab_size": 1024,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 252,
+    "block_size": 192,
+    "batch_size": 32,
+    "steps": 900,
+    "lr": 0.0012,
+    "dropout": 0.25
+  },
+  "objective_name": "val_nats_per_byte (tokenizer-agnostic)",
+  "objective_value": 1.390784,
+  "secondary_metrics": {
+    "best_val_loss": 2.7315,
+    "val_bytes_per_token": 1.964,
+    "best_step": 800,
+    "params": 4833612,
+    "runtime_sec": 31.693,
+    "tok_per_sec": 174473.9
+  },
+  "decision": "keep",
+  "elapsed_sec": 34.161
+}

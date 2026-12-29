@@ -1,0 +1,28 @@
+{
+  "gpu": "NVIDIA GB10",
+  "config": {
+    "vocab_size": 32768,
+    "seq_len": 1024,
+    "n_layer": 12,
+    "n_embd": 768,
+    "n_head": 12,
+    "n_kv_head": 4,
+    "ffn_hidden": 2048,
+    "rope_theta": 10000.0,
+    "z_loss_weight": 0.0001,
+    "use_qk_norm": true,
+    "dropout": 0.0
+  },
+  "params": 100684032,
+  "steps": 30000,
+  "tokens_seen": 983040000,
+  "schedule": "wsd",
+  "lr": 0.0006,
+  "weight_decay": 0.1,
+  "best_step": 30000,
+  "best_val_nats_per_byte": 0.54861,
+  "final_val_nats_per_byte": 0.54861,
+  "final_plain_nats_per_byte": 0.79078,
+  "best_checkpoint_sha256": "cc99dd4143c58c072a459a573e787bf18e50189f15485585e95ab35e99c8db8f",
+  "elapsed_sec": 20714.24
+}

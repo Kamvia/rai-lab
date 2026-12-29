@@ -1,0 +1,2416 @@
+{
+  "annealing_articles_scanned": 81,
+  "candidates_checked": 108,
+  "strictly_heldout_facts": 61,
+  "filter_mode": "zero_article_cooccurrence_across_all_81_articles",
+  "excluded_overlap_candidates_count": 47,
+  "kept_fact_ids": [
+    "mon_curtea_arges",
+    "mon_sucevita",
+    "mon_moldovita",
+    "mon_barsana",
+    "mon_prislop",
+    "mon_snagov",
+    "fort_neamt",
+    "fort_rupea",
+    "fort_fagaras",
+    "fort_enisala",
+    "fort_histria",
+    "fort_poenari",
+    "geo_salina_praid",
+    "geo_salina_slanic",
+    "geo_castelul_corvinilor",
+    "geo_barajul_vidraru",
+    "geo_barajul_bicaz",
+    "geo_pestera_ursilor",
+    "geo_pestera_muierilor",
+    "geo_pestera_polovragi",
+    "geo_lacul_sfanta_ana",
+    "geo_lacul_techirghiol",
+    "geo_cheile_bicazului",
+    "geo_vulcanii_noroiosi",
+    "geo_varful_omu",
+    "geo_varful_toaca",
+    "geo_transalpina",
+    "lit_ion",
+    "lit_rascoala",
+    "lit_morometii",
+    "lit_cel_mai_iubit",
+    "lit_baltagul",
+    "lit_fratii_jderi",
+    "lit_hanu_ancutei",
+    "lit_enigma_otiliei",
+    "lit_ultima_noapte",
+    "lit_patul_lui_procust",
+    "lit_mara",
+    "lit_maitreyi",
+    "lit_nunta_in_cer",
+    "lit_plumb",
+    "lit_flori_de_mucigai",
+    "lit_cuvinte_potrivite",
+    "lit_poemele_luminii",
+    "lit_necuvintele",
+    "lit_iona",
+    "lit_ciocoii_vechi",
+    "lit_alexandru_lapusneanul",
+    "lit_chirita_iasi",
+    "sci_ioan_cantacuzino",
+    "sci_petrache_poenaru",
+    "sci_gheorghe_marinescu",
+    "sci_stefan_odobleja",
+    "sci_elisa_leonida",
+    "art_nicolae_grigorescu",
+    "art_stefan_luchian",
+    "art_ciprian_porumbescu",
+    "art_dinu_lipatti",
+    "art_maria_tanase",
+    "spo_nadia_comaneci",
+    "his_marasesti"
+  ],
+  "before_checkpoint_sha256": "cc99dd4143c58c072a459a573e787bf18e50189f15485585e95ab35e99c8db8f",
+  "after_checkpoint_sha256": "e886d0f061b853cbce9d48af531e197387309790f28c098d790032416148e579",
+  "before": {
+    "facts_count": 61,
+    "total_probes": 122,
+    "diacritics_hits": 11,
+    "plain_hits": 10,
+    "total_hits": 21,
+    "rows": [
+      {
+        "id": "mon_curtea_arges",
+        "variant": "diacritics",
+        "expected_any": [
+          "neagoe basarab"
+        ],
+        "hit": false,
+        "completion": "Radu cel Frumos, în anul 1552. Biserica a fost construită în anul 1552, în timpul domniei lui Radu cel Frumos, fiind sfințită de către mitropolitul Veniamin Costachi al Moldovei"
+      },
+      {
+        "id": "mon_curtea_arges",
+        "variant": "plain",
+        "expected_any": [
+          "neagoe basarab"
+        ],
+        "hit": false,
+        "completion": "Alexandru cel Bun (1400-1432), în timpul domniei lui Alexandru cel Bun (1400-1432), în timpul domniei lui Alexandru cel Bun (1400-1432), în timpul"
+      },
+      {
+        "id": "mon_sucevita",
+        "variant": "diacritics",
+        "expected_any": [
+          "suceava"
+        ],
+        "hit": true,
+        "completion": "Suceava, la poalele Munților Stânișoarei, la o distanță de 15 km de municipiul Suceava și la o distanță de 15 km de municipiul Rădăuți. Mănăstirea Sucevița a fost inclusă pe Lista monumentelor istoric"
+      },
+      {
+        "id": "mon_sucevita",
+        "variant": "plain",
+        "expected_any": [
+          "suceava"
+        ],
+        "hit": true,
+        "completion": "Suceava, la o distanță de aproximativ 10 km de municipiul Suceava. Este o mănăstire ortodoxă, cu hramul \"Sf. Nicolae\", construită în anul 1653 de către domnitorul Petru Rareș. Mănăstirea Sucevița"
+      },
+      {
+        "id": "mon_moldovita",
+        "variant": "diacritics",
+        "expected_any": [
+          "petru rares"
+        ],
+        "hit": false,
+        "completion": "Ștefan cel Mare, în anul 1476. Biserica a fost construită în stil gotic, cu influențe gotice. În anul 1733, în timpul domniei lui Constantin Mavrocordat, biserica a fost"
+      },
+      {
+        "id": "mon_moldovita",
+        "variant": "plain",
+        "expected_any": [
+          "petru rares"
+        ],
+        "hit": false,
+        "completion": "Alexandru cel Bun (1400-1432), care a ctitorit-o în 1402. Biserica a fost sfințită în 1402 de către domnitorul Alexandru cel Bun (1400-1432),"
+      },
+      {
+        "id": "mon_barsana",
+        "variant": "diacritics",
+        "expected_any": [
+          "maramures"
+        ],
+        "hit": false,
+        "completion": "Vâlcea, la poalele Munților Căpățânii, la o distanță de 15 km de municipiul Râmnicu Vâlcea. Comuna Bârsana este situată în partea de sud-vest a județului Vâlcea, la limita cu"
+      },
+      {
+        "id": "mon_barsana",
+        "variant": "plain",
+        "expected_any": [
+          "maramures"
+        ],
+        "hit": true,
+        "completion": "Maramures, la o distanta de 15 km de municipiul Baia Mare. Este o mănăstire ortodoxă cu hramul \"Sf. Arhangheli Mihail și Gavril\", construită in anul 1630. Biserica de lemn \"Sf"
+      },
+      {
+        "id": "mon_prislop",
+        "variant": "diacritics",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Vâlcea, la poalele Munților Căpățânii, la o distanță de 15 km de municipiul Râmnicu Vâlcea. Comuna Prislop este situată în partea de sud-vest a județului Vâlcea, la limita cu județul"
+      },
+      {
+        "id": "mon_prislop",
+        "variant": "plain",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Timis, la est de orașul Timis, la vest de orașul Timis, la sud de orașul Timis, la est de orașul Timis, la est de orașul Timis, la sud"
+      },
+      {
+        "id": "mon_snagov",
+        "variant": "diacritics",
+        "expected_any": [
+          "ilfov"
+        ],
+        "hit": false,
+        "completion": "Mehedinți, la o distanță de aproximativ 20 km de municipiul Drobeta Turnu Severin. Este o localitate cu o populație de aproximativ 2.000 de locuitori. În anul 2011, comuna avea o populație de 1"
+      },
+      {
+        "id": "mon_snagov",
+        "variant": "plain",
+        "expected_any": [
+          "ilfov"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, la o distanță de aproximativ 20 km de municipiul Deva. Este o mănăstire ortodoxă, cu hramul \"Sf. Nicolae\", construită în anul 1653. Biserica \"Sf. Nicolae\" din Snag"
+      },
+      {
+        "id": "fort_neamt",
+        "variant": "diacritics",
+        "expected_any": [
+          "targu neamt",
+          "targu-neamt"
+        ],
+        "hit": true,
+        "completion": "Târgu Neamț, la o distanță de aproximativ 10 km de orașul Târgu Neamț. În prezent, Cetatea Neamț este una dintre cele mai importante cetăți din România, fiind una dintre cele mai vechi cetăți din Româ"
+      },
+      {
+        "id": "fort_neamt",
+        "variant": "plain",
+        "expected_any": [
+          "targu neamt",
+          "targu-neamt"
+        ],
+        "hit": false,
+        "completion": "Roman, pe malul drept al râului Olt. În anul 1453, la o zi după ce a fost asediată de către turci, cetatea a fost distrusă de către turci. În anul 1453,"
+      },
+      {
+        "id": "fort_rupea",
+        "variant": "diacritics",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": true,
+        "completion": "Brașov, la poalele Munților Făgăraș, la o altitudine de 1.550 m. Este o cetate medievală, cu ziduri de apărare, cu turnuri de apărare și turnuri de apărare. Cetatea Rupea a"
+      },
+      {
+        "id": "fort_rupea",
+        "variant": "plain",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": true,
+        "completion": "Brasov, la o distanță de aproximativ 15 km de municipiul Brașov. Este o cetate medievală, cu ziduri de apărare, cu turnuri de apărare, turnuri de apărare, turnuri de apărare, turnuri de apărare,"
+      },
+      {
+        "id": "fort_fagaras",
+        "variant": "diacritics",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": true,
+        "completion": "Brașov, la poalele Munților Făgăraș, la o altitudine de 1.550 m. În anul 1453, regele Sigismund de Luxemburg a donat cetatea Făgărașului, care a fost distrusă în timpul Războiului de"
+      },
+      {
+        "id": "fort_fagaras",
+        "variant": "plain",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": false,
+        "completion": "Arad, la o distanță de aproximativ 15 km de municipiul Arad. In prezent, in jurul ei se gaseste o mica fortificatie, care a fost intacta in anul 2005. In prezent,"
+      },
+      {
+        "id": "fort_enisala",
+        "variant": "diacritics",
+        "expected_any": [
+          "tulcea"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, în localitatea Enisala, pe drumul național DN75 Deva - Hunedoara. Cetatea medievală Enisala a fost construită în secolul al XIII-lea, pe locul unei vechi cetăți medievale. În"
+      },
+      {
+        "id": "fort_enisala",
+        "variant": "plain",
+        "expected_any": [
+          "tulcea"
+        ],
+        "hit": false,
+        "completion": "Timis, la circa 2 km de centrul orasului, in partea de est a orașului. In partea de vest a orașului se afla o cetate medievală, care a fost distrusă de turci în 1599."
+      },
+      {
+        "id": "fort_histria",
+        "variant": "diacritics",
+        "expected_any": [
+          "milet",
+          "greci"
+        ],
+        "hit": false,
+        "completion": "secolul al XIII-lea, care au întemeiat-o pe locul unde astăzi se află orașul Histria. În secolul al XIV-lea, cetatea a fost cucerită de turci, care au transformat-"
+      },
+      {
+        "id": "fort_histria",
+        "variant": "plain",
+        "expected_any": [
+          "milet",
+          "greci"
+        ],
+        "hit": false,
+        "completion": "secolul al XVIII-lea, care au construit aici o cetate de pământ. În anul 1717, în timpul domniei lui Constantin Mavrocordat, cetatea a fost distrusă de turci, iar în anul"
+      },
+      {
+        "id": "fort_poenari",
+        "variant": "diacritics",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Vâlcea, la o distanță de aproximativ 10 km de municipiul Râmnicu Vâlcea. Este o cetate medievală, cu ziduri de apărare, cu turnuri de apărare și turnuri de apărare. Cetatea este înconjurată de un șanț"
+      },
+      {
+        "id": "fort_poenari",
+        "variant": "plain",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Giurgiu, in partea de nord a orașului, la limita cu județul Ilfov. Este o cetate medievală, cu ziduri de apărare, cu turnuri de apărare, turnuri de apărare, turnuri de apărare, turnuri de"
+      },
+      {
+        "id": "geo_salina_praid",
+        "variant": "diacritics",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Prahova, în zona de sud-vest a orașului Ploiești. Este străbătută de șoseaua națională DN1, care leagă Ploieștiul de Ploiești. La Praid, din acest drum se ramifică șoseaua județeană DJ"
+      },
+      {
+        "id": "geo_salina_praid",
+        "variant": "plain",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Prahova, in partea de nord a Câmpiei Române. In partea de est se afla localitatea Praid, iar in partea de vest se afla localitatea Praid. In partea de vest se afla localitatea Pra"
+      },
+      {
+        "id": "geo_salina_slanic",
+        "variant": "diacritics",
+        "expected_any": [
+          "prahova"
+        ],
+        "hit": true,
+        "completion": "Prahova, la limita cu județul Buzău, la o distanță de aproximativ 20 km de municipiul Ploiești și la aproximativ 20 km de orașul Ploiești. Se află la o distanță de aproximativ 20 km de orașul Ploiești"
+      },
+      {
+        "id": "geo_salina_slanic",
+        "variant": "plain",
+        "expected_any": [
+          "prahova"
+        ],
+        "hit": true,
+        "completion": "Prahova, la o distanță de aproximativ 20 km de municipiul Ploiești. Este o localitate de tip târg, cu o populație de aproximativ 2.000 de locuitori. Este o localitate de tip târg, cu o"
+      },
+      {
+        "id": "geo_castelul_corvinilor",
+        "variant": "diacritics",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Târgu Mureș, la poalele dealului „Cetatea” (Cetatea de Scaun). În anul 1526, în timpul domniei lui Mihai Viteazul, a fost construită o cetate de pământ, cu ziduri de apărare"
+      },
+      {
+        "id": "geo_castelul_corvinilor",
+        "variant": "plain",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Brad, la aproximativ 10 km de municipiul Brad. In anul 1779, la data de 1 august, a fost construit primul castel din Țara Românească, Castelul Corvinilor, care a fost construit in anul"
+      },
+      {
+        "id": "geo_barajul_vidraru",
+        "variant": "diacritics",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Vidraru, în amonte de confluența cu râul Vidraru. Are o lungime de aproximativ 5 km și o lățime de aproximativ 1,5 km. În amonte de confluența cu râul Vidraru"
+      },
+      {
+        "id": "geo_barajul_vidraru",
+        "variant": "plain",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Vidraru, în zona de sud a orașului, pe o suprafață de circa 2.000 mp. Are o capacitate de 1.000 de locuri de parcare și o capacitate de 1.000"
+      },
+      {
+        "id": "geo_barajul_bicaz",
+        "variant": "diacritics",
+        "expected_any": [
+          "bistrita"
+        ],
+        "hit": false,
+        "completion": "Bicaz, la o distanță de aproximativ 20 km de orașul Bicaz. În anul 2010, în Bicaz au fost construite două hidrocentrale, unul la Bicaz și altul la Bicaz."
+      },
+      {
+        "id": "geo_barajul_bicaz",
+        "variant": "plain",
+        "expected_any": [
+          "bistrita"
+        ],
+        "hit": false,
+        "completion": "Bicazului, la o distanță de aproximativ 20 km de orașul Bicaz. În anul 1970, în urma unei alunecări de teren, s-au descoperit urmele unei așezări din epoca bronzului, aparținând"
+      },
+      {
+        "id": "geo_pestera_ursilor",
+        "variant": "diacritics",
+        "expected_any": [
+          "bihor"
+        ],
+        "hit": false,
+        "completion": "Cluj, la o distanță de 15 km de municipiul Cluj-Napoca și la 15 km de municipiul Dej. Peștera Urșilor este situată în partea de sud-vest a satului Chișcău, pe drumul"
+      },
+      {
+        "id": "geo_pestera_ursilor",
+        "variant": "plain",
+        "expected_any": [
+          "bihor"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, in zona de nord a satului, pe malul drept al râului Mureș. In anul 1733, in urma unei epidemii de ciumă, localitatea a fost nevoită să se mute in localitatea"
+      },
+      {
+        "id": "geo_pestera_muierilor",
+        "variant": "diacritics",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Maramureș, la o distanță de aproximativ 15 km de municipiul Baia Mare și la aproximativ 15 km de orașul Baia Mare. Peștera este situată în partea de sud-vest a Munților Maramureșului, în partea de nor"
+      },
+      {
+        "id": "geo_pestera_muierilor",
+        "variant": "plain",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Timis-Pagubiri, la o distanță de aproximativ 15 km de municipiul Baia Mare. In anul 2011, in Baia Mare, a fost inaugurat un nou monument dedicat memoriei eroilor din Primul Război"
+      },
+      {
+        "id": "geo_pestera_polovragi",
+        "variant": "diacritics",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Tulcea, Dobrogea, România. Peștera Polovragi este situată în partea de sud-vest a satului Polovragi, la o distanță de circa 10 km de satul Polovragi și"
+      },
+      {
+        "id": "geo_pestera_polovragi",
+        "variant": "plain",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Polovragi, la o latitudine de 30°. In partea de vest a orașului se afla o cetate de pământ, care a fost distrusă de turci în 1599. In partea de est"
+      },
+      {
+        "id": "geo_lacul_sfanta_ana",
+        "variant": "diacritics",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Constanța. Lacul Sfânta Ana este cel mai mare lac din România și al doilea ca mărime din Europa, după Lacul Sfânta Ana. Lacul Sfânta Ana este cel mai mare lac din Europa și al treilea ca mărime"
+      },
+      {
+        "id": "geo_lacul_sfanta_ana",
+        "variant": "plain",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Timis-Aria. Lacul Sfanta Ana este situat in partea de sud-vest a Romaniei, in partea de est a platoului continental, in partea de vest a platoului continental"
+      },
+      {
+        "id": "geo_lacul_techirghiol",
+        "variant": "diacritics",
+        "expected_any": [
+          "constanta"
+        ],
+        "hit": true,
+        "completion": "Constanța, Dobrogea, România, la o altitudine de 1.050 m. Are o suprafață de 5,5 km². Populația este de 3.050 locuitori, determinată în 1 decembrie 2021"
+      },
+      {
+        "id": "geo_lacul_techirghiol",
+        "variant": "plain",
+        "expected_any": [
+          "constanta"
+        ],
+        "hit": false,
+        "completion": "Tulcea, la o altitudine de 1.000 m, la poalele munților Măcinului, la o altitudine de 1.000 m. Este un lac de acumulare cu o suprafață de 1.000 ha"
+      },
+      {
+        "id": "geo_cheile_bicazului",
+        "variant": "diacritics",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Bacău, prin intermediul DJ174A, care duce spre sud-vest la Târgu Neamț, prin Pasul Tazlău și spre nord-est la Piatra Neamț, prin Pasul Tazlău și prin Pasul"
+      },
+      {
+        "id": "geo_cheile_bicazului",
+        "variant": "plain",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": true,
+        "completion": "Tg. Mureș, prin intermediul căruia se face legătura între județele Harghita și Mureș. În acest sens, se poate ajunge la o legătură directă între județele Harghita și Mureș, prin intermediul căreia se "
+      },
+      {
+        "id": "geo_vulcanii_noroiosi",
+        "variant": "diacritics",
+        "expected_any": [
+          "buzau"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, pe teritoriul administrativ al comunei Pâclele Mari. Rezervația naturală a fost declarată arie protejată prin Legea Nr.5 din 6 martie 2000 (privind aprobarea Planului de amenajare a teritor"
+      },
+      {
+        "id": "geo_vulcanii_noroiosi",
+        "variant": "plain",
+        "expected_any": [
+          "buzau"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, in zona de nord a satului, in zona de nord a satului, in zona de sud a satului, in zona de sud a satului, in zona de sud a satului, in zona de"
+      },
+      {
+        "id": "geo_varful_omu",
+        "variant": "diacritics",
+        "expected_any": [
+          "bucegi"
+        ],
+        "hit": false,
+        "completion": "Apuseni, având o înălțime de 2.642 m. Vârful Omu este cel mai înalt vârf din Munții Apuseni, având o înălțime de 2.642 m. Vârful Omu este cel mai"
+      },
+      {
+        "id": "geo_varful_omu",
+        "variant": "plain",
+        "expected_any": [
+          "bucegi"
+        ],
+        "hit": false,
+        "completion": "Apuseni, cu o lungime de peste 2.000 m. Este situat in partea de vest a Munților Apuseni, la o altitudine de 1.000 m. Este un loc de popas pentru turiști,"
+      },
+      {
+        "id": "geo_varful_toaca",
+        "variant": "diacritics",
+        "expected_any": [
+          "ceahlau"
+        ],
+        "hit": false,
+        "completion": "al Carpaților Orientali, la o altitudine de 1.650 m. În partea de sud-vest a masivului se află Vârful Toaca, cu o altitudine de 1.650 m."
+      },
+      {
+        "id": "geo_varful_toaca",
+        "variant": "plain",
+        "expected_any": [
+          "ceahlau"
+        ],
+        "hit": false,
+        "completion": "Poiana Rusca, la o altitudine de 1.550 m. În partea de sud-vest a satului se afla un masiv de sare, care a fost exploatat de către sătenii din zonă"
+      },
+      {
+        "id": "geo_transalpina",
+        "variant": "diacritics",
+        "expected_any": [
+          "dn67c",
+          "dn 67c",
+          "67c"
+        ],
+        "hit": false,
+        "completion": "DN1A, care leagă orașele Brașov și Sibiu. În plus, în zona de nord a orașului, pe lângă DN1A, se află și DN1A, care leagă orașele Sibiu și Brașov"
+      },
+      {
+        "id": "geo_transalpina",
+        "variant": "plain",
+        "expected_any": [
+          "dn67c",
+          "dn 67c",
+          "67c"
+        ],
+        "hit": false,
+        "completion": "DN1A, DN1A, DN2A, DN3A, DN3A, DN3A, DN4A, DN5A, DN6A, DN6A,"
+      },
+      {
+        "id": "lit_ion",
+        "variant": "diacritics",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragi"
+      },
+      {
+        "id": "lit_ion",
+        "variant": "plain",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, iar în anul următor a fost publicat primul volum de versuri, intitulat „Cântec pentru fiul meu”, care a fost publicat în anul următor. În anul următor, în anul următor"
+      },
+      {
+        "id": "lit_rascoala",
+        "variant": "diacritics",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "către Ion Luca Caragiale, care a fost și autorul a două romane, «Răscoala» și «Răscoala» (în colaborare cu Ion Luca Caragiale). În anul 1934, Ion Luca Caragiale"
+      },
+      {
+        "id": "lit_rascoala",
+        "variant": "plain",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „Răscoala” (în original, „Răscoala”) în anul 1932. În anul 1934,"
+      },
+      {
+        "id": "lit_morometii",
+        "variant": "diacritics",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în colaborare cu Ion Creangă, în perioada interbelică. În perioada interbelică, Ion Luca Caragiale a fost un scriitor de succes, publicând mai multe romane, nuvele și povestiri. A "
+      },
+      {
+        "id": "lit_morometii",
+        "variant": "plain",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în colaborare cu Ion Luca Caragi"
+      },
+      {
+        "id": "lit_cel_mai_iubit",
+        "variant": "diacritics",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "către poetul și criticul literar român Eugen Simion, în anul 2000. În anul 2001, la Editura Cartea Românească, a apărut volumul de versuri „Cântec pentru fiul meu” (Ed. Cartea Românească"
+      },
+      {
+        "id": "lit_cel_mai_iubit",
+        "variant": "plain",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Luca Caragiale, care a scris și versuri pentru piesa „Cântecul vieții mele” (în original, „The Life of the Poet”). În anul următor, în anul următor, a fost"
+      },
+      {
+        "id": "lit_baltagul",
+        "variant": "diacritics",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „O noapte furtunoasă” (în franceză „O noapte furtunoasă”). În anul următor, în"
+      },
+      {
+        "id": "lit_baltagul",
+        "variant": "plain",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „O noapte furtunoasă” (în franceză „O noapte furtunoasă”). În anul următor, în"
+      },
+      {
+        "id": "lit_fratii_jderi",
+        "variant": "diacritics",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Ion Luca Caragiale. În această operă, autorul a folosit o tehnică literară de tip romantic, cu o structură narativă complexă, cu o structură narativă complexă, cu o"
+      },
+      {
+        "id": "lit_fratii_jderi",
+        "variant": "plain",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Ion Luca Caragiale. În anul 1936, la inițiativa lui Ion Luca Caragiale, a fost publicată prima ediție a romanului «Frații Jderi» (Frații Jderi),"
+      },
+      {
+        "id": "lit_hanu_ancutei",
+        "variant": "diacritics",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în anul 1904. În anul 1904, Ion Creangă a publicat volumul de povestiri «Hanu Ancuței» în care a descris viața lui Creangă în perioada de început a vieții sale."
+      },
+      {
+        "id": "lit_hanu_ancutei",
+        "variant": "plain",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, iar volumul de povestiri «Cântecul lui Ion Creangă» a fost scris de Ion Creangă. În anul 1936, Ion Creangă a publicat volumul de povestiri «Cântecul lui Ion Creangă"
+      },
+      {
+        "id": "lit_enigma_otiliei",
+        "variant": "diacritics",
+        "expected_any": [
+          "george calinescu",
+          "calinescu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „Ora de aur” (în franceză Le Roi de aur) și „Ora de argint”"
+      },
+      {
+        "id": "lit_enigma_otiliei",
+        "variant": "plain",
+        "expected_any": [
+          "george calinescu",
+          "calinescu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „Ora de aur” (în franceză Le Roi de aur) și „Ora de argint”"
+      },
+      {
+        "id": "lit_ultima_noapte",
+        "variant": "diacritics",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "către poetul Ion Luca Caragiale, în anul 1896. În anul 1898, poetul a publicat volumul de versuri „Cântec pentru țară” (publicat în anul 1901). În anul 1901, poetul a"
+      },
+      {
+        "id": "lit_ultima_noapte",
+        "variant": "plain",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român George Topîrceanu. În anul 1966, la vârsta de 17 ani, a debutat în revista „Luceafărul” cu poezia „O noapte de dragoste”, în revista „"
+      },
+      {
+        "id": "lit_patul_lui_procust",
+        "variant": "diacritics",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „Patul lui Procust” (în franceză „Pont de Procust”). În anul următor, piesa"
+      },
+      {
+        "id": "lit_patul_lui_procust",
+        "variant": "plain",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român Mihail Sebastian, care a scris și o piesă de teatru, „Patul lui Procust” (în franceză „Pont de Procust”). În anul următor, piesa"
+      },
+      {
+        "id": "lit_mara",
+        "variant": "diacritics",
+        "expected_any": [
+          "ioan slavici",
+          "slavici"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în perioada interbelică. În perioada interbelică, Ion Luca Caragiale a fost redactor la revista Viața Românească, iar în perioada interbelică a"
+      },
+      {
+        "id": "lit_mara",
+        "variant": "plain",
+        "expected_any": [
+          "ioan slavici",
+          "slavici"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, iar în anul următor a fost publicat primul volum de versuri, intitulat „Cântec pentru fiul meu” (publicat în anul 1908). În anul 1912, Ion Luca Caragiale a"
+      },
+      {
+        "id": "lit_maitreyi",
+        "variant": "diacritics",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "către poetul român Nichita Stănescu, care a fost și autorul a numeroase volume de versuri, dintre care amintim: „Cântec pentru fiul meu” (Editura Cartea Românească, București, 1968), „"
+      },
+      {
+        "id": "lit_maitreyi",
+        "variant": "plain",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "către poetul român Nichita Stănescu, care a fost și autorul a numeroase volume de versuri, dintre care amintim: „Cântec pentru fiul meu” (Editura Cartea Românească, București, 1968), „"
+      },
+      {
+        "id": "lit_nunta_in_cer",
+        "variant": "diacritics",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "către poetul Ion Luca Caragiale, în anul 1896. În anul 1898, Ion Luca Caragiale a publicat volumul de versuri „Nuntă în cer” (publicat în anul 1901). În anul 1901,"
+      },
+      {
+        "id": "lit_nunta_in_cer",
+        "variant": "plain",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "către poetul Ion Luca Caragiale, care a scris și o poezie în versuri, în care a fost folosit pentru prima dată de către poetul Ion Luca Caragiale. În anul următor, în anul următor, a fost"
+      },
+      {
+        "id": "lit_plumb",
+        "variant": "diacritics",
+        "expected_any": [
+          "george bacovia",
+          "bacovia"
+        ],
+        "hit": false,
+        "completion": "poetul și dramaturgul român Ion Luca Caragiale. În anul următor, în anul următor, a fost publicată volumul de poezii „Pasărea de foc” (publicat în anul 1908). În anul următor,"
+      },
+      {
+        "id": "lit_plumb",
+        "variant": "plain",
+        "expected_any": [
+          "george bacovia",
+          "bacovia"
+        ],
+        "hit": false,
+        "completion": "poetul și dramaturgul român Ion Luca Caragiale. În anul următor, în anul următor, a fost publicată volumul de poezii „Pasărea de foc” (publicat în anul 1908). În anul următor,"
+      },
+      {
+        "id": "lit_flori_de_mucigai",
+        "variant": "diacritics",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, în anul 1934. În anul 1936, poetul a fost invitat la o întâlnire a scriitorilor din București, unde a fost invitat de către poetul Ion Minulescu. În anul 1936,"
+      },
+      {
+        "id": "lit_flori_de_mucigai",
+        "variant": "plain",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, în anul 1934. În anul 1936, poetul a fost invitat la o întâlnire a scriitorilor din București, unde a fost invitat de către poetul Ion Minulescu. În anul 1936,"
+      },
+      {
+        "id": "lit_cuvinte_potrivite",
+        "variant": "diacritics",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român George Topîrceanu. În 1927, a fost publicat primul volum al romanului său, intitulat „Călătoriile lui Gulliver”, care a fost publicat în 1928"
+      },
+      {
+        "id": "lit_cuvinte_potrivite",
+        "variant": "plain",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "către poetul și dramaturgul român George Topîrceanu. În 1927, a fost publicat primul volum al romanului său, intitulat „Călătoriile lui Gulliver”, care a fost publicat în 1928"
+      },
+      {
+        "id": "lit_poemele_luminii",
+        "variant": "diacritics",
+        "expected_any": [
+          "lucian blaga",
+          "blaga"
+        ],
+        "hit": false,
+        "completion": "poetul și criticul literar Mircea Zaciu, în timp ce în volumul de debut «Poemele luminii» a apărut o recenzie elogioasă a poetului, care a fost publicată în numărul din aprilie 1972 al"
+      },
+      {
+        "id": "lit_poemele_luminii",
+        "variant": "plain",
+        "expected_any": [
+          "lucian blaga",
+          "blaga"
+        ],
+        "hit": false,
+        "completion": "poetul și criticul literar Mircea Zaciu, în timp ce în volumul de debut «Poemele luminii» a apărut o recenzie elogioasă a poetului, care a fost publicată în numărul din aprilie 1972 al"
+      },
+      {
+        "id": "lit_necuvintele",
+        "variant": "diacritics",
+        "expected_any": [
+          "nichita stanescu",
+          "stanescu"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Luca Caragiale, în anul 1896. În anul 1898, poetul a fost ales membru al Academiei Române. În anul 1901, poetul a fost ales membru al Academiei Române. În anul 1902, poetul"
+      },
+      {
+        "id": "lit_necuvintele",
+        "variant": "plain",
+        "expected_any": [
+          "nichita stanescu",
+          "stanescu"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Luca Caragiale, în anul 1896. În anul 1898, poetul a fost ales membru al Academiei Române. În anul 1901, poetul a fost ales membru al Academiei Române. În anul 1902, poetul"
+      },
+      {
+        "id": "lit_iona",
+        "variant": "diacritics",
+        "expected_any": [
+          "marin sorescu",
+          "sorescu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în anul 1865. În anul 1865, Ion Luca Caragiale a fost ales membru al Academiei Române. În anul 1866, Ion Luca Caragiale a fost ales membru al Academiei Române. În anul"
+      },
+      {
+        "id": "lit_iona",
+        "variant": "plain",
+        "expected_any": [
+          "marin sorescu",
+          "sorescu"
+        ],
+        "hit": false,
+        "completion": "către Ion Luca Caragiale, iar în anul următor a fost publicat primul volum de versuri, intitulat „Oameni și fete” (în colaborare cu Ion Creangă). În anul următor, în anul următor,"
+      },
+      {
+        "id": "lit_ciocoii_vechi",
+        "variant": "diacritics",
+        "expected_any": [
+          "nicolae filimon",
+          "filimon"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1904-1907. În anul 1908, Ion Creangă a publicat volumul de versuri „Cântecul lui Creangă” (publicat în foile"
+      },
+      {
+        "id": "lit_ciocoii_vechi",
+        "variant": "plain",
+        "expected_any": [
+          "nicolae filimon",
+          "filimon"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, iar în anul următor a fost publicat primul volum de versuri, intitulat „Cântec pentru copii”. În anul următor, a fost publicat primul volum de versuri, intitulat „Cântec"
+      },
+      {
+        "id": "lit_alexandru_lapusneanul",
+        "variant": "diacritics",
+        "expected_any": [
+          "costache negruzzi",
+          "negruzzi"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1902-1904. În această lucrare, autorul a folosit o tehnică de tip „sabot” (sabot) pentru a crea"
+      },
+      {
+        "id": "lit_alexandru_lapusneanul",
+        "variant": "plain",
+        "expected_any": [
+          "costache negruzzi",
+          "negruzzi"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în anul 1830, în limba franceză, în limba română, cu titlul „Opere alese” (1831-1842), fiind tradusă în limba română de către Ion Creangă. În"
+      },
+      {
+        "id": "lit_chirita_iasi",
+        "variant": "diacritics",
+        "expected_any": [
+          "vasile alecsandri",
+          "alecsandri"
+        ],
+        "hit": false,
+        "completion": "dramaturgul și regizorul Ion Luca Caragiale, iar libretul a fost scris de dramaturgul și regizorul Ion Luca Caragiale. În anul 1962, la Teatrul de Comedie din București, a debutat în cinematografie,"
+      },
+      {
+        "id": "lit_chirita_iasi",
+        "variant": "plain",
+        "expected_any": [
+          "vasile alecsandri",
+          "alecsandri"
+        ],
+        "hit": false,
+        "completion": "către Ion Luca Caragiale, iar în anul următor a fost publicat un volum de versuri intitulat „Cântecul vieții mele”. În anul următor, în anul următor, a fost publicat un volum de versuri intitulat"
+      },
+      {
+        "id": "sci_ioan_cantacuzino",
+        "variant": "diacritics",
+        "expected_any": [
+          "vaccinuri",
+          "microbiologie"
+        ],
+        "hit": true,
+        "completion": "vaccinuri, care a fost înființat în anul 1864. În anul 1865, a fost ales membru al Academiei Române. În anul 1870, a fost ales membru al Academiei Române. În anul 1870, a"
+      },
+      {
+        "id": "sci_ioan_cantacuzino",
+        "variant": "plain",
+        "expected_any": [
+          "vaccinuri",
+          "microbiologie"
+        ],
+        "hit": false,
+        "completion": "vinificații, care a fost înființat în anul 1746. În anul 1746, la inițiativa lui Constantin Brâncoveanu, a fost înființată prima școală de seruri din București, iar în anul 1747"
+      },
+      {
+        "id": "sci_petrache_poenaru",
+        "variant": "diacritics",
+        "expected_any": [
+          "stilou",
+          "toc rezervor",
+          "condei"
+        ],
+        "hit": false,
+        "completion": "aparat de proiecție a imaginii, primul aparat de proiecție a imaginii, primul aparat de proiecție a imaginii, primul aparat de proiecție a imaginii, primul aparat de proiecție a imaginii, primul"
+      },
+      {
+        "id": "sci_petrache_poenaru",
+        "variant": "plain",
+        "expected_any": [
+          "stilou",
+          "toc rezervor",
+          "condei"
+        ],
+        "hit": false,
+        "completion": "aparat de proiecție a imaginii, un aparat de proiecție a imaginii, un aparat de proiecție a imaginii, un aparat de proiecție a imaginii, un aparat de proiecție a imaginii, un"
+      },
+      {
+        "id": "sci_gheorghe_marinescu",
+        "variant": "diacritics",
+        "expected_any": [
+          "neurologie"
+        ],
+        "hit": false,
+        "completion": "chirurgie. A fost membru al Societății de Chirurgie din România. A fost membru al Societății de Chirurgie din România. A fost membru al Societății de Chirurgie din România. A"
+      },
+      {
+        "id": "sci_gheorghe_marinescu",
+        "variant": "plain",
+        "expected_any": [
+          "neurologie"
+        ],
+        "hit": false,
+        "completion": "chirurgie. A fost primul medic român care a studiat medicina la Paris. A fost profesor la Universitatea din Paris, membru al Academiei de medicină din Paris, membru al Academiei de medicină din Paris,"
+      },
+      {
+        "id": "sci_stefan_odobleja",
+        "variant": "diacritics",
+        "expected_any": [
+          "cibernetica",
+          "ciberneticii"
+        ],
+        "hit": false,
+        "completion": "astăzi „științe medicale”. În anul 1753, la vârsta de 17 ani, a fost trimis la studii la Universitatea din Viena, unde a studiat medicina. În 1753 a fost numit medic-"
+      },
+      {
+        "id": "sci_stefan_odobleja",
+        "variant": "plain",
+        "expected_any": [
+          "cibernetica",
+          "ciberneticii"
+        ],
+        "hit": false,
+        "completion": "\"psihologia medico-legală\". În secolul al XIX-lea, medicina a fost folosită pentru a trata bolile și bolile de inimă, dar și pentru a trata bol"
+      },
+      {
+        "id": "sci_elisa_leonida",
+        "variant": "diacritics",
+        "expected_any": [
+          "inginer",
+          "inginere"
+        ],
+        "hit": false,
+        "completion": "care a fost aleasă ca membră a Academiei Române. A fost căsătorită cu scriitorul Ion Luca Caragiale, cu care a avut un fiu, Ion Luca Caragiale. A fost căsătorită cu poetul Ion Luca Caragiale, cu"
+      },
+      {
+        "id": "sci_elisa_leonida",
+        "variant": "plain",
+        "expected_any": [
+          "inginer",
+          "inginere"
+        ],
+        "hit": false,
+        "completion": "care a fost aleasă Miss România. Ea a fost aleasă Miss Universe România în anul 2004. În anul 2005, ea a fost aleasă Miss Universe România. În anul 2006, ea a fost aleasă Miss Universe"
+      },
+      {
+        "id": "art_nicolae_grigorescu",
+        "variant": "diacritics",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor român. Nicolae Grigorescu a fost un pictor de factură academistă, care a fost un reprezentant al Școlii de la Barbizon, care a fost un precursor al școlii de la Barbiz"
+      },
+      {
+        "id": "art_nicolae_grigorescu",
+        "variant": "plain",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor român. A fost membru al Academiei Române din anul 1866. A fost membru al Societății artiștilor români din Roma. A fost membru al Societății artiștilor români din Roma. A fost membru al Societăț"
+      },
+      {
+        "id": "art_stefan_luchian",
+        "variant": "diacritics",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor român, membru al Academiei Române. A fost membru al Societății Arta Română din Paris, al Societății de Arte Frumoase din Paris, al Societății de Arte Frumoase din Paris, al Societății de Arte F"
+      },
+      {
+        "id": "art_stefan_luchian",
+        "variant": "plain",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor român, membru al Academiei Române. A fost membru al Societății Arta Română din Paris, al Societății de Arte Frumoase din Paris, al Societății de Arte Frumoase din Paris, al Societății de Arte F"
+      },
+      {
+        "id": "art_ciprian_porumbescu",
+        "variant": "diacritics",
+        "expected_any": [
+          "balada"
+        ],
+        "hit": false,
+        "completion": "„Cântec pentru vioară”. În anul 1753, Ciprian Porumbescu a compus o nouă lucrare pentru vioară, intitulată „Cântec pentru vioară”. În anul 1753, Ciprian Porumbescu a"
+      },
+      {
+        "id": "art_ciprian_porumbescu",
+        "variant": "plain",
+        "expected_any": [
+          "balada"
+        ],
+        "hit": false,
+        "completion": "„Cântec pentru vioară”. În anul următor, în anul următor, a compus o nouă lucrare pentru vioara intitulată „Cântec pentru vioară”. În anul următor, a compus o nouă lucrare"
+      },
+      {
+        "id": "art_dinu_lipatti",
+        "variant": "diacritics",
+        "expected_any": [
+          "pianist"
+        ],
+        "hit": false,
+        "completion": "interpret de muzică ușoară, care a fost și un mare admirator al muzicii ușoare românești. A fost căsătorit cu actrița și cântăreața de muzică ușoară Maria Ciobanu, cu care a avut un fiu, Dinu."
+      },
+      {
+        "id": "art_dinu_lipatti",
+        "variant": "plain",
+        "expected_any": [
+          "pianist"
+        ],
+        "hit": false,
+        "completion": "compozitor român de muzică ușoară, care a compus și muzică de film. A fost distins cu Premiul de Stat al Republicii Populare Române (1971) „pentru merite deosebite în activitatea artistică” Ordinul Mu"
+      },
+      {
+        "id": "art_maria_tanase",
+        "variant": "diacritics",
+        "expected_any": [
+          "muzica populara",
+          "folclor",
+          "cantece"
+        ],
+        "hit": false,
+        "completion": "muzică ușoară, de origine aromână, care a făcut parte din grupul de artiști care au creat muzica ușoară românească. A fost căsătorită cu compozitorul și dirijorul Ion Vidu, care a fost și el"
+      },
+      {
+        "id": "art_maria_tanase",
+        "variant": "plain",
+        "expected_any": [
+          "muzica populara",
+          "folclor",
+          "cantece"
+        ],
+        "hit": true,
+        "completion": "muzică populară din Banat, care a fost remarcată de către muzicologul Ion Vidu, care a considerat-o „o adevărată cântăreață de muzică populară”. În anul 1966, Maria Tanase a fost"
+      },
+      {
+        "id": "spo_nadia_comaneci",
+        "variant": "diacritics",
+        "expected_any": [
+          "montreal"
+        ],
+        "hit": true,
+        "completion": "Montreal. În același an a obținut locul 4 la Campionatul Mondial de la Moscova. În același an a obținut locul 4 la Campionatul Mondial de la Moscova. În același an a obținut locul 4 la Campionatul Mon"
+      },
+      {
+        "id": "spo_nadia_comaneci",
+        "variant": "plain",
+        "expected_any": [
+          "montreal"
+        ],
+        "hit": true,
+        "completion": "Montreal. În anul următor, ea a obținut prima sa medalie la Jocurile Olimpice din 1980 de la Moscova, clasându-se pe locul 5. În anul următor, ea a obținut prima sa medalie la"
+      },
+      {
+        "id": "his_marasesti",
+        "variant": "diacritics",
+        "expected_any": [
+          "1917"
+        ],
+        "hit": true,
+        "completion": "1917, în timpul Primului Război Mondial. În anul 1917, în cadrul unei acțiuni militare de pe frontul românesc, a fost rănit de o schijă în timpul unei lupte de pe Valea Jiului. În"
+      },
+      {
+        "id": "his_marasesti",
+        "variant": "plain",
+        "expected_any": [
+          "1917"
+        ],
+        "hit": true,
+        "completion": "1917, in timpul Primului Razboi Mondial, la comanda Regimentului de infanterie de la Orlat, in cadrul Batalionului de infanterie de la Orlat, in cadrul Batalionului de infanterie de la Orlat,"
+      }
+    ]
+  },
+  "after": {
+    "facts_count": 61,
+    "total_probes": 122,
+    "diacritics_hits": 12,
+    "plain_hits": 9,
+    "total_hits": 21,
+    "rows": [
+      {
+        "id": "mon_curtea_arges",
+        "variant": "diacritics",
+        "expected_any": [
+          "neagoe basarab"
+        ],
+        "hit": false,
+        "completion": "Radu cel Frumos, în anul 1552. Biserica a fost refăcută în anul 1716 de către vornicul Constantin Cantacuzino, care a ctitorit-o în anul 1743. Biserica a fost"
+      },
+      {
+        "id": "mon_curtea_arges",
+        "variant": "plain",
+        "expected_any": [
+          "neagoe basarab"
+        ],
+        "hit": false,
+        "completion": "Alexandru cel Bun (1400-1432), in timpul domniei lui Alexandru cel Bun (1400-1432). Biserica a fost construita in stil gotic, in stil gotic, cu doua tur"
+      },
+      {
+        "id": "mon_sucevita",
+        "variant": "diacritics",
+        "expected_any": [
+          "suceava"
+        ],
+        "hit": true,
+        "completion": "Suceava, la poalele Munților Stânișoarei, la o altitudine de aproximativ 800 m. În apropiere se află Mănăstirea Sucevița, care a fost construită în anul 1570 de către domnitorul Ștefan cel Mare"
+      },
+      {
+        "id": "mon_sucevita",
+        "variant": "plain",
+        "expected_any": [
+          "suceava"
+        ],
+        "hit": true,
+        "completion": "Suceava, la o distanta de aproximativ 20 km de municipiul Suceava. Manastirea Sucevita este situata in centrul orasului, pe malul drept al raului Suceava, la o distanta de aproximativ 20 km de"
+      },
+      {
+        "id": "mon_moldovita",
+        "variant": "diacritics",
+        "expected_any": [
+          "petru rares"
+        ],
+        "hit": false,
+        "completion": "Alexandru cel Bun (1400-1432), care a ctitorit-o în 1402. Biserica a fost refăcută în 1601 de către domnitorul Ștefan Tomșa al II-lea (16"
+      },
+      {
+        "id": "mon_moldovita",
+        "variant": "plain",
+        "expected_any": [
+          "petru rares"
+        ],
+        "hit": false,
+        "completion": "Alexandru cel Bun (1400-1432), in timpul domniei lui Alexandru cel Bun (1400-1432). Biserica a fost construita in stil gotic, cu un turn-clopotnita"
+      },
+      {
+        "id": "mon_barsana",
+        "variant": "diacritics",
+        "expected_any": [
+          "maramures"
+        ],
+        "hit": false,
+        "completion": "Suceava, la poalele Munților Călimani, la o altitudine de 1.550 m. În apropiere se află Mănăstirea Bârsana, care a fost construită în anul 1603 de către domnitorul Petru"
+      },
+      {
+        "id": "mon_barsana",
+        "variant": "plain",
+        "expected_any": [
+          "maramures"
+        ],
+        "hit": false,
+        "completion": "Suceava, la o distanta de aproximativ 20 km de orasul Suceava. Manastirea Barsana este situata in partea de nord-vest a orasului, la o distanta de aproximativ 20 km de orasul Suceava"
+      },
+      {
+        "id": "mon_prislop",
+        "variant": "diacritics",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Suceava, la poalele Munților Călimani, la o altitudine de 1.550 m. Mănăstirea Prislop este inclusă în Lista monumentelor istorice din județul Suceava din anul 2015, având codul de clasificare SV"
+      },
+      {
+        "id": "mon_prislop",
+        "variant": "plain",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Suceava, la o distanta de aproximativ 20 km de municipiul Suceava. Ea se afla la o distanta de aproximativ 20 km de orasul Suceava. Manastirea Prislop a fost construita in anul 1634"
+      },
+      {
+        "id": "mon_snagov",
+        "variant": "diacritics",
+        "expected_any": [
+          "ilfov"
+        ],
+        "hit": true,
+        "completion": "Ilfov, la aproximativ 20 km de București. Este o insulă mică, cu o suprafață de aproximativ 2.000 de hectare, cu o suprafață de aproximativ 2.000 de hectare. Insula este înconjurată de"
+      },
+      {
+        "id": "mon_snagov",
+        "variant": "plain",
+        "expected_any": [
+          "ilfov"
+        ],
+        "hit": false,
+        "completion": "Alba, la o distanta de aproximativ 20 km de orasul Alba Iulia. Este situata la o distanta de aproximativ 20 km de orasul Alba Iulia. Manastirea Snagov este situata la o distanta"
+      },
+      {
+        "id": "fort_neamt",
+        "variant": "diacritics",
+        "expected_any": [
+          "targu neamt",
+          "targu-neamt"
+        ],
+        "hit": false,
+        "completion": ", pe o terasă înaltă, în mijlocul căreia se află un turn de apărare. În partea de nord a orașului se află Cetatea de Scaun a Sucevei, care a fost construită în secolul al XIV-"
+      },
+      {
+        "id": "fort_neamt",
+        "variant": "plain",
+        "expected_any": [
+          "targu neamt",
+          "targu-neamt"
+        ],
+        "hit": false,
+        "completion": ", pe locul unde se afla o cetate dacica. In anul 1400, in timpul domniei lui Alexandru cel Bun, cetatea Neamt a fost cucerita de catre turci, care au distrus-o"
+      },
+      {
+        "id": "fort_rupea",
+        "variant": "diacritics",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": true,
+        "completion": "Brașov, la o distanță de aproximativ 20 km de municipiul Brașov. Se află la o distanță de aproximativ 20 km de municipiul Brașov și la aproximativ 20 km de orașul Sighișoara. Cetatea Rupea a fost cons"
+      },
+      {
+        "id": "fort_rupea",
+        "variant": "plain",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": true,
+        "completion": "Brasov, la o distanta de aproximativ 20 km de orasul Brasov. In prezent, orasul este situat in partea de nord-est a judetului, in zona de campie a orasului, pe malul drept"
+      },
+      {
+        "id": "fort_fagaras",
+        "variant": "diacritics",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": true,
+        "completion": "Brașov, la poalele Munților Făgăraș, la o altitudine de 1.550 m. În anul 1434, regele Matia Corvin a acordat orașului Brașov privilegiul de a construi o cetate de apărare,"
+      },
+      {
+        "id": "fort_fagaras",
+        "variant": "plain",
+        "expected_any": [
+          "brasov"
+        ],
+        "hit": false,
+        "completion": "Arad, la o distanta de aproximativ 20 km de orasul Arad. In prezent, in oras se gasesc mai multe obiective turistice, printre care: Cetatea medievală din Fagaras, Cetatea de Scaun a"
+      },
+      {
+        "id": "fort_enisala",
+        "variant": "diacritics",
+        "expected_any": [
+          "tulcea"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, la poalele Munților Metaliferi, la o altitudine de 1.550 m. Cetatea medievală Enisala a fost construită în secolul al XIII-lea, în timpul domniei regelui maghiar Andrei"
+      },
+      {
+        "id": "fort_enisala",
+        "variant": "plain",
+        "expected_any": [
+          "tulcea"
+        ],
+        "hit": false,
+        "completion": "Alba, la o distanta de aproximativ 20 km de orasul Turda. In anul 1570 a fost construita o biserica de lemn, cu hramul Sf. Nicolae. Biserica a fost construita in anul"
+      },
+      {
+        "id": "fort_histria",
+        "variant": "diacritics",
+        "expected_any": [
+          "milet",
+          "greci"
+        ],
+        "hit": false,
+        "completion": "secolele al II-lea și al III-lea î.Hr. În timpul stăpânirii romane, cetatea a fost folosită ca loc de refugiu pentru locuitorii romani. În timpul lui Burebista, cetatea"
+      },
+      {
+        "id": "fort_histria",
+        "variant": "plain",
+        "expected_any": [
+          "milet",
+          "greci"
+        ],
+        "hit": false,
+        "completion": "secolul al XIII-lea, in urma unor colonizari in zona de nord a Moldovei. In secolele al XIII-lea si al XIV-lea, in zona de nord a Moldovei s-a"
+      },
+      {
+        "id": "fort_poenari",
+        "variant": "diacritics",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Vâlcea, la circa 1 km de centrul orașului. Este un monument istoric, cod LMI VL-II-m-B-09738.01. Biserica „Sf. Nicolae” a fost"
+      },
+      {
+        "id": "fort_poenari",
+        "variant": "plain",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Olt, la o distanta de aproximativ 20 km de orasul Slatina. Este situata la o distanta de aproximativ 20 km de orasul Slatina si la o distanta de aproximativ 20 km de orasul Slatina."
+      },
+      {
+        "id": "geo_salina_praid",
+        "variant": "diacritics",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": true,
+        "completion": "Harghita, la poalele Munților Ciucului, la o altitudine de 1.050 m. Este un sat de munte, situat în Depresiunea Ciucului, la poalele Munților Ciucului, la o distanță de"
+      },
+      {
+        "id": "geo_salina_praid",
+        "variant": "plain",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Alba, la o altitudine de 440 m. Are o suprafata de 10,5 km², o suprafata de 10,5 km², o suprafata de 10,5 km², o suprafata"
+      },
+      {
+        "id": "geo_salina_slanic",
+        "variant": "diacritics",
+        "expected_any": [
+          "prahova"
+        ],
+        "hit": true,
+        "completion": "Prahova, la limita cu județul Buzău, la o distanță de aproximativ 20 km de Ploiești și la o distanță de aproximativ 20 km de București. Este un important nod feroviar și rutier, aici aflându-se"
+      },
+      {
+        "id": "geo_salina_slanic",
+        "variant": "plain",
+        "expected_any": [
+          "prahova"
+        ],
+        "hit": true,
+        "completion": "Prahova, la o altitudine de 1.050 m. Este situata la o altitudine de 1.050 m, in partea de sud-vest a judetului, in zona de contact a Munților B"
+      },
+      {
+        "id": "geo_castelul_corvinilor",
+        "variant": "diacritics",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": false,
+        "completion": "Târgu Mureș, la poalele Munților Călimani, la poalele Munților Călimani, la o altitudine de 1.550 m. Orașul este așezat pe cursul râului Mureș, la poalele Munților Călim"
+      },
+      {
+        "id": "geo_castelul_corvinilor",
+        "variant": "plain",
+        "expected_any": [
+          "hunedoara"
+        ],
+        "hit": true,
+        "completion": "Deva, la aproximativ 20 km de orasul Deva si la aproximativ 20 km de orasul Sibiu. In anul 1434, regele Matia Corvin a donat orasului Hunedoara o parte din avere, inclusiv o parte din"
+      },
+      {
+        "id": "geo_barajul_vidraru",
+        "variant": "diacritics",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Colentina, la o distanță de aproximativ 2 km de baraj. Barajul este construit pe un fundament de beton, iar la baza acestuia se află un baraj de beton. Barajul Vidraru"
+      },
+      {
+        "id": "geo_barajul_vidraru",
+        "variant": "plain",
+        "expected_any": [
+          "arges"
+        ],
+        "hit": false,
+        "completion": "Vidraru, la o altitudine de 1.550 m, la o distanță de aproximativ 2 km de baraj. Barajul Vidraru este un baraj de pământ, cu o înălțime de 2"
+      },
+      {
+        "id": "geo_barajul_bicaz",
+        "variant": "diacritics",
+        "expected_any": [
+          "bistrita"
+        ],
+        "hit": false,
+        "completion": "Bicaz, la o altitudine de 1.050 m, în aval de confluența cu râul Bicaz, la o altitudine de 1.050 m. În aval de Bicaz se află rezerv"
+      },
+      {
+        "id": "geo_barajul_bicaz",
+        "variant": "plain",
+        "expected_any": [
+          "bistrita"
+        ],
+        "hit": false,
+        "completion": "Bicaz, la o altitudine de 1.550 m, în aval de confluența cu râul Bicaz, la o altitudine de 1.550 m. În aval de Bicaz se află rezerv"
+      },
+      {
+        "id": "geo_pestera_ursilor",
+        "variant": "diacritics",
+        "expected_any": [
+          "bihor"
+        ],
+        "hit": false,
+        "completion": "Maramureș, la o distanță de 12 km de orașul Baia Mare și la o distanță de aproximativ 20 km de orașul Sighetu Marmației. Peștera Urșilor este situată în partea de sud-vest a satului"
+      },
+      {
+        "id": "geo_pestera_ursilor",
+        "variant": "plain",
+        "expected_any": [
+          "bihor"
+        ],
+        "hit": false,
+        "completion": "Brasov. In anul 2007, in Chiscau au fost descoperite in total peste 1.000 de monede, in valoare de peste 1.000 de euro. In anul 2008, in Chiscau"
+      },
+      {
+        "id": "geo_pestera_muierilor",
+        "variant": "diacritics",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Maramureș, la o distanță de aproximativ 20 km de municipiul Baia Mare. Peștera este situată în partea de sud-vest a județului Maramureș, în Munții Gutâi, la o altitudine de 1.000 m"
+      },
+      {
+        "id": "geo_pestera_muierilor",
+        "variant": "plain",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Arad. In anul 1733, in timpul domniei lui Mihai Viteazul, a fost construita o noua biserica, cu hramul Sf. Nicolae. Biserica a fost construita in stil baroc, cu o tur"
+      },
+      {
+        "id": "geo_pestera_polovragi",
+        "variant": "diacritics",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Suceava, la o altitudine de 1.550 m. Are o suprafață de 10 ha, și reprezintă o peșteră cu o lungime de aproximativ 1 km. Peștera Polovragi este situată în partea"
+      },
+      {
+        "id": "geo_pestera_polovragi",
+        "variant": "plain",
+        "expected_any": [
+          "gorj"
+        ],
+        "hit": false,
+        "completion": "Suceava, la o distanta de aproximativ 20 km de municipiul Suceava. Este situata la o distanta de aproximativ 20 km de orasul Suceava. Este situata la o distanta de aproximativ 20 km de municipiul"
+      },
+      {
+        "id": "geo_lacul_sfanta_ana",
+        "variant": "diacritics",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Arad. Lacul de acumulare de la Porțile de Fier este situat în județul Arad, la o altitudine de aproximativ 800 m, în amonte de confluența râului Mureș cu râul Crișul Alb. Lacul de acumulare"
+      },
+      {
+        "id": "geo_lacul_sfanta_ana",
+        "variant": "plain",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Arad. Lacul Sfanta Ana este situat in partea de sud-est a judetului, in Depresiunea Aradului, la o altitudine de 1.550 m. Lacul Sfanta Ana este cel mai mare"
+      },
+      {
+        "id": "geo_lacul_techirghiol",
+        "variant": "diacritics",
+        "expected_any": [
+          "constanta"
+        ],
+        "hit": true,
+        "completion": "Tulcea, Dobrogea, România, la o altitudine de 1.050 m. Se află la o distanță de aproximativ 20 km de Tulcea și la o distanță de aproximativ 20 km de Constanța. Se învecinează"
+      },
+      {
+        "id": "geo_lacul_techirghiol",
+        "variant": "plain",
+        "expected_any": [
+          "constanta"
+        ],
+        "hit": false,
+        "completion": "Tulcea, la o altitudine de 1.050 m, la poalele muntilor Casimcei, in partea de sud-est a Deltei Dunării, in Delta Dunarii, la o altitudine de"
+      },
+      {
+        "id": "geo_cheile_bicazului",
+        "variant": "diacritics",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Bacău, prin intermediul DJ174A, care face legătura între localitățile Bicaz și Bicaz. În apropiere se află și un alt drum județean, DJ174A, care face legătura între localitățile Bicaz"
+      },
+      {
+        "id": "geo_cheile_bicazului",
+        "variant": "plain",
+        "expected_any": [
+          "harghita"
+        ],
+        "hit": false,
+        "completion": "Tg. Neamț. In anul 1779, in timpul domniei lui Constantin Cantemir, a fost construita Biserica Sfantul Nicolae din Piatra Neamt, in locul celei vechi de la Piatra Neamt."
+      },
+      {
+        "id": "geo_vulcanii_noroiosi",
+        "variant": "diacritics",
+        "expected_any": [
+          "buzau"
+        ],
+        "hit": false,
+        "completion": "Hunedoara, la o altitudine de 1.550 m. Are o suprafață de 5.050 ha. Obiectul este administrat de Primăria Pâclele Mari. ^ România Geografică, accesat în 20"
+      },
+      {
+        "id": "geo_vulcanii_noroiosi",
+        "variant": "plain",
+        "expected_any": [
+          "buzau"
+        ],
+        "hit": false,
+        "completion": "Alba, in zona de nord a orasului, pe malul drept al raului Albac. In anul 2010, populatia municipiului era de 1.090 de locuitori, dintre care: Maghiari -- 1"
+      },
+      {
+        "id": "geo_varful_omu",
+        "variant": "diacritics",
+        "expected_any": [
+          "bucegi"
+        ],
+        "hit": false,
+        "completion": "Apuseni, cu o altitudine de 2.643 m. Vârful Omu este cel mai înalt vârf din Munții Apuseni, cu o altitudine de 2.643 m. Vârful Omu este cel mai"
+      },
+      {
+        "id": "geo_varful_omu",
+        "variant": "plain",
+        "expected_any": [
+          "bucegi"
+        ],
+        "hit": false,
+        "completion": "Apuseni, cu o inaltime de 2.542 m. Este cel mai inalt varf din Muntii Apuseni, cu o inaltime de 2.542 m. Este cel mai inalt var"
+      },
+      {
+        "id": "geo_varful_toaca",
+        "variant": "diacritics",
+        "expected_any": [
+          "ceahlau"
+        ],
+        "hit": false,
+        "completion": "al Carpaților Orientali, la o altitudine de 2.550 m. În vârful Toaca se află o altă cabană de vânătoare, aflată în Parcul Natural Munții Rodnei. În apropiere se află"
+      },
+      {
+        "id": "geo_varful_toaca",
+        "variant": "plain",
+        "expected_any": [
+          "ceahlau"
+        ],
+        "hit": false,
+        "completion": "Poiana Rusca, la o altitudine de 1.550 m. In partea de sud-est a satului se afla rezervatia naturala de conservare „Peștera cu Apă” (2"
+      },
+      {
+        "id": "geo_transalpina",
+        "variant": "diacritics",
+        "expected_any": [
+          "dn67c",
+          "dn 67c",
+          "67c"
+        ],
+        "hit": false,
+        "completion": "DN1A, care leagă orașele Brașov și Sibiu. În anul 2010, în urma unei investiții de peste 100 de milioane de euro, a fost inaugurat un nou drum expres, care leagă Brașovul de"
+      },
+      {
+        "id": "geo_transalpina",
+        "variant": "plain",
+        "expected_any": [
+          "dn67c",
+          "dn 67c",
+          "67c"
+        ],
+        "hit": false,
+        "completion": "(DN1) si este o autostrada care face legatura intre orasul Bucuresti si orasul Constanta. Aceasta este o autostrada de centură, care face legatura intre orasul Constanta si orasul Bucuresti."
+      },
+      {
+        "id": "lit_ion",
+        "variant": "diacritics",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în perioada 1896-1898. În perioada 1896-1898 a fost director al Teatrului Național din București. A fost membru al Societatii literare „S"
+      },
+      {
+        "id": "lit_ion",
+        "variant": "plain",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, in perioada anilor 1880-1890, in perioada in care a fost director al Teatrului Național din Bucuresti. Incepand cu anul 1888, a fost director al Teatrului National din Bucuresti."
+      },
+      {
+        "id": "lit_rascoala",
+        "variant": "diacritics",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "către Ion Luca Caragiale, care a fost și autorul primului roman istoric românesc, Istoria lui Mihai Viteazul. În acest roman, Caragiale a scris o serie de nuvele, care au fost publicate în revista Con"
+      },
+      {
+        "id": "lit_rascoala",
+        "variant": "plain",
+        "expected_any": [
+          "liviu rebreanu",
+          "rebreanu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, care a scris o serie de romane istorice, precum și o serie de nuvele, povestiri, schițe, nuvele, povestiri, schițe, povestiri, povestiri, schițe, povestiri, schițe,"
+      },
+      {
+        "id": "lit_morometii",
+        "variant": "diacritics",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "Eugen Simion, în colaborare cu Ion Bogdan Lefter, în anul 2000. În anul 2000, Eugen Simion a fost ales membru de onoare al Academiei Române. În anul 2001, Eugen Simion a fost ales"
+      },
+      {
+        "id": "lit_morometii",
+        "variant": "plain",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, in perioada anilor 1880-1890, in colaborare cu Ion Luca Caragiale, si a fost publicat in revista Convorbiri literare, in anul 1896. In perioada anilor 1880-1890, a fost"
+      },
+      {
+        "id": "lit_cel_mai_iubit",
+        "variant": "diacritics",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Creanga, care a fost și autorul mai multor volume de poezie, proză și proză. În perioada interbelică, poetul a fost membru al Uniunii Scriitorilor din România. În perioada comunistă, a fost"
+      },
+      {
+        "id": "lit_cel_mai_iubit",
+        "variant": "plain",
+        "expected_any": [
+          "marin preda",
+          "preda"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Creanga, care a fost și autorul mai multor volume de poezie, proză, proză, versuri, proză, piese de teatru, piese de teatru, piese de teatru radiofonic, piese de"
+      },
+      {
+        "id": "lit_baltagul",
+        "variant": "diacritics",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a fost și autorul primului roman al acestuia, „Trei zile”. În anul 1970, la Editura Cartea Românească, a apărut volumul de versuri „Trei zile”. În"
+      },
+      {
+        "id": "lit_baltagul",
+        "variant": "plain",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a fost și autorul primului roman al acestuia, „Trei zile”. În anul 1970, la Editura Cartea Românească, a apărut volumul de versuri „Trei zile”. În"
+      },
+      {
+        "id": "lit_fratii_jderi",
+        "variant": "diacritics",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "către Ion Creangă, în perioada când acesta era încă la studii în străinătate. În această perioadă, Creangă a început să scrie povestiri și să scrie povestiri, iar în perioada anilor 1890-1890 a scris "
+      },
+      {
+        "id": "lit_fratii_jderi",
+        "variant": "plain",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "catre Ion Luca Caragiale, in anul 1888. In aceasta perioada, in perioada de inceput a vietii sale, a fost activ in viata literara, publicand in revista Convorbiri literare, Convorbiri literare,"
+      },
+      {
+        "id": "lit_hanu_ancutei",
+        "variant": "diacritics",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "Eugen Barbu, în colaborare cu George Calinescu, în perioada 1934-1936. În perioada 1934-1936, a colaborat la revista „Sămănătorul” din București, publicând în același timp"
+      },
+      {
+        "id": "lit_hanu_ancutei",
+        "variant": "plain",
+        "expected_any": [
+          "mihail sadoveanu",
+          "sadoveanu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, iar volumul de povestiri «Cei care nu au fost niciodată» a fost scris de Ion Luca Caragiale. În volumul de povestiri «Cei care nu au fost niciodată» (Ed"
+      },
+      {
+        "id": "lit_enigma_otiliei",
+        "variant": "diacritics",
+        "expected_any": [
+          "george calinescu",
+          "calinescu"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1890-1900. În perioada anilor 1890-1900, Creangă a scris mai multe povestiri, printre care „Oameni de la țară”,"
+      },
+      {
+        "id": "lit_enigma_otiliei",
+        "variant": "plain",
+        "expected_any": [
+          "george calinescu",
+          "calinescu"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1890-1900. În perioada anilor 1890-1900, Creangă a scris mai multe povestiri, printre care „Oameni de la țară”,"
+      },
+      {
+        "id": "lit_ultima_noapte",
+        "variant": "diacritics",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "Eugen Barbu, în colaborare cu Ion Vartic. A fost publicat în volum în anul 1974. A fost reeditat în anul 2003 de Editura Polirom. ^ a b c d e f g h i"
+      },
+      {
+        "id": "lit_ultima_noapte",
+        "variant": "plain",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "poetul roman Virgiliu Z. Teodorescu, care a publicat o serie de poezii, printre care si „Ora de dragoste”, in revista „Familia”. In anul 1936, in urma unei vizite la"
+      },
+      {
+        "id": "lit_patul_lui_procust",
+        "variant": "diacritics",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "poetul și dramaturgul român Ion Luca Caragiale. În anul 1900, Caragiale a publicat în revista Convorbiri literare, un articol despre Caragiale, intitulat „Cei care au fost” (în original, „The"
+      },
+      {
+        "id": "lit_patul_lui_procust",
+        "variant": "plain",
+        "expected_any": [
+          "camil petrescu"
+        ],
+        "hit": false,
+        "completion": "poetul și dramaturgul român Ion Luca Caragiale. În anul 1900, Caragiale a publicat în revista Convorbiri literare, un articol despre Caragiale, intitulat „Cei care au fost” (în original, „The"
+      },
+      {
+        "id": "lit_mara",
+        "variant": "diacritics",
+        "expected_any": [
+          "ioan slavici",
+          "slavici"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, în colaborare cu Ion Luca Caragiale, în perioada 1896-1898. În perioada 1896-1898 a fost director al Teatrului Național din București. A fost căsătorit cu Elena Caragiale, cu care"
+      },
+      {
+        "id": "lit_mara",
+        "variant": "plain",
+        "expected_any": [
+          "ioan slavici",
+          "slavici"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, in perioada anilor 1880-1890, in perioada in care a fost director al Teatrului Național din Bucuresti. Incepand cu anul 1888, a fost director al Teatrului National din Bucuresti."
+      },
+      {
+        "id": "lit_maitreyi",
+        "variant": "diacritics",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "poetul român Nichita Stănescu, care a fost și autorul mai multor volume de poezie, proză și proză. A fost distins cu Premiul Uniunii Scriitorilor din România (din 1974) și cu Premiul Uniunii Scriitori"
+      },
+      {
+        "id": "lit_maitreyi",
+        "variant": "plain",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "poetul român Nichita Stănescu, care a fost și autorul mai multor volume de poezie, proză și proză. A fost distins cu Premiul Uniunii Scriitorilor din România (din 1974) și cu Premiul Uniunii Scriitori"
+      },
+      {
+        "id": "lit_nunta_in_cer",
+        "variant": "diacritics",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1890-1900. În perioada interbelică, el a fost unul dintre cei mai importanți scriitori ai României interbelice. În perioada interbelică, I"
+      },
+      {
+        "id": "lit_nunta_in_cer",
+        "variant": "plain",
+        "expected_any": [
+          "mircea eliade",
+          "eliade"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, iar versurile au fost scrise de Ion Luca Caragiale. Caragiale a scris o poezie în care a spus că „nu este o poezie, ci o poezie, o poezie, o poezie,"
+      },
+      {
+        "id": "lit_plumb",
+        "variant": "diacritics",
+        "expected_any": [
+          "george bacovia",
+          "bacovia"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a fost și autorul volumului de versuri „Ploaia de stele” (1972). În anul 1972, poetul a fost invitat la o întâlnire a Uniunii Scriitorilor din România,"
+      },
+      {
+        "id": "lit_plumb",
+        "variant": "plain",
+        "expected_any": [
+          "george bacovia",
+          "bacovia"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a fost și autorul volumului de versuri „Ploaia de stele” (1972). În anul 1972, poetul a fost invitat la o întâlnire a Uniunii Scriitorilor din România,"
+      },
+      {
+        "id": "lit_flori_de_mucigai",
+        "variant": "diacritics",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a publicat în revista „Luceafărul” din anul 1934. În anul 1936, poetul a fost invitat la o întâlnire a Societății Scriitorilor Români, unde a fost invitat de către"
+      },
+      {
+        "id": "lit_flori_de_mucigai",
+        "variant": "plain",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a publicat în revista „Luceafărul” din anul 1934. În anul 1936, poetul a fost invitat la o întâlnire a Societății Scriitorilor Români, unde a fost invitat de către"
+      },
+      {
+        "id": "lit_cuvinte_potrivite",
+        "variant": "diacritics",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "poetul și dramaturgul român George Topîrceanu. În 1927, a fost publicat volumul de versuri „Cântecul mării” (în limba franceză), care a fost publicat în același an. În 1928"
+      },
+      {
+        "id": "lit_cuvinte_potrivite",
+        "variant": "plain",
+        "expected_any": [
+          "tudor arghezi",
+          "arghezi"
+        ],
+        "hit": false,
+        "completion": "poetul și dramaturgul român George Topîrceanu. În 1927, a fost publicat volumul de versuri „Cântecul mării” (în limba franceză), care a fost publicat în același an. În 1928"
+      },
+      {
+        "id": "lit_poemele_luminii",
+        "variant": "diacritics",
+        "expected_any": [
+          "lucian blaga",
+          "blaga"
+        ],
+        "hit": false,
+        "completion": "poetul Mihai Eminescu, în anul 1896. În anul 1897, poetul a fost invitat la o întâlnire a Societății Junimea, unde a fost invitat de către Titu Maiorescu. În anul 1898, poetul a fost invitat"
+      },
+      {
+        "id": "lit_poemele_luminii",
+        "variant": "plain",
+        "expected_any": [
+          "lucian blaga",
+          "blaga"
+        ],
+        "hit": false,
+        "completion": "poetul Mihai Eminescu, în anul 1896. În anul 1897, poetul a fost invitat la o întâlnire a Societății Junimea, unde a fost invitat de către Titu Maiorescu. În anul 1898, poetul a fost invitat"
+      },
+      {
+        "id": "lit_necuvintele",
+        "variant": "diacritics",
+        "expected_any": [
+          "nichita stanescu",
+          "stanescu"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a publicat în revista „Luceafărul” din București, în anul 1934. În anul 1936, poetul a fost invitat la o întâlnire a Societății Scriitorilor Români, unde a fost"
+      },
+      {
+        "id": "lit_necuvintele",
+        "variant": "plain",
+        "expected_any": [
+          "nichita stanescu",
+          "stanescu"
+        ],
+        "hit": false,
+        "completion": "poetul Ion Minulescu, care a publicat în revista „Luceafărul” din București, în anul 1934. În anul 1936, poetul a fost invitat la o întâlnire a Societății Scriitorilor Români, unde a fost"
+      },
+      {
+        "id": "lit_iona",
+        "variant": "diacritics",
+        "expected_any": [
+          "marin sorescu",
+          "sorescu"
+        ],
+        "hit": false,
+        "completion": "dramaturgul Ion Luca Caragiale. În anul 1900, Caragiale a fost numit director al Teatrului Național din București. În anul 1902, Caragiale a fost numit director al Teatrului Național din București. În"
+      },
+      {
+        "id": "lit_iona",
+        "variant": "plain",
+        "expected_any": [
+          "marin sorescu",
+          "sorescu"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, iar in anul 1900 a aparut prima carte de teatru in limba romana, „Cenusa” de Ion Luca Caragiale. Incepand cu anul 1900, dramaturgia romana a inceput"
+      },
+      {
+        "id": "lit_ciocoii_vechi",
+        "variant": "diacritics",
+        "expected_any": [
+          "nicolae filimon",
+          "filimon"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1890-1900. În perioada interbelică, în perioada interbelică, au fost publicate mai multe volume de nuvele, povestiri, schițe, nuvele, pove"
+      },
+      {
+        "id": "lit_ciocoii_vechi",
+        "variant": "plain",
+        "expected_any": [
+          "nicolae filimon",
+          "filimon"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, in perioada anilor 1880-1890. Incepand cu anul 1890, a fost publicat un volum de poezii, intitulat „Cântecul Bucurestiului”, care a fost publicat in"
+      },
+      {
+        "id": "lit_alexandru_lapusneanul",
+        "variant": "diacritics",
+        "expected_any": [
+          "costache negruzzi",
+          "negruzzi"
+        ],
+        "hit": false,
+        "completion": "Ion Creangă, în colaborare cu Ion Creangă, în perioada anilor 1890-1900. În această lucrare, autorul descrie viața lui Creangă în contextul unei epoci de renaștere națională, în care a trăit și"
+      },
+      {
+        "id": "lit_alexandru_lapusneanul",
+        "variant": "plain",
+        "expected_any": [
+          "costache negruzzi",
+          "negruzzi"
+        ],
+        "hit": false,
+        "completion": "Ion Luca Caragiale, in anul 1900. In aceasta lucrare, Caragiale a afirmat ca „noua literatura romana este o opera de o mare valoare, dar nu o opera de o mare valoare, ci o"
+      },
+      {
+        "id": "lit_chirita_iasi",
+        "variant": "diacritics",
+        "expected_any": [
+          "vasile alecsandri",
+          "alecsandri"
+        ],
+        "hit": false,
+        "completion": "dramaturgul și regizorul Ion Luca Caragiale. În perioada interbelică, a fost director al Teatrului Național din Iași, apoi director al Teatrului Național din București. A fost căsătorit cu actrița Mar"
+      },
+      {
+        "id": "lit_chirita_iasi",
+        "variant": "plain",
+        "expected_any": [
+          "vasile alecsandri",
+          "alecsandri"
+        ],
+        "hit": false,
+        "completion": "dramaturgul Ion Luca Caragiale, care a scris si regizat in perioada anilor 1900-1910. In anul 1910, Caragiale a scris o piesa de teatru, „Centenarul Caragiale”, in care a"
+      },
+      {
+        "id": "sci_ioan_cantacuzino",
+        "variant": "diacritics",
+        "expected_any": [
+          "vaccinuri",
+          "microbiologie"
+        ],
+        "hit": false,
+        "completion": "burse „Ciprian Porumbescu” (1854), care a fost primul institut de acest fel din România. În anul 1869, la inițiativa lui Ioan Cantacuzino, a fost înființată la București o"
+      },
+      {
+        "id": "sci_ioan_cantacuzino",
+        "variant": "plain",
+        "expected_any": [
+          "vaccinuri",
+          "microbiologie"
+        ],
+        "hit": false,
+        "completion": "carti „Ciprian Porumbescu” si a fost primul director al acestuia. A fost primul director al institutului care a fost infiintat in afara Bucurestiului. A fost primul director al"
+      },
+      {
+        "id": "sci_petrache_poenaru",
+        "variant": "diacritics",
+        "expected_any": [
+          "stilou",
+          "toc rezervor",
+          "condei"
+        ],
+        "hit": false,
+        "completion": "aparat de fotografiat cu aparatură fotografică. În anul 1833, la Paris, a fost brevetat primul aparat de fotografiat cu aparatură fotografică. În anul 1833, a fost brev"
+      },
+      {
+        "id": "sci_petrache_poenaru",
+        "variant": "plain",
+        "expected_any": [
+          "stilou",
+          "toc rezervor",
+          "condei"
+        ],
+        "hit": false,
+        "completion": "aparat de masuratoare cu elice, care a fost construit in anul 1827. In anul 1830, in timpul unei vizite la Paris, a fost construit un aparat de masuratoare cu elice"
+      },
+      {
+        "id": "sci_gheorghe_marinescu",
+        "variant": "diacritics",
+        "expected_any": [
+          "neurologie"
+        ],
+        "hit": false,
+        "completion": "chirurgie. În anul 1902, la vârsta de numai 17 ani, a fost numit medic la Spitalul Colțea din București, unde a rămas până în anul 1906. În anul 1906, a fost numit"
+      },
+      {
+        "id": "sci_gheorghe_marinescu",
+        "variant": "plain",
+        "expected_any": [
+          "neurologie"
+        ],
+        "hit": false,
+        "completion": "chirurgie. A fost profesor la Facultatea de Medicina din Bucuresti, profesor la Facultatea de Medicina din Bucuresti, profesor la Facultatea de Medicina din Bucuresti, profesor la Facultatea de Medici"
+      },
+      {
+        "id": "sci_stefan_odobleja",
+        "variant": "diacritics",
+        "expected_any": [
+          "cibernetica",
+          "ciberneticii"
+        ],
+        "hit": false,
+        "completion": "le medicina. În anul 1746, la Viena, a fost înființată prima școală de medicină din Europa, iar în anul 1751, la Viena, a fost înființată prima școală de medicină din Europa."
+      },
+      {
+        "id": "sci_stefan_odobleja",
+        "variant": "plain",
+        "expected_any": [
+          "cibernetica",
+          "ciberneticii"
+        ],
+        "hit": false,
+        "completion": "\"teoria lui Odobleja\". In lucrarea sa, Odobleja, el a fost primul care a folosit termenul de \"teoria lui Odobleja\". Odobleja a fost un precurs"
+      },
+      {
+        "id": "sci_elisa_leonida",
+        "variant": "diacritics",
+        "expected_any": [
+          "inginer",
+          "inginere"
+        ],
+        "hit": false,
+        "completion": "care a fost aleasă ca membră a Academiei Române. A fost aleasă membru post-mortem al Academiei Române. A fost căsătorită cu Nicolae Leonida Zamfirescu, cu care a avut trei copii: Nicolae Leonida"
+      },
+      {
+        "id": "sci_elisa_leonida",
+        "variant": "plain",
+        "expected_any": [
+          "inginer",
+          "inginere"
+        ],
+        "hit": false,
+        "completion": "care a jucat un rol important in filmul romanesc. In filmul din 2009, „Susan”, jucatoarea de la „Susan”, jucatoarea de la „Susan”, jucatoarea"
+      },
+      {
+        "id": "art_nicolae_grigorescu",
+        "variant": "diacritics",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor de icoane pe sticlă, care a fost și un exponent al picturii românești. Nicolae Grigorescu a fost un pictor de icoane pe sticlă, care a fost un pictor de icoane pe sticlă, care a"
+      },
+      {
+        "id": "art_nicolae_grigorescu",
+        "variant": "plain",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor de icoane pe sticlă, care a fost un reprezentant al picturii românești de la începutul secolului al XX-lea. El a fost un reprezentant al picturii de icoane pe sticlă, care a fost un reprezentan"
+      },
+      {
+        "id": "art_stefan_luchian",
+        "variant": "diacritics",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "pictor român, membru al Academiei Române. A fost un reprezentant al realismului socialist, un reprezentant al realismului socialist, un reprezentant al realismului socialist, un reprezentant al realis"
+      },
+      {
+        "id": "art_stefan_luchian",
+        "variant": "plain",
+        "expected_any": [
+          "pictor"
+        ],
+        "hit": true,
+        "completion": "artist plastic, care a fost un pionier al picturii românești. A fost un pictor de factură academistă, dar și un pictor de factură realistă. A fost un pictor de factură real"
+      },
+      {
+        "id": "art_ciprian_porumbescu",
+        "variant": "diacritics",
+        "expected_any": [
+          "balada"
+        ],
+        "hit": false,
+        "completion": "„Cântecul lui Ciprian Porumbescu”. În anul 2007, Ciprian Porumbescu a fost decorat cu Ordinul național „Pentru Merit” în grad de Cavaler. ^ Ciprian Porumbescu, SNAC, accesat în"
+      },
+      {
+        "id": "art_ciprian_porumbescu",
+        "variant": "plain",
+        "expected_any": [
+          "balada"
+        ],
+        "hit": false,
+        "completion": "„Cântecul lui Ciprian Porumbescu”, care a fost publicata in anul 2007. In anul 2008, Ciprian Porumbescu a fost decorat cu Ordinul Meritul Cultural in grad de Cavaler, categoria B,"
+      },
+      {
+        "id": "art_dinu_lipatti",
+        "variant": "diacritics",
+        "expected_any": [
+          "pianist"
+        ],
+        "hit": false,
+        "completion": "interpret de muzică ușoară, care a fost și un pionier al muzicii românești. A fost unul dintre cei mai cunoscuți interpreți de muzică ușoară din România. A fost unul dintre cei mai cunoscuți interpreț"
+      },
+      {
+        "id": "art_dinu_lipatti",
+        "variant": "plain",
+        "expected_any": [
+          "pianist"
+        ],
+        "hit": false,
+        "completion": "interpret de muzică ușoară, care a fost și un mare admirator al muzicii ușoare românești. A fost un mare admirator al muzicii ușoare românești, fiind și un mare admirator al muzicii ușoare românești."
+      },
+      {
+        "id": "art_maria_tanase",
+        "variant": "diacritics",
+        "expected_any": [
+          "muzica populara",
+          "folclor",
+          "cantece"
+        ],
+        "hit": true,
+        "completion": "muzică populară românească, care a fost remarcată de critica de specialitate, fiind remarcată de critica de specialitate, precum și de publicațiile de specialitate. A fost căsătorită cu compozitorul ș"
+      },
+      {
+        "id": "art_maria_tanase",
+        "variant": "plain",
+        "expected_any": [
+          "muzica populara",
+          "folclor",
+          "cantece"
+        ],
+        "hit": true,
+        "completion": "muzica populara romana, care a cantat in tara si in strainatate. A fost casatorita cu compozitorul si dirijorul Ion Vidu, care a fost si el un mare admirator al"
+      },
+      {
+        "id": "spo_nadia_comaneci",
+        "variant": "diacritics",
+        "expected_any": [
+          "montreal"
+        ],
+        "hit": true,
+        "completion": "Montreal. La Jocurile Olimpice din 1976 de la Montreal a obținut locul 6. La Jocurile Olimpice din 1976 de la Montreal a obținut locul 6. La Jocurile Olimpice din 1976 de la Montreal a obținut locul 7"
+      },
+      {
+        "id": "spo_nadia_comaneci",
+        "variant": "plain",
+        "expected_any": [
+          "montreal"
+        ],
+        "hit": true,
+        "completion": "Montreal. La Jocurile Olimpice din 1976 de la Montreal a obtinut o nota de 10 la Jocurile Olimpice din 1980 de la Moscova, clasandu-se pe locul 6. La Jocurile Olimpice din 1976 de la"
+      },
+      {
+        "id": "his_marasesti",
+        "variant": "diacritics",
+        "expected_any": [
+          "1917"
+        ],
+        "hit": true,
+        "completion": "1917, în timpul Primului Război Mondial. În anul 1917, armata română a fost înfrântă în Bătălia de la Mărășești, iar Armata Română a fost nevoită să se retragă din Moldova. În anul"
+      },
+      {
+        "id": "his_marasesti",
+        "variant": "plain",
+        "expected_any": [
+          "1917"
+        ],
+        "hit": true,
+        "completion": "1917, in timpul Primului Razboi Mondial. In anul 1917, armata romana a ocupat orasul, iar in anul 1918, armata romana a ocupat orasul. In anul 1919, armata romana a ocupat orasul, iar"
+      }
+    ]
+  },
+  "deltas": {
+    "diacritics_hits_delta": 1,
+    "plain_hits_delta": -1,
+    "total_hits_delta": 0
+  },
+  "elapsed_sec": 105.02
+}

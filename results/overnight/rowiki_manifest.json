@@ -1,0 +1,52 @@
+{
+  "source_url": "https://dumps.wikimedia.org/other/cirrussearch/20251229/rowiki-20251229-cirrussearch-content.json.gz",
+  "license": "CC BY-SA 4.0 / GFDL (Romanian Wikipedia 2025-12-29 CirrusSearch dump)",
+  "extract": {
+    "raw_articles_seen": 537900,
+    "dropped_short": 90227,
+    "dropped_low_diacritics": 69262,
+    "dropped_duplicates": 0,
+    "kept_documents": 378411,
+    "total_characters": 1103876053,
+    "total_words": 168006645,
+    "total_diacritics": 40186259,
+    "extract_seconds": 147.4
+  },
+  "tokenizer": {
+    "path": "/work/data/rowiki_bpe32k/tokenizer.json",
+    "vocab_size": 32768,
+    "eos_id": 0,
+    "train_sec": 40.58,
+    "diacritic_strip_delta_pct": 4.51
+  },
+  "train": {
+    "path": "/work/data/rowiki_bpe32k/train.bin",
+    "tokens": 269796194,
+    "utf8_bytes": 1146123141,
+    "words": 166182005,
+    "tokens_per_word": 1.623,
+    "bytes_per_token": 4.248,
+    "sha256": "ce2de509582123d14ccb1cf1a17b42e384a79b2bdd3a65b36f7a59c526f4c1a7",
+    "encode_sec": 66.25
+  },
+  "val": {
+    "path": "/work/data/rowiki_bpe32k/val.bin",
+    "tokens": 2964377,
+    "utf8_bytes": 12567566,
+    "words": 1824640,
+    "tokens_per_word": 1.625,
+    "bytes_per_token": 4.24,
+    "sha256": "899ee16096f7a5baf09da517c1fdfad9edbb3259fbe4b1cfeef4a3b943cbc811",
+    "encode_sec": 0.7
+  },
+  "val_plain": {
+    "path": "/work/data/rowiki_bpe32k/val_plain.bin",
+    "tokens": 3098006,
+    "utf8_bytes": 12130658,
+    "words": 1824640,
+    "tokens_per_word": 1.698,
+    "bytes_per_token": 3.916,
+    "sha256": "3bd51dee92a1d1bc0b30cd4752f491475dba804ce3326fe86c71ddd4e62941ee",
+    "encode_sec": 1.41
+  }
+}

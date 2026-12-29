@@ -1,0 +1,28 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "config": {
+    "vocab_size": 32768,
+    "seq_len": 1024,
+    "n_layer": 24,
+    "n_embd": 1024,
+    "n_head": 16,
+    "n_kv_head": 4,
+    "ffn_hidden": 2816,
+    "rope_theta": 10000.0,
+    "z_loss_weight": 0.0001,
+    "use_qk_norm": true,
+    "dropout": 0.0
+  },
+  "params": 304140288,
+  "steps": 20000,
+  "tokens_seen": 655360000,
+  "schedule": "wsd",
+  "lr": 0.0004,
+  "weight_decay": 0.1,
+  "best_step": 20000,
+  "best_val_nats_per_byte": 0.53453,
+  "final_val_nats_per_byte": 0.53453,
+  "final_plain_nats_per_byte": 0.77531,
+  "best_checkpoint_sha256": "7dd2e02d8391f23a0d6df18c1842669f23fafbf3787cd2b8aa054be397aae170",
+  "elapsed_sec": 9961.6
+}

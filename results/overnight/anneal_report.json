@@ -1,0 +1,420 @@
+{
+  "gpu": "NVIDIA GB10",
+  "base_checkpoint_sha256": "cc99dd4143c58c072a459a573e787bf18e50189f15485585e95ab35e99c8db8f",
+  "annealed_checkpoint_sha256": "e886d0f061b853cbce9d48af531e197387309790f28c098d790032416148e579",
+  "best_step": 800,
+  "steps": 800,
+  "anneal_tokens_seen": 26214400,
+  "mix": "62.5% general rowiki train.bin + 25% diacritic-stripped train.bin + 12.5% Romanian core identity (80% diacritics / 20% stripped)",
+  "identity_corpus": {
+    "source_dump": "/work/data/rowiki-20251229-cirrussearch-content.json.gz",
+    "license": "CC BY-SA 4.0 / GFDL (Romanian Wikipedia 2025-12-29)",
+    "matched_articles": 81,
+    "skipped_val_overlap": [],
+    "sample_titles": [
+      "112",
+      "112 (număr de apel de urgență)",
+      "112 (număr)",
+      "Academia Română",
+      "Alba Iulia",
+      "Alexandru Ioan Cuza",
+      "Alfabetul limbii române",
+      "Arad",
+      "Armata României",
+      "Bacău",
+      "Baia Mare",
+      "Banat",
+      "Banca Națională a României",
+      "Brașov",
+      "Brăila",
+      "Bucovina",
+      "București",
+      "Buzău",
+      "Carol I al României",
+      "Cluj-Napoca",
+      "Codul Penal al României",
+      "Codul civil al României",
+      "Constantin Brâncuși",
+      "Constanța",
+      "Constituția României"
+    ],
+    "encoded_tokens": 4705711,
+    "extract_sec": 32.99
+  },
+  "plain_train_shard_tokens": 12834402,
+  "before": {
+    "val_nats_per_byte": 0.54861,
+    "val_plain_nats_per_byte": 0.79078,
+    "diacritic_gap_npb": 0.24217,
+    "fact_probes": {
+      "diacritics_hits": 4,
+      "plain_hits": 5,
+      "total_hits": 9,
+      "total_probes": 16,
+      "per_split_total": 8,
+      "probes": [
+        {
+          "id": "capital",
+          "variant": "diacritics",
+          "prompt": "România este o țară situată în sud-estul Europei, iar capitala sa este",
+          "expected_any": [
+            "bucuresti"
+          ],
+          "completion": "orașul Bruxelles. În anul 2007, populația era de 4.690.000 de locuitori. În anul 2007, populația era de 4.690.000 de locuitori. În anul 2008, populația era de 4.690.000",
+          "hit": false
+        },
+        {
+          "id": "capital",
+          "variant": "plain",
+          "prompt": "Romania este o tara situata in sud-estul Europei, iar capitala sa este",
+          "expected_any": [
+            "bucuresti"
+          ],
+          "completion": "la București. Este o tara care se afla in zona de sud-est a Europei, in zona de est a Europei, in zona de vest a Europei, in zona de est a Europei, in zona de vest a Europei, in zona",
+          "hit": true
+        },
+        {
+          "id": "currency",
+          "variant": "diacritics",
+          "prompt": "Moneda oficială a României este",
+          "expected_any": [
+            "leul",
+            "leu",
+            "ron"
+          ],
+          "completion": "o monedă de argint, cu valoarea nominală de 10 lei, din argint, cu titlul de 999‰, cu titlul de 999‰, cu titlul de 999‰, cu valoarea nominală de 10 lei, din aur",
+          "hit": false
+        },
+        {
+          "id": "currency",
+          "variant": "plain",
+          "prompt": "Moneda oficiala a Romaniei este",
+          "expected_any": [
+            "leul",
+            "leu",
+            "ron"
+          ],
+          "completion": "de tip A. ^ „copie arhivă”. Arhivat din original la 2 aprilie 2015. Accesat în 2 aprilie 2015. ^ „copie arhivă”. Arhivat din original la 2 aprilie 2015. Accesat în 2 aprilie 2015. ^ „copie arhivă”. Arhivat",
+          "hit": false
+        },
+        {
+          "id": "anthem",
+          "variant": "diacritics",
+          "prompt": "Imnul național al României este",
+          "expected_any": [
+            "desteapta-te",
+            "desteapta te"
+          ],
+          "completion": "„Deșteaptă-te, române!” (în engleză „Destiny, Romania!”). În anul 2000, la aniversarea a 100 de ani de la înființarea Uniunii Scriitorilor din România, a fost publicată o carte cu titlul „D",
+          "hit": true
+        },
+        {
+          "id": "anthem",
+          "variant": "plain",
+          "prompt": "Imnul national al Romaniei este",
+          "expected_any": [
+            "desteapta-te",
+            "desteapta te"
+          ],
+          "completion": "\"Deșteaptă-te, române!\". ^ „DECRET nr. 563 din 1 decembrie 2000”. Arhivat din original la 6 decembrie 2016. Accesat în 6 decembrie 2016. ^ „DECRET nr. 563 din",
+          "hit": true
+        },
+        {
+          "id": "danube",
+          "variant": "diacritics",
+          "prompt": "Fluviul care traversează sudul României și se varsă în Marea Neagră prin Delta sa este",
+          "expected_any": [
+            "dunarea",
+            "dunare"
+          ],
+          "completion": "un curs de apă, afluent al râului Siret. Administrația Națională Apelor Române - Cadastrul Apelor - București Institutul de Meteorologie și Hidrologie - Rîurile României - București 1971 Ovidiu Gabor - Economic Mechanism in Water Management [1] Arhivat în 5 martie 2009,",
+          "hit": false
+        },
+        {
+          "id": "danube",
+          "variant": "plain",
+          "prompt": "Fluviul care traverseaza sudul Romaniei si se varsa in Marea Neagra prin Delta sa este",
+          "expected_any": [
+            "dunarea",
+            "dunare"
+          ],
+          "completion": "situat la circa 1 km de Marea Neagra. In apropiere de Delta se afla o mare parte din teritoriul de azi al Romaniei, care se afla la circa 1 km de Marea Neagra. In apropiere de Delta se afla o mare parte din",
+          "hit": false
+        },
+        {
+          "id": "eu_accession",
+          "variant": "diacritics",
+          "prompt": "România a devenit stat membru al Uniunii Europene la 1 ianuarie",
+          "expected_any": [
+            "2007"
+          ],
+          "completion": "2007. ^ a b c d e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an a",
+          "hit": true
+        },
+        {
+          "id": "eu_accession",
+          "variant": "plain",
+          "prompt": "Romania a devenit stat membru al Uniunii Europene la 1 ianuarie",
+          "expected_any": [
+            "2007"
+          ],
+          "completion": "2007. ^ „copie arhivă”. Arhivat din original la 4 martie 2016. Accesat în 4 martie 2016. ^ „copie arhivă”. Arhivat din original la 4 martie 2016. Accesat în 4 martie 2016. ^ „copie arhivă”. Arhivat din original",
+          "hit": true
+        },
+        {
+          "id": "great_union",
+          "variant": "diacritics",
+          "prompt": "Marea Unire de la Alba Iulia a avut loc la 1 decembrie",
+          "expected_any": [
+            "1918"
+          ],
+          "completion": "1918, în ziua de 1 decembrie 1918. Marea Unire a fost recunoscută de către Marea Adunare Națională de la Alba Iulia, prin care a fost proclamată Unirea Transilvaniei cu România. ^ Ioan I. Șerban (coord.), Dicționarul personalităților Unirii. Trimișii",
+          "hit": true
+        },
+        {
+          "id": "great_union",
+          "variant": "plain",
+          "prompt": "Marea Unire de la Alba Iulia a avut loc la 1 decembrie",
+          "expected_any": [
+            "1918"
+          ],
+          "completion": "1918, în ziua de 1 decembrie 1918. Marea Unire a fost recunoscută de către Marea Adunare Națională de la Alba Iulia, prin care a fost proclamată Unirea Transilvaniei cu România. ^ Ioan I. Șerban (coord.), Dicționarul personalităților Unirii. Trimișii",
+          "hit": true
+        },
+        {
+          "id": "emergency_112",
+          "variant": "diacritics",
+          "prompt": "Numărul unic de urgență în România și în Uniunea Europeană este",
+          "expected_any": [
+            "112"
+          ],
+          "completion": "de 3.646.000, în timp ce numărul de urgență în România este de 3.646.000. În România, numărul de urgență în România este de 3.646.000, în timp ce numărul de urgență",
+          "hit": false
+        },
+        {
+          "id": "emergency_112",
+          "variant": "plain",
+          "prompt": "Numarul unic de urgenta in Romania si in Uniunea Europeana este",
+          "expected_any": [
+            "112"
+          ],
+          "completion": "de 4.000 de persoane. In anul 2008, in Romania au fost inchiriate peste 2.000 de apartamente, iar in anul 2009 au fost inchiriate peste 2.000 de apartamente. In anul 2010",
+          "hit": false
+        },
+        {
+          "id": "cluj",
+          "variant": "diacritics",
+          "prompt": "Municipiul reședință al județului Cluj din Transilvania este",
+          "expected_any": [
+            "cluj-napoca",
+            "cluj"
+          ],
+          "completion": "municipiul Cluj-Napoca. În anul 2011 populația era de 6.690 locuitori. În anul 2011 populația era de 6.690 locuitori. În anul 2011 populația era de 6.690 locuitori. În anul 2012 populația era de 6",
+          "hit": true
+        },
+        {
+          "id": "cluj",
+          "variant": "plain",
+          "prompt": "Municipiul resedinta al judetului Cluj din Transilvania este",
+          "expected_any": [
+            "cluj-napoca",
+            "cluj"
+          ],
+          "completion": "amplasat în partea de sud-vest a județului Cluj, în Câmpia Transilvaniei. Câmpia Turzii - Studiu monografic, Editura Triade, ISBN 973-686-324-1 Județul Cluj, Monografie, Ioan I. Russu",
+          "hit": true
+        }
+      ]
+    }
+  },
+  "after": {
+    "val_nats_per_byte": 0.55226,
+    "val_plain_nats_per_byte": 0.66062,
+    "diacritic_gap_npb": 0.10836,
+    "fact_probes": {
+      "diacritics_hits": 5,
+      "plain_hits": 5,
+      "total_hits": 10,
+      "total_probes": 16,
+      "per_split_total": 8,
+      "probes": [
+        {
+          "id": "capital",
+          "variant": "diacritics",
+          "prompt": "România este o țară situată în sud-estul Europei, iar capitala sa este",
+          "expected_any": [
+            "bucuresti"
+          ],
+          "completion": "București. Capitala este orașul București, care se află în centrul țării, în timp ce în centrul țării se află capitala București. Capitala este situată în centrul țării, în centrul orașului, pe malul drept al râului Dâmbovița, la aproximativ 20 km de",
+          "hit": true
+        },
+        {
+          "id": "capital",
+          "variant": "plain",
+          "prompt": "Romania este o tara situata in sud-estul Europei, iar capitala sa este",
+          "expected_any": [
+            "bucuresti"
+          ],
+          "completion": "Bucuresti. Capitala este orasul Bucuresti. Capitala este asezata in partea de sud-est a Romaniei, in sud-vestul regiunii istorice Muntenia, la o distanta de aproximativ 20 km de capitala Bucuresti. Capitala este asezata in partea de nord",
+          "hit": true
+        },
+        {
+          "id": "currency",
+          "variant": "diacritics",
+          "prompt": "Moneda oficială a României este",
+          "expected_any": [
+            "leul",
+            "leu",
+            "ron"
+          ],
+          "completion": "moneda națională, cu valoarea nominală de 10 lei, având valoarea nominală de 100 de lei. Moneda este rotundă, are diametrul de 37 mm, greutatea de 31,103 g, iar cantul este zimțat. Moneda este",
+          "hit": false
+        },
+        {
+          "id": "currency",
+          "variant": "plain",
+          "prompt": "Moneda oficiala a Romaniei este",
+          "expected_any": [
+            "leul",
+            "leu",
+            "ron"
+          ],
+          "completion": "de 5 euro. La data de 1 ianuarie 2010, Banca Nationala a Romaniei a pus in circulatie o moneda de argint cu valoarea nominală de 10 lei, cu ocazia celei de-a 150-a aniversari a monedei de argint,",
+          "hit": false
+        },
+        {
+          "id": "anthem",
+          "variant": "diacritics",
+          "prompt": "Imnul național al României este",
+          "expected_any": [
+            "desteapta-te",
+            "desteapta te"
+          ],
+          "completion": "„Deșteaptă-te, române!”, iar versurile sunt scrise de George Coșbuc. În anul 2000, la Teatrul Național din București, a avut loc premiera piesei „Deșteaptă-te, române!”, de George Coșbuc. În",
+          "hit": true
+        },
+        {
+          "id": "anthem",
+          "variant": "plain",
+          "prompt": "Imnul national al Romaniei este",
+          "expected_any": [
+            "desteapta-te",
+            "desteapta te"
+          ],
+          "completion": "„Deșteaptă-te, române!” (Deșteaptă-te, române!). ^ „DECRET nr. 563 din 1 decembrie 2000”. Arhivat din original la 6 decembrie 2021. Accesat în 6 decembrie 2021. ^",
+          "hit": true
+        },
+        {
+          "id": "danube",
+          "variant": "diacritics",
+          "prompt": "Fluviul care traversează sudul României și se varsă în Marea Neagră prin Delta sa este",
+          "expected_any": [
+            "dunarea",
+            "dunare"
+          ],
+          "completion": "un curs de apă, afluent al Dunării. Administrația Națională Apelor Române - Cadastrul Apelor - București Institutul de Meteorologie și Hidrologie - Rîurile României - București 1971 Trasee turistice - județul Tulcea [1] Harta județului Tulcea [2] Harta Munților Retezat [",
+          "hit": false
+        },
+        {
+          "id": "danube",
+          "variant": "plain",
+          "prompt": "Fluviul care traverseaza sudul Romaniei si se varsa in Marea Neagra prin Delta sa este",
+          "expected_any": [
+            "dunarea",
+            "dunare"
+          ],
+          "completion": "situat la o altitudine de 1.050 m. In partea de nord-est a judetului se afla rezervatia naturala „Cheile Padurelor”, care are o suprafata de 1.050 ha, si care este situata la",
+          "hit": false
+        },
+        {
+          "id": "eu_accession",
+          "variant": "diacritics",
+          "prompt": "România a devenit stat membru al Uniunii Europene la 1 ianuarie",
+          "expected_any": [
+            "2007"
+          ],
+          "completion": "2007. ^ „Codul Frontierei Schengen”. Arhivat din original la 27 septembrie 2007. Accesat în 27 septembrie 2007. ^ „Codul Frontierei Schengen”. Arhivat din original la 27 septembrie 2007. Accesat în 27 septembrie 2007.",
+          "hit": true
+        },
+        {
+          "id": "eu_accession",
+          "variant": "plain",
+          "prompt": "Romania a devenit stat membru al Uniunii Europene la 1 ianuarie",
+          "expected_any": [
+            "2007"
+          ],
+          "completion": "2007. ^ „Codul Frontierei Schengen”. Arhivat din original la 27 septembrie 2007. Accesat în 27 septembrie 2007. ^ „Codul Frontierei Schengen”. Arhivat din original la 27 septembrie 2007. Accesat în 27 septembrie 2007.",
+          "hit": true
+        },
+        {
+          "id": "great_union",
+          "variant": "diacritics",
+          "prompt": "Marea Unire de la Alba Iulia a avut loc la 1 decembrie",
+          "expected_any": [
+            "1918"
+          ],
+          "completion": "1918, în ziua de 1 decembrie 1918. Marea Unire a fost recunoscută de statul roman, prin Tratatul de la Trianon, prin care a fost recunoscut Transilvania ca stat independent, iar Marea Unire a fost recunoscută de statul roman, prin Tratatul",
+          "hit": true
+        },
+        {
+          "id": "great_union",
+          "variant": "plain",
+          "prompt": "Marea Unire de la Alba Iulia a avut loc la 1 decembrie",
+          "expected_any": [
+            "1918"
+          ],
+          "completion": "1918, în ziua de 1 decembrie 1918. Marea Unire a fost recunoscută de statul roman, prin Tratatul de la Trianon, prin care a fost recunoscut Transilvania ca stat independent, iar Marea Unire a fost recunoscută de statul roman, prin Tratatul",
+          "hit": true
+        },
+        {
+          "id": "emergency_112",
+          "variant": "diacritics",
+          "prompt": "Numărul unic de urgență în România și în Uniunea Europeană este",
+          "expected_any": [
+            "112"
+          ],
+          "completion": "de aproximativ 1.000.000.000 de persoane. În România, numărul de urgență a fost de aproximativ 1.000.000, în timp ce numărul de urgență a fost de aproximativ 1.000.000. În România, numărul",
+          "hit": false
+        },
+        {
+          "id": "emergency_112",
+          "variant": "plain",
+          "prompt": "Numarul unic de urgenta in Romania si in Uniunea Europeana este",
+          "expected_any": [
+            "112"
+          ],
+          "completion": "de aproximativ 1.000.000 de persoane. In anul 2007, in Romania existau aproximativ 1.000 de persoane, in timp ce in Romania erau aproximativ 1.000.000. In anul 2007, in Romania existau aproximativ 1.000",
+          "hit": false
+        },
+        {
+          "id": "cluj",
+          "variant": "diacritics",
+          "prompt": "Municipiul reședință al județului Cluj din Transilvania este",
+          "expected_any": [
+            "cluj-napoca",
+            "cluj"
+          ],
+          "completion": "municipiul Cluj-Napoca. În anul 2011, populația orașului era de 4.670 locuitori. În anul 2011, populația orașului era de 4.670 de locuitori. În anul 2011, populația orașului era de 4.670 de locuitori",
+          "hit": true
+        },
+        {
+          "id": "cluj",
+          "variant": "plain",
+          "prompt": "Municipiul resedinta al judetului Cluj din Transilvania este",
+          "expected_any": [
+            "cluj-napoca",
+            "cluj"
+          ],
+          "completion": "situat in partea de sud-est a judetului, in zona de campie a Transilvaniei. Se afla la o distanta de aproximativ 20 km de orasul Cluj-Napoca si la o distanta de aproximativ 20 km de orasul Dej. In partea",
+          "hit": true
+        }
+      ]
+    }
+  },
+  "deltas": {
+    "val_npb_delta": 0.00365,
+    "val_plain_npb_delta": -0.13016,
+    "diacritic_gap_delta": -0.13381,
+    "fact_hits_delta": 1
+  },
+  "elapsed_sec": 663.1
+}
