@@ -543,6 +543,8 @@ def train_arch_arm(
     seed: int = 42,
     eval_seed: int = 10042,
     compile_model: bool = True,
+    optimizer_name: str = "adamw",
+    muon_lr: float = 0.02,
 ) -> dict[str, Any]:
     import numpy as np
     import torch
@@ -570,14 +572,24 @@ def train_arch_arm(
     )
 
     model = torch.compile(base_model) if compile_model else base_model
-    decay_params = [p for n, p in base_model.named_parameters() if p.dim() >= 2]
-    nodecay_params = [p for n, p in base_model.named_parameters() if p.dim() < 2]
-    opt = torch.optim.AdamW(
-        [{"params": decay_params, "weight_decay": weight_decay}, {"params": nodecay_params, "weight_decay": 0.0}],
-        lr=lr,
-        betas=(0.9, 0.95),
-        fused=True,
-    )
+    if optimizer_name == "muon":
+        import sys as _sys
+
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from muon_optimizer import build_muon_adamw_optimizer  # noqa: E402
+
+        opt: Any = build_muon_adamw_optimizer(
+            base_model, muon_lr=muon_lr, adamw_lr=lr, weight_decay=weight_decay
+        )
+    else:
+        decay_params = [p for n, p in base_model.named_parameters() if p.dim() >= 2]
+        nodecay_params = [p for n, p in base_model.named_parameters() if p.dim() < 2]
+        opt = torch.optim.AdamW(
+            [{"params": decay_params, "weight_decay": weight_decay}, {"params": nodecay_params, "weight_decay": 0.0}],
+            lr=lr,
+            betas=(0.9, 0.95),
+            fused=True,
+        )
 
     def _sample(arr: np.memmap, rng: np.random.Generator) -> tuple[torch.Tensor, torch.Tensor]:
         starts = rng.integers(0, len(arr) - cfg.seq_len - 1, size=batch_size)
@@ -611,9 +623,13 @@ def train_arch_arm(
 
     model.train()
     for step in range(1, steps + 1):
-        cur_lr = lr * (step / warmup) if step <= warmup else lr
-        for pg in opt.param_groups:
-            pg["lr"] = cur_lr
+        lr_scale = (step / warmup) if step <= warmup else 1.0
+        if hasattr(opt, "set_lr_scale"):
+            opt.set_lr_scale(lr_scale)
+        else:
+            cur_lr = lr * lr_scale
+            for pg in opt.param_groups:
+                pg["lr"] = cur_lr
         opt.zero_grad(set_to_none=True)
         loss_accum = 0.0
         for _ in range(grad_accum):
@@ -668,6 +684,8 @@ def train_arch_arm(
         "steps": steps,
         "tokens_seen": steps * tokens_per_step,
         "schedule": "constant",
+        "optimizer": optimizer_name,
+        "muon_lr": muon_lr if optimizer_name == "muon" else None,
         "lr": lr,
         "weight_decay": weight_decay,
         "seed": seed,
@@ -1136,6 +1154,8 @@ def main() -> None:
     p.add_argument("--out-dir", type=Path, default=Path("results/arch_proxy_pax64k"))
     p.add_argument("--steps", type=int, default=3600)
     p.add_argument("--lr", type=float, default=6e-4)
+    p.add_argument("--optimizer", choices=("adamw", "muon"), default="adamw")
+    p.add_argument("--muon-lr", type=float, default=0.02)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--eval-seed", type=int, default=10042)
     p.add_argument("--compile", action="store_true")
@@ -1174,6 +1194,8 @@ def main() -> None:
             seed=args.seed,
             eval_seed=args.eval_seed,
             compile_model=args.compile,
+            optimizer_name=args.optimizer,
+            muon_lr=args.muon_lr,
         )
         print(f"TRAIN_SINGLE_DONE: {args.arch} s={args.seed} -> {outp}")
         return
