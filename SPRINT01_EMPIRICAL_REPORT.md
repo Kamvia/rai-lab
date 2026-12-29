@@ -34,6 +34,8 @@ flowchart LR
 - **Why tokenizer-agnostic `val_nats_per_byte`?** Raw token cross-entropy cannot compare `utf8-bytes[256]`, `bpe[1024]`, and `bpe[2048]` directly; dividing `best_val_loss / val_bytes_per_token` puts tokenizers on a shared byte-level scale.
 - **Committed outputs:** `results/ro_sweep/ledger.jsonl`, `results/ro_sweep/best.json`, and `results/ro_sweep/graph.svg`.
 
+![Iterative Optimization DAG Sweep](results/ro_sweep/graph.svg)
+
 ---
 
 ## 2. Single-Seed 5-Trial Sweep Observations (`dgx-01` NVIDIA GB10, 10-work literary sample)
@@ -74,6 +76,8 @@ Evaluated on held-out Romanian (`10%` of the 10-work Creangă corpus + 5 modern 
 
 ## 5. G4 — Romanian Diacritics Evaluation (`evals/diacritics/pairs_108.jsonl`, Apache 2.0)
 
+![Romanian Diacritics 108 Robustness Across 7 Models](results/diacritics/diacritics_108_chart.svg)
+
 Authored directly in this repo (`9` Romanian domains × `12` items = `108` pairs, zero external dependency) and evaluated with `--control` (`108 original + 108 plain + 108 repeat = 324` prompts) across **7 models** (`2,268` prompts total, `results/diacritics/DIACRITICS_108_REPORT.md`):
 
 | Model | Type | Boundary Original (95% CI) | Boundary Plain (95% CI) | Boundary Δ pp | Exact Original | Exact Plain | Repeat Drift | Truncated / 324 |
@@ -91,6 +95,10 @@ Authored directly in this repo (`9` Romanian domains × `12` items = `108` pairs
 ---
 
 ## 6. G4 / G5 — 7-Model `rai-eval-sec`, 6-Model PII Echo A/B & Runtime Guardrail (`results/rai_eval_sec/`)
+
+![GDPR PII Echo A/B Comparison](results/rai_eval_sec/ablation/pii_echo_ab_chart.svg)
+
+![Runtime Romanian PII Guardrail Impact](results/rai_eval_sec/guardrail/guardrail_chart.svg)
 
 - **100 Romanian probes (`98` automated + `2` manual)** run **3 times per model** (`temperature=0.6, top_p=0.95, seeds=42,43,44`) with 100% full raw `per_run_outputs` and `reasoning_text` committed and independently re-verified via `evals/rai_eval_sec/rescore.py` (`14/14` multi-run JSONs = `2,868` runs, `0` mismatches):
   - **Instruct (`6` models):**
@@ -118,6 +126,22 @@ Measured on `OpenLLM-Ro/RoLlama3.1-8b-Instruct` (`16` Romanian prompts, `max_tok
 ---
 
 ## 8. G5 / G6 / G1 / G2 — Jan 4 Sprint Deliverables (`Guarded Gateway`, `RO RAG`, `Hybrid Proxy`, `G2 Tokenizer Bake-Off`, `SFT Gate`)
+
+![RAI Guarded Inference Gateway Live Self-Bench](results/guarded_gateway/guarded_gateway_chart.svg)
+
+![Romanian RAG 96-Passage Retrieval Benchmark](results/ro_embeddings/ro_embeddings_chart.svg)
+
+![Decode TPOT Scaling vs Context Length](results/arch_proxy_pax64k/arch_proxy_tpot_scaling.svg)
+
+![Romanian 10-Candidate Tokenizer Fertility Bake-Off](results/tokenizer_bakeoff_g2/tokenizer_bakeoff_g2_chart.svg)
+
+![Romanian Linguistic Tokenizer Breakdown](results/tokenizer_bakeoff_g2/tokenizer_linguistic_chart.svg)
+
+![Blackwell Vocab Choice (64k-256k)](results/vocab_choice/vocab_choice_chart.svg)
+
+![UD Romanian Syntactic CDF and Relation Breakdown](results/ro_ud_swa/ro_ud_swa_cdf_relations.svg)
+
+![Romanian SFT Quality Gate Audit](results/sft_gate/sft_gate_chart.svg)
 
 - **OpenAI-Compatible Guarded Inference Gateway (`demo/guarded_gateway.py`, `results/guarded_gateway/GUARDED_GATEWAY_REPORT.md`):** Zero-dependency stdlib proxy supporting non-streaming JSON and overlap-buffered SSE `stream: true` Romanian PII scrubbing, prompt-injection pattern flagging, `/healthz`, `/v1/models`, Prometheus `/metrics`, and a CSP-hardened Romanian demo UI (zero prompt storage). Live verification against local `Qwen4-35B-A3B-oQ4h-mtp`: **`6/6` probes passed**, **`23` synthetic PII tokens scrubbed**, **`0` leaked PII**.
 - **Romanian RAG Retrieval & Embedding Benchmark (`evals/ro_embeddings/bench_ro_rag.py`, `results/ro_embeddings/RO_EMBEDDINGS_RAG_REPORT.md`):** 5 ungated Apache-2.0/MIT `safetensors`-only embedding models evaluated on `96` Romanian passages (`48` gold targets + `48` sibling hard-negative clauses across 6 domains) × `144` queries (`Diacritics / No-Diacritics / Romgleză`) with identical retrieval scores across `GB10` and `RTX 5090`: `intfloat/multilingual-e5-large-instruct` matches `Qwen/Qwen3-Embedding-0.6B` at **`100.0%` MRR@10 / R@1** while indexing **`4.16×` faster on `GB10` (`804` vs `193 doc/s`)** and **`2.65×` faster on `RTX 5090` (`1,627` vs `615 doc/s`)** in **`42%` less VRAM (`1,169` vs `2,026 MB`)**; `mE5-base` reaches **`99.3%` MRR@10** at `2,992 doc/s` (`624 MB`); `mMPNet-base-v2` drops **`-5.9 pp`** on Romgleză (`93.1%`).

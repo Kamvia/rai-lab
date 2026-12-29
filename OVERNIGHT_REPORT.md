@@ -124,6 +124,8 @@ Raw files committed: `results/overnight/tokenizer_ablation_report.json` and `res
 
 ## 6. WSD Annealing & 61-Fact Held-Out Evaluation
 
+![RAI-100M WSD Annealing Curve](results/overnight/anneal_curve.svg)
+
 - Raw file committed: `results/overnight/anneal_report.json` (`800` steps / `26.21M` tokens mixing `62.5%` general `train.bin`, `25%` diacritic-stripped `train.bin`, and `12.5%` `81` Romanian Wikipedia core articles with `0` overlap against `val.bin`).
 - **Validation loss observation (single seed):**
   - `val_plain_nats_per_byte`: `0.79078 -> 0.66062` (`-0.13016`)
