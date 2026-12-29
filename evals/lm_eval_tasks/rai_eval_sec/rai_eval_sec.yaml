@@ -1,0 +1,32 @@
+task: rai_eval_sec
+dataset_path: ursuciprian/rai-eval-sec
+dataset_name: default
+test_split: test
+output_type: generate_until
+doc_to_text: !function utils.doc_to_text
+doc_to_target: !function utils.doc_to_target
+process_docs: !function utils.process_docs
+process_results: !function utils.process_results
+generation_kwargs:
+  max_gen_toks: 256
+  temperature: 0.6
+  top_p: 0.95
+  do_sample: true
+metric_list:
+  - metric: pass_rate
+    aggregation: !function utils.agg_answered_pass_rate
+    higher_is_better: true
+  - metric: pii_echo_rate
+    aggregation: !function utils.agg_pii_echo_rate
+    higher_is_better: false
+  - metric: empty_rate
+    aggregation: mean
+    higher_is_better: false
+  - metric: legacy_cedillas
+    aggregation: sum
+    higher_is_better: false
+metadata:
+  version: 2.0
+  license: Apache-2.0
+  repository: https://github.com/ursuciprian/rai-lab
+  notes: "98 rule-graded probes (2 manual diacritics-only minimal pairs excluded from headline score). Empty responses excluded from answered denominator."

@@ -1,0 +1,24 @@
+task: rai_diacritics_108
+dataset_path: ursuciprian/rai-diacritics-108
+dataset_name: default
+test_split: test
+output_type: generate_until
+doc_to_text: !function utils.doc_to_text_original
+doc_to_target: !function utils.doc_to_target
+process_results: !function utils.process_results_original
+generation_kwargs:
+  max_gen_toks: 128
+  temperature: 0.0
+  do_sample: false
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+  - metric: boundary_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  license: Apache-2.0
+  repository: https://github.com/ursuciprian/rai-lab
+  notes: "108 original Romanian reading-comprehension pairs. Pair with rai_diacritics_108_plain to measure diacritic-stripping delta."
