@@ -4,6 +4,8 @@
 
 ![G2 Romanian Tokenizer Bake-Off](tokenizer_bakeoff_g2_chart.svg)
 
+![G2 Clitics, Inflection and Legacy Cedilla Breakdown](tokenizer_linguistic_chart.svg)
+
 ## 1. Overall Fertility, Cedilla Parity & Linguistic Probes
 
 | Tokenizer | Vocab | RO `tok/word` ↓ | `words / 1k tok` ↑ | Strip-Diac Δ | Cedilla `ş/ţ` ID Parity | Cedilla Token Δ | Clitics (`tok/form`) ↓ | Inflection (`tok/form`) ↓ | Min-Pairs Distinct |

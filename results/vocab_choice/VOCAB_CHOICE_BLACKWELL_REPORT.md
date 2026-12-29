@@ -2,6 +2,10 @@
 
 > **Objective:** Complement pretraining `val_bpb` vocabulary selection (`pax-k/rai` ADR 0002 & ADR 0005) with real NVIDIA Blackwell hardware measurements of **effective Romanian words/sec (`tok/s ÷ fertility`)**, **`lm_head` latency share**, and **embedding VRAM overhead** across `150M`, `500M`, and `1B` dense decoder models using Pax's frozen Apache-2.0 tokenizers (`rai-llm/rai-tokenizer-demo`) plus EU multilingual reference `BSC-LT/salamandra-2b` (`256k`, 35 EU languages + code).
 
+![Blackwell Vocabulary Choice — 1B Batched Decode](vocab_choice_chart.svg)
+
+![Blackwell Vocabulary Tax — 1B Training Speed and lm_head Share](vocab_train_lmhead_chart.svg)
+
 ## 1. Romanian Fertility & Diacritic Hygiene (Multi-Domain RO Benchmark Corpus)
 
 | Tokenizer | Vocab | RO `tok/word` | RO `bytes/tok` | RO `words / 1000 tok` | Strip-Diacritics Inflation | Legacy Cedilla Normalization (`ş→ș`) |

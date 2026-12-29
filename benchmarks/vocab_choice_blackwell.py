@@ -455,12 +455,56 @@ def render_vocab_svg(reports: list[dict[str, Any]]) -> str:
             f'<rect x="{pl}" y="{y}" width="{bw:.1f}" height="22" rx="4" fill="{col}"/>'
             f'<text x="{pl + bw + 8:.1f}" y="{y + 15}" font-size="11" font-weight="600" fill="#18181b">{note}</text>'
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="font-family:system-ui,sans-serif">
-  <rect x="0" y="0" width="{w}" height="{h}" fill="#faf9f6"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
   <text x="20" y="28" font-size="14.5" font-weight="700" fill="#18181b">ADR 0002 Vocabulary Choice on Blackwell: Effective Romanian Decode Speed at 1B (c=16, bf16)</text>
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - pb}" stroke="#d4d4d8"/>
   {"".join(bars)}
-  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Effective Romanian words/sec = tok/s ÷ fertility · Pax frozen Apache-2.0 tokenizers (rai-llm/rai-tokenizer-demo)</text>
+  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Effective Romanian words/sec = tok/s ÷ fertility · Pax frozen Apache-2.0 tokenizers + Salamandra-256k</text>
+</svg>
+"""
+
+
+def render_vocab_train_lmhead_svg(reports: list[dict[str, Any]]) -> str:
+    """Compare effective Romanian training words/sec and c=1 lm_head latency share at 1B across GPUs."""
+    w = 920
+    colors = {
+        "bpe-64k-ro70": "#1d4ed8",
+        "neurograf-80k": "#059669",
+        "bpe-96k-ro70": "#0891b2",
+        "bpe-128k-ro70": "#7c3aed",
+        "salamandra-256k": "#dc2626",
+    }
+    rows_plot: list[tuple[str, float, float, str]] = []
+    for rep in reports:
+        sg = "RTX 5090" if "5090" in rep["gpu"] else ("GB10" if "GB10" in rep["gpu"] else rep["gpu"])
+        for row in rep["matrix"]:
+            if row["shape"] == "1B" and row["train"].get("status") == "ok":
+                rows_plot.append(
+                    (
+                        f"[{sg}] 1B · {row['tokenizer']}",
+                        float(row["train"]["train_words_per_sec"]),
+                        float(row["decode"]["c1"]["lm_head_share_pct"]),
+                        colors.get(row["tokenizer"], "#1d4ed8"),
+                    )
+                )
+    row_h = 34
+    h = 92 + max(1, len(rows_plot)) * row_h
+    max_w = max((v for _, v, _, _ in rows_plot), default=1.0)
+    elems: list[str] = []
+    for i, (lbl, tw, hd, col) in enumerate(rows_plot):
+        y = 56 + i * row_h
+        bw = max(8.0, (tw / max_w) * 340.0)
+        elems.append(
+            f'<text x="245" y="{y + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">{lbl}</text>'
+            f'<rect x="255" y="{y + 2}" width="{bw:.1f}" height="20" rx="3" fill="{col}"/>'
+            f'<text x="{263 + bw:.1f}" y="{y + 16}" font-size="10.5" font-weight="600" fill="#18181b">{tw:,.0f} train RO w/s · c=1 lm_head {hd:.1f}%</text>'
+        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#18181b">Vocabulary Tax on Blackwell (1B Dense): Effective RO Training words/sec &amp; c=1 lm_head Share</text>
+  <line x1="255" y1="46" x2="255" y2="{h - 28}" stroke="#d4d4d8"/>
+  {"".join(elems)}
 </svg>
 """
 
@@ -470,6 +514,10 @@ def build_vocab_markdown(reports: list[dict[str, Any]]) -> str:
         "# ADR 0002 Complement — Vocabulary Choice (`64k` vs `80k` vs `96k` vs `128k` vs `Salamandra-256k`) on Blackwell GPUs",
         "",
         "> **Objective:** Complement pretraining `val_bpb` vocabulary selection (`pax-k/rai` ADR 0002 & ADR 0005) with real NVIDIA Blackwell hardware measurements of **effective Romanian words/sec (`tok/s ÷ fertility`)**, **`lm_head` latency share**, and **embedding VRAM overhead** across `150M`, `500M`, and `1B` dense decoder models using Pax's frozen Apache-2.0 tokenizers (`rai-llm/rai-tokenizer-demo`) plus EU multilingual reference `BSC-LT/salamandra-2b` (`256k`, 35 EU languages + code).",
+        "",
+        "![Blackwell Vocabulary Choice — 1B Batched Decode](vocab_choice_chart.svg)",
+        "",
+        "![Blackwell Vocabulary Tax — 1B Training Speed and lm_head Share](vocab_train_lmhead_chart.svg)",
         "",
         "## 1. Romanian Fertility & Diacritic Hygiene (Multi-Domain RO Benchmark Corpus)",
         "",
@@ -519,6 +567,7 @@ def aggregate_reports(out_dir: Path) -> None:
     reports = [json.loads(p.read_text(encoding="utf-8")) for p in files]
     (out_dir / "VOCAB_CHOICE_BLACKWELL_REPORT.md").write_text(build_vocab_markdown(reports), encoding="utf-8")
     (out_dir / "vocab_choice_chart.svg").write_text(render_vocab_svg(reports), encoding="utf-8")
+    (out_dir / "vocab_train_lmhead_chart.svg").write_text(render_vocab_train_lmhead_svg(reports), encoding="utf-8")
     print(f"AGGREGATED_VOCAB_CHOICE ({len(reports)} GPUs) -> {out_dir / 'VOCAB_CHOICE_BLACKWELL_REPORT.md'}")
 
 

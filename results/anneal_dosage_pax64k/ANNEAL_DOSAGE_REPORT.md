@@ -2,6 +2,9 @@
 
 > **Protocol:** All four cooldown arms start from the **exact same WSD stable-phase checkpoint** (`124.7M` params, `12L/768d/12Q/4KV` GQA + QK-Norm + SwiGLU + tied `64,000` embeddings using Pax's Apache-2.0 `bpe-64k-ro70`, trained `118.0M` tokens on `rowiki-20251229`). Each arm runs `1,000` cooldown steps (`32.8M` tokens, linear LR decay `6e-4 → 1e-5`, fixed `20%` diacritic-stripped general RO, fixed `eval_seed=10042`), varying **only** Romanian Core Identity Pack dosage (`0%`, `5%`, `15%`, `30%`).
 
+
+![WSD Cooldown Dosage Ablation](anneal_dosage_chart.svg)
+
 ## Cross-Dosage Results (`Before` = Shared WSD Stable Base → `After` = Post-Cooldown)
 
 | Identity Dosage (`Gen/Plain/Id`) | `val_bpb` (RO) `Before → After` (Δ) | `val_plain_bpb` `Before → After` (Δ) | Core Identity Recall (`16` probes) | Strictly Disjoint Held-Out Facts | GPU / Runtime |

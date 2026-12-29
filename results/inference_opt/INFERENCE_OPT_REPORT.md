@@ -1,5 +1,8 @@
 # Issue #9 — Two-Tier Blackwell Inference & Serving Optimization Report
 
+
+![Blackwell Serving Optimization](inference_opt_chart.svg)
+
 - **Workload:** 16 Romanian prompts (`max_tokens=128`, greedy `temperature=0.0`) + 16 shared-prefix institutional prompts (~550-tok prefix), `trust_remote_code=False`, `safetensors`-only
 - **Model:** `OpenLLM-Ro/RoLlama3.1-8b-Instruct` (`8.0B` params, `bf16` & native Blackwell `FP8`)
 - **Cost reference:** Self-hosted / AIRI lab `€0.35/GPU-h` · Cloud on-demand `€2.50/GPU-h`

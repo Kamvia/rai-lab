@@ -1,5 +1,8 @@
 # RAI Guarded Inference Gateway — Live Verification Report
 
+
+![RAI Guarded Inference Gateway Live Self-Bench](guarded_gateway_chart.svg)
+
 - **Gateway module:** `demo/guarded_gateway.py` (zero-dependency Python stdlib OpenAI proxy)
 - **Live upstream verified:** `http://127.0.0.1:8080/v1` · model `Qwen4-35B-A3B-oQ4h-mtp` (`1` model(s) discovered via `/v1/models`)
 - **Health & UI checks:** `/healthz` `ok` (`prompt_storage=false`) · `GET /` `HTTP 200` (`CSP=True`, `7258` bytes)

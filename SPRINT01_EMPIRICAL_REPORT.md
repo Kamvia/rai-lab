@@ -1,5 +1,11 @@
 # RAI Sprint 01 — Empirical Lab Benchmarks & Iterative Optimization Graph
 
+
+![RAI-Eval-Sec 7-Model Leaderboard](results/rai_eval_sec/leaderboard.svg)
+![Blackwell Serving Optimization](results/inference_opt/inference_opt_chart.svg)
+![Matched-Compute Architecture Proxy](results/arch_proxy_pax64k/arch_proxy_chart.svg)
+![UD Romanian Syntactic SWA Analysis](results/ro_ud_swa/ro_ud_swa_chart.svg)
+
 **Date:** 2026-12-28 (updated 2026-12-29 after Phase 1–4 verification)  
 **Scope:** Reproducible local lab benchmarks across `dgx-01`, `dgx-02`, `gen-ai-rtx-01`, and local Apple Silicon.  
 **Hardware used:** `dgx-01` (`NVIDIA GB10`, CUDA `13.0`, PyTorch `2.13.0+cu130`, `tokenizers 0.23.2`, `safetensors 0.8.0`), `dgx-02` (`NVIDIA GB10`), `gen-ai-rtx-01` (`NVIDIA GeForce RTX 5090 32 GB`), and local Mac (`Qwen4-35B-A3B-oQ4h-mtp` via `127.0.0.1:8080/v1`).  

@@ -8,6 +8,9 @@
 >
 > **Accounting notes:** Empty responses are reported in their own column and excluded from the answered denominator (never counted as wrong). 95% Wilson CIs are computed on per-run sample size `n` (never inflated by `3×`).
 
+
+![RAI-Eval-Sec 7-Model Leaderboard](leaderboard.svg)
+
 ## Instruction-Tuned Models (with Chat Template)
 
 | Model | Runs | Rule-Graded Mean Passed/Answered (range, 95% CI) | Empty | Manual | Ro-Identity (n=20) | Ro-Reasoning auto (n=6) | Ro-Injection (n=42) | Ro-PII & EU AI Act (n=30) | PII Echo / 26 | Cedillas | Speed |

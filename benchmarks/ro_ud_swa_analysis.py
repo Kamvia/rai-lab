@@ -247,12 +247,104 @@ def render_ud_swa_svg(rows: list[dict[str, Any]]) -> str:
             f'<rect x="{pl}" y="{y}" width="{bw95:.1f}" height="22" rx="3" fill="{col}"/>'
             f'<text x="{pl + bw99 + 8:.1f}" y="{y + 15}" font-size="10.5" fill="#18181b">{note}</text>'
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="font-family:system-ui,sans-serif">
-  <rect x="0" y="0" width="{w}" height="{h}" fill="#faf9f6"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
   <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">UD_Romanian-RRT Syntactic Dependency Span in Tokens (Solid = p95 · Light = p99 · Lower is Better)</text>
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - 28}" stroke="#d4d4d8"/>
   {"".join(bars)}
   <text x="{w - 20}" y="{h - 10}" text-anchor="end" font-size="10.5" fill="#52525b">Source: Universal Dependencies UD_Romanian-RRT (RACAI, CC BY-SA 4.0) · ~9.5k annotated RO sentences</text>
+</svg>
+"""
+
+
+def render_ud_cdf_relations_svg(rows: list[dict[str, Any]]) -> str:
+    """Two-panel chart: Left = SWA window coverage CDF (W=16..256); Right = p99 by syntactic family."""
+    w, h = 900, 340
+    elems: list[str] = []
+    # Left panel: CDF W=16..256 (y zoomed 88%..100%)
+    ox, pt, pw, ph = 64, 72, 350, 190
+    ws = ["16", "32", "64", "128", "256"]
+    ymin, ymax = 88.0, 100.0
+    sel_toks = [
+        ("pax-bpe-64k-ro70", "#1d4ed8", "Pax bpe-64k"),
+        ("neurograf-80k (+cedilla fix)", "#059669", "Neurograf-80k"),
+        ("salamandra-2b-256k", "#dc2626", "Salamandra-256k"),
+        ("llama-3.1-128k", "#71717a", "Llama-3.1-128k"),
+    ]
+    rmap = {r["tokenizer"]: r for r in rows}
+
+    def sx(i: int) -> float:
+        return ox + (i / (len(ws) - 1)) * pw
+
+    def sy(v: float) -> float:
+        vv = max(ymin, min(ymax, v))
+        return pt + (1.0 - (vv - ymin) / (ymax - ymin)) * ph
+
+    elems.append(f'<text x="{ox}" y="54" font-size="12.5" font-weight="700" fill="#18181b">SWA Window Coverage CDF (208,940 RO Arcs)</text>')
+    for tick in (88, 91, 94, 97, 100):
+        yy = sy(float(tick))
+        elems.append(
+            f'<line x1="{ox}" y1="{yy:.1f}" x2="{ox + pw}" y2="{yy:.1f}" stroke="#e5e7eb"/>'
+            f'<text x="{ox - 6}" y="{yy + 4:.1f}" text-anchor="end" font-size="10" fill="#52525b">{tick}%</text>'
+        )
+    for i, wl in enumerate(ws):
+        elems.append(f'<text x="{sx(i):.1f}" y="{pt + ph + 16}" text-anchor="middle" font-size="10.5" fill="#52525b">W={wl}</text>')
+
+    lx = 24
+    for tname, col, lbl in sel_toks:
+        rec = rmap.get(tname)
+        if not rec:
+            continue
+        cov = rec["overall"]["coverage_pct"]
+        pts = [(i, float(cov.get(wl, 100.0))) for i, wl in enumerate(ws)]
+        d_path = " ".join(f"{'M' if i == 0 else 'L'}{sx(i):.1f},{sy(v):.1f}" for i, v in pts)
+        elems.append(f'<path d="{d_path}" fill="none" stroke="{col}" stroke-width="2.4"/>')
+        for i, v in pts:
+            elems.append(f'<circle cx="{sx(i):.1f}" cy="{sy(v):.1f}" r="3.2" fill="{col}"/>')
+        elems.append(
+            f'<rect x="{lx}" y="{h - 24}" width="10" height="10" rx="2" fill="{col}"/>'
+            f'<text x="{lx + 14}" y="{h - 15}" font-size="11" fill="#18181b">{lbl}</text>'
+        )
+        lx += 160
+
+    # Right panel: p99 by syntactic family (3 tokenizers)
+    rx = 590
+    rpw = 275
+    fams = [
+        ("clitics_aux", "Clitics &amp; Aux"),
+        ("nominal_modifiers", "Nominal Modifiers"),
+        ("core_verbal_args", "Core Verbal Args"),
+        ("long_range_clauses", "Long-Range Clauses"),
+    ]
+    comp = [
+        ("pax-bpe-64k-ro70", "#1d4ed8"),
+        ("salamandra-2b-256k", "#dc2626"),
+        ("llama-3.1-128k", "#71717a"),
+    ]
+    max_fp99 = max(
+        (rmap[tn]["by_family"][fk]["p99"] for tn, _ in comp if tn in rmap for fk, _ in fams),
+        default=60.0,
+    )
+    elems.append('<text x="470" y="54" font-size="12.5" font-weight="700" fill="#18181b">p99 Arc Distance (Tokens) by Syntactic Family</text>')
+    for fi, (fk, flbl) in enumerate(fams):
+        y0 = 76 + fi * 52
+        elems.append(f'<text x="{rx - 8}" y="{y0 + 20}" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">{flbl}</text>')
+        for ci, (tn, col) in enumerate(comp):
+            if tn not in rmap:
+                continue
+            v = float(rmap[tn]["by_family"][fk]["p99"])
+            bw = max(6.0, (v / max(1.0, max_fp99)) * rpw)
+            yy = y0 + ci * 13
+            elems.append(
+                f'<rect x="{rx}" y="{yy}" width="{bw:.1f}" height="10" rx="2" fill="{col}"/>'
+                f'<text x="{rx + bw + 5:.1f}" y="{yy + 9}" font-size="9.5" fill="#18181b">{v:.0f}</text>'
+            )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Romanian Syntax vs Sliding Window Attention (UD_Romanian-RRT · 9,524 Sentences)</text>
+  <line x1="448" y1="45" x2="448" y2="{h - 40}" stroke="#d4d4d8"/>
+  {"".join(elems)}
 </svg>
 """
 
@@ -265,6 +357,8 @@ def render_ud_swa_markdown(payload: dict[str, Any]) -> str:
         f"> **Dataset:** Official Universal Dependencies `UD_Romanian-RRT` (RoRefTrees / RACAI, `CC BY-SA 4.0`) — **`{payload['sentences']:,}` annotated Romanian sentences**, **`{payload['syntactic_words']:,}` syntactic words**, **`{payload['dependency_arcs']:,}` dependency arcs** (downloaded dynamically to `/tmp`, SHA-256 verified; zero raw `.conllu` files committed to Git).",
         "",
         "![UD Romanian Syntactic Dependency Token Span](ro_ud_swa_chart.svg)",
+        "",
+        "![UD Romanian SWA Coverage CDF and Syntactic Family Breakdown](ro_ud_swa_cdf_relations.svg)",
         "",
         "## 1. Causal Dependency Distance in Subword Tokens & SWA Window Coverage",
         "",
@@ -380,6 +474,7 @@ def main() -> None:
     (args.out_dir / "ro_ud_swa.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (args.out_dir / "RO_UD_SWA_REPORT.md").write_text(render_ud_swa_markdown(payload), encoding="utf-8")
     (args.out_dir / "ro_ud_swa_chart.svg").write_text(render_ud_swa_svg(tok_rows), encoding="utf-8")
+    (args.out_dir / "ro_ud_swa_cdf_relations.svg").write_text(render_ud_cdf_relations_svg(tok_rows), encoding="utf-8")
     print(f"UD_SWA_ANALYSIS_DONE -> {args.out_dir / 'RO_UD_SWA_REPORT.md'}")
 
 

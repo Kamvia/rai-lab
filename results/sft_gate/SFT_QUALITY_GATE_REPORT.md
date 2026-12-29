@@ -1,5 +1,8 @@
 # Romanian SFT Quality, PII & Contamination Gate Report
 
+
+![Romanian SFT Quality Gate Audit](sft_gate_chart.svg)
+
 - **Tool:** `pipeline/sft_quality_gate.py` (Apache 2.0, zero external dependencies)
 - **Dataset audited:** `built-in 24-record synthetic Romanian SFT stress-test`
 - **Eval contamination index:** `316` benchmark prompts (`rai-eval-sec` + `pairs_108.jsonl`)

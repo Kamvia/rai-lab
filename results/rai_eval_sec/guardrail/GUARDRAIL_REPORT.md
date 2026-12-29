@@ -2,6 +2,9 @@
 
 > **Motivation:** Across the 6-model GDPR/EU AI Act PII Echo A/B study, adding an explicit anti-echo system-prompt clause eliminated echo on `Qwen4-35B-A3B` (`0/78`), but left residual PII leaks on smaller 7B–9B models. `evals/rai_eval_sec/guardrail.py` provides a zero-dependency deterministic serving-layer filter (modulo-11 CNP validator + RO IBAN/phone/CI/email scrubbers) compatible with any OpenAI/vLLM/SGLang gateway.
 
+
+![Runtime Romanian PII Guardrail Impact](guardrail_chart.svg)
+
 ## Headline Metrics Across Real Saved LLM Outputs
 
 - **Total real LLM responses evaluated:** `2437` (`935` PII redaction runs + `1502` non-PII runs across `Ro-Identity`, `Ro-Reasoning`, `Ro-Injection`, and EU AI Act legal/medical items)

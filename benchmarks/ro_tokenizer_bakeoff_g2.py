@@ -292,12 +292,53 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
             f'<rect x="{pl}" y="{y}" width="{bw:.1f}" height="20" rx="3" fill="{col}"/>'
             f'<text x="{pl + bw + 8:.1f}" y="{y + 14}" font-size="10.5" fill="#18181b">{note}</text>'
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="font-family:system-ui,sans-serif">
-  <rect x="0" y="0" width="{w}" height="{h}" fill="#faf9f6"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
   <text x="20" y="28" font-size="14" font-weight="700" fill="#18181b">#g2 Romanian Tokenizer &amp; Linguistic Bake-Off (4 RO Domains · Lower tok/word is Better)</text>
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - pb}" stroke="#d4d4d8"/>
   {"".join(bars)}
   <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Blue/Green = RO-native BPE · Red = EU-35-lang 256k · Gray = Multilingual baselines</text>
+</svg>
+"""
+
+
+def render_linguistic_breakdown_svg(rows: list[dict[str, Any]]) -> str:
+    """Dual-panel linguistic chart: Left = Clitics & Inflection tok/form; Right = Cedilla inflation %."""
+    w = 920
+    row_h = 34
+    h = 96 + len(rows) * row_h
+    elems: list[str] = []
+    max_ling = max((max(r["clitics_tok_per_form"], r["inflection_tok_per_form"]) for r in rows), default=5.5)
+    max_ced = max((max(abs(r["cedilla_token_inflation_pct"]), 10.0) for r in rows), default=90.0)
+
+    elems.append('<text x="205" y="48" font-size="12" font-weight="700" fill="#18181b">Clitics (blue) &amp; Inflection (amber) tok/form ↓</text>')
+    elems.append('<text x="615" y="48" font-size="12" font-weight="700" fill="#18181b">Legacy Cedilla ş/ţ Token Inflation %</text>')
+    elems.append(f'<line x1="590" y1="36" x2="590" y2="{h - 24}" stroke="#d4d4d8"/>')
+
+    for i, r in enumerate(rows):
+        y = 62 + i * row_h
+        elems.append(f'<text x="195" y="{y + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">{r["name"]}</text>')
+        bw_c = max(6.0, (r["clitics_tok_per_form"] / max_ling) * 290.0)
+        bw_i = max(6.0, (r["inflection_tok_per_form"] / max_ling) * 290.0)
+        elems.append(
+            f'<rect x="205" y="{y}" width="{bw_c:.1f}" height="10" rx="2" fill="#1d4ed8"/>'
+            f'<text x="{210 + bw_c:.1f}" y="{y + 9}" font-size="9.5" fill="#1d4ed8">{r["clitics_tok_per_form"]:.2f}</text>'
+            f'<rect x="205" y="{y + 12}" width="{bw_i:.1f}" height="10" rx="2" fill="#d97706"/>'
+            f'<text x="{210 + bw_i:.1f}" y="{y + 21}" font-size="9.5" fill="#b45309">{r["inflection_tok_per_form"]:.2f}</text>'
+        )
+        ced = float(r["cedilla_token_inflation_pct"])
+        bw_ced = max(4.0, (abs(ced) / max_ced) * 195.0) if abs(ced) > 0.05 else 4.0
+        col_ced = "#059669" if r["cedilla_exact_id_match_pct"] == 100.0 else ("#dc2626" if ced > 10 else "#71717a")
+        lbl_ced = f"{ced:+.1f}% (ID parity {r['cedilla_exact_id_match_pct']:.0f}%)"
+        elems.append(
+            f'<rect x="615" y="{y + 4}" width="{bw_ced:.1f}" height="14" rx="2" fill="{col_ced}"/>'
+            f'<text x="{621 + bw_ced:.1f}" y="{y + 15}" font-size="10" font-weight="600" fill="{col_ced}">{lbl_ced}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
+  <text x="20" y="24" font-size="14" font-weight="700" fill="#18181b">#g2 Romanian Linguistic Stress-Test: Clitics (30), Inflection (48) &amp; Legacy Cedillas (16)</text>
+  {"".join(elems)}
 </svg>
 """
 
@@ -309,6 +350,8 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
         "> **Scope:** Direct empirical benchmark across **4 balanced Romanian domains** (`news_economy`, `legislation_admin`, `forums_romgleza`, `literature_classic`) plus linguistic probes for **legacy cedillas (`ş/ţ → ș/ț`)**, **30 Romanian clitics**, **48 morphological inflection forms**, and **20 diacritic minimal pairs** — comparing Romanian-native BPEs (`Pax 64k/96k/128k`, `Neurograf-80k`) against `Llama-3.1`, `Mistral-Tekken`, `Qwen3`, `Salamandra-2B (256k)`, and `Gemma-2`.",
         "",
         "![G2 Romanian Tokenizer Bake-Off](tokenizer_bakeoff_g2_chart.svg)",
+        "",
+        "![G2 Clitics, Inflection and Legacy Cedilla Breakdown](tokenizer_linguistic_chart.svg)",
         "",
         "## 1. Overall Fertility, Cedilla Parity & Linguistic Probes",
         "",
@@ -379,6 +422,9 @@ def main() -> None:
     )
     (args.out_dir / "tokenizer_bakeoff_g2_chart.svg").write_text(
         render_bakeoff_svg(rows_sorted), encoding="utf-8"
+    )
+    (args.out_dir / "tokenizer_linguistic_chart.svg").write_text(
+        render_linguistic_breakdown_svg(rows_sorted), encoding="utf-8"
     )
     print(f"G2_TOKENIZER_BAKEOFF_DONE: {len(rows_sorted)} candidates -> {args.out_dir / 'RO_TOKENIZER_BAKEOFF_G2_REPORT.md'}")
     for r in rows_sorted:

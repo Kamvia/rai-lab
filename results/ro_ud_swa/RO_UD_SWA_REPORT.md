@@ -4,6 +4,8 @@
 
 ![UD Romanian Syntactic Dependency Token Span](ro_ud_swa_chart.svg)
 
+![UD Romanian SWA Coverage CDF and Syntactic Family Breakdown](ro_ud_swa_cdf_relations.svg)
+
 ## 1. Causal Dependency Distance in Subword Tokens & SWA Window Coverage
 
 | Tokenizer | Avg Sent Toks | Mean Arc (tok) | `p90` | `p95` | `p99` | `p99.9` | `W=32` Arcs | `W=64` Arcs | `W=128` Arcs | `W=256` Arcs | Full Sents in `W=256` |

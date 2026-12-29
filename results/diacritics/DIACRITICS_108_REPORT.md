@@ -3,6 +3,9 @@
 > **Dataset:** 108 original hand-written Romanian reading-comprehension pairs authored in this repo under Apache 2.0 (`9` domains × `12` items), evaluated with `--control` (`108 original + 108 plain + 108 repeat = 324 prompts`).
 > **Scoring:** Reports both strict exact-span accuracy (`score_exact_match`) and word-boundary short-answer accuracy, with 95% Wilson CIs on `n = 108`.
 
+
+![Romanian Diacritics 108 Robustness](diacritics_108_chart.svg)
+
 ## Cross-Model Summary (`n = 108` pairs)
 
 | Model | Type | Exact Original (95% CI) | Exact Plain (95% CI) | Exact Δ pp (lost/gained) | Boundary Original (95% CI) | Boundary Plain (95% CI) | Boundary Δ pp (lost/gained) | Repeat Drift | Truncated / Empty (of 324) |

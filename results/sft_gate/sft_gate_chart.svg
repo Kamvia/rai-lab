@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 334" width="860" height="334" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="860" height="334" rx="8" fill="#faf9f6"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Romanian SFT Quality, PII &amp; Eval-Contamination Gate (316 Eval Prompts Indexed)</text>
+  <line x1="240" y1="46" x2="240" y2="312" stroke="#d4d4d8"/>
+  <text x="230" y="69" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">Total Input Records</text><rect x="240" y="56" width="460.0" height="18" rx="3" fill="#334155"/><text x="708.0" y="69" font-size="11" font-weight="700" fill="#18181b">24</text>
+  <text x="230" y="103" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">Kept Clean (Ready for SFT)</text><rect x="240" y="90" width="325.8" height="18" rx="3" fill="#059669"/><text x="573.8" y="103" font-size="11" font-weight="700" fill="#18181b">17</text>
+  <text x="230" y="137" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">Quarantined Total</text><rect x="240" y="124" width="134.2" height="18" rx="3" fill="#dc2626"/><text x="382.2" y="137" font-size="11" font-weight="700" fill="#18181b">7</text>
+  <text x="230" y="171" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">PII Tokens Scrubbed</text><rect x="240" y="158" width="172.5" height="18" rx="3" fill="#d97706"/><text x="420.5" y="171" font-size="11" font-weight="700" fill="#18181b">9</text>
+  <text x="230" y="205" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">Cedillas Normalized (ş/ţ→ș/ț)</text><rect x="240" y="192" width="153.3" height="18" rx="3" fill="#0891b2"/><text x="401.3" y="205" font-size="11" font-weight="700" fill="#18181b">8</text>
+  <text x="230" y="239" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">Eval Contamination Caught</text><rect x="240" y="226" width="19.2" height="18" rx="3" fill="#7c3aed"/><text x="267.2" y="239" font-size="11" font-weight="700" fill="#18181b">1</text>
+  <text x="230" y="273" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">Exact + Near Duplicates Caught</text><rect x="240" y="260" width="38.3" height="18" rx="3" fill="#b45309"/><text x="286.3" y="273" font-size="11" font-weight="700" fill="#18181b">2</text>
+</svg>

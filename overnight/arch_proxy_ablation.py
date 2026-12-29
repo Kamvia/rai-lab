@@ -735,8 +735,8 @@ def render_arch_proxy_svg(arms: list[dict[str, Any]], kv_8k: dict[str, dict[str,
             f'<text x="{471 + bw:.1f}" y="{y + 15}" font-size="10.5" font-weight="700" fill="#18181b">{mb:.0f} MB KV ({tpot:.2f} ms/tok)</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="font-family:system-ui,sans-serif">
-  <rect x="0" y="0" width="{w}" height="{h}" fill="#faf9f6"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
   <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Matched-Compute Quality (125M active, 118M tok, bpe-64k-ro70)</text>
   <text x="20" y="44" font-size="11" fill="#52525b">Held-out Romanian val bits/byte (lower is better · 3-seed mean ± std where replicated)</text>
   <line x1="445" y1="20" x2="445" y2="{h - 20}" stroke="#d4d4d8"/>
@@ -744,6 +744,191 @@ def render_arch_proxy_svg(arms: list[dict[str, Any]], kv_8k: dict[str, dict[str,
   <text x="465" y="44" font-size="11" fill="#52525b">Measured KV-cache + conv-state VRAM (MB) &amp; single-step decode TPOT</text>
   {"".join(left_svg)}
   {"".join(right_svg)}
+</svg>
+"""
+
+
+def render_loss_curves_svg(groups: dict[str, list[dict[str, Any]]]) -> str:
+    """Plot step-by-step validation bpb convergence curves (step 600..3600) for all arms with history."""
+    w, h = 900, 340
+    pl, pr, pt, pb = 68, 220, 52, 48
+    pw, ph = w - pl - pr, h - pt - pb
+    colors = {
+        "dense_gqa": "#1d4ed8",
+        "hybrid_swa_gqa": "#059669",
+        "hybrid_shortconv_gqa": "#d97706",
+        "sparse_moe_gqa": "#7c3aed",
+    }
+    labels = {
+        "dense_gqa": "Dense-GQA (12× Full)",
+        "hybrid_swa_gqa": "Hybrid-SWA (3:1, W=256)",
+        "hybrid_shortconv_gqa": "Hybrid-ShortConv (LFM 2:1)",
+        "sparse_moe_gqa": "Sparse-MoE (8E top-2)",
+    }
+    series: list[tuple[str, list[tuple[int, float]]]] = []
+    for arch in ("dense_gqa", "hybrid_swa_gqa", "hybrid_shortconv_gqa", "sparse_moe_gqa"):
+        runs = [r for r in groups.get(arch, []) if r.get("history")]
+        if not runs:
+            continue
+        by_step: dict[int, list[float]] = {}
+        for r in runs:
+            for pt_rec in r["history"]:
+                st = int(pt_rec["step"])
+                if st >= 600:
+                    by_step.setdefault(st, []).append(float(pt_rec["val_bpb"]))
+        pts = [(st, sum(vs) / len(vs)) for st, vs in sorted(by_step.items())]
+        if pts:
+            series.append((arch, pts))
+
+    # Include dense_gqa final reference line if dense has no per-step history
+    dense_ref = groups.get("dense_gqa", [{}])[0].get("final_val_bpb")
+    all_y = [y for _, pts in series for _, y in pts]
+    if dense_ref is not None:
+        all_y.append(float(dense_ref))
+    if not all_y:
+        all_y = [1.0, 1.4]
+    ymin = min(all_y) - 0.03
+    ymax = max(all_y) + 0.03
+    xmin, xmax = 600, 3600
+
+    def sx(step: float) -> float:
+        return pl + ((step - xmin) / max(1.0, xmax - xmin)) * pw
+
+    def sy(val: float) -> float:
+        return pt + (1.0 - (val - ymin) / max(1e-6, ymax - ymin)) * ph
+
+    elems: list[str] = []
+    for k in range(5):
+        frac = k / 4.0
+        yy = pt + frac * ph
+        vv = ymax - frac * (ymax - ymin)
+        elems.append(
+            f'<line x1="{pl}" y1="{yy:.1f}" x2="{w - pr}" y2="{yy:.1f}" stroke="#e5e7eb"/>'
+            f'<text x="{pl - 8}" y="{yy + 4:.1f}" text-anchor="end" font-size="10.5" fill="#52525b">{vv:.3f}</text>'
+        )
+    for st in (600, 1200, 1800, 2400, 3000, 3600):
+        xx = sx(st)
+        elems.append(
+            f'<line x1="{xx:.1f}" y1="{pt}" x2="{xx:.1f}" y2="{h - pb}" stroke="#f1f5f9"/>'
+            f'<text x="{xx:.1f}" y="{h - pb + 16}" text-anchor="middle" font-size="10.5" fill="#52525b">{st}</text>'
+        )
+
+    if dense_ref is not None and not any(a == "dense_gqa" for a, _ in series):
+        yd = sy(float(dense_ref))
+        elems.append(
+            f'<line x1="{pl}" y1="{yd:.1f}" x2="{w - pr}" y2="{yd:.1f}" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,4"/>'
+            f'<text x="{w - pr + 10}" y="{yd + 4:.1f}" font-size="11" font-weight="600" fill="#1d4ed8">Dense-GQA @3600: {float(dense_ref):.4f}</text>'
+        )
+
+    leg_y = pt + 18
+    for arch, pts in series:
+        col = colors.get(arch, "#334155")
+        d_path = " ".join(f"{'M' if i == 0 else 'L'}{sx(x):.1f},{sy(y):.1f}" for i, (x, y) in enumerate(pts))
+        elems.append(f'<path d="{d_path}" fill="none" stroke="{col}" stroke-width="2.5"/>')
+        for x, y in pts:
+            elems.append(f'<circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="3.2" fill="{col}"/>')
+        elems.append(
+            f'<rect x="{w - pr + 10}" y="{leg_y - 9}" width="11" height="11" rx="2" fill="{col}"/>'
+            f'<text x="{w - pr + 26}" y="{leg_y}" font-size="11" font-weight="600" fill="#18181b">{labels.get(arch, arch)}</text>'
+            f'<text x="{w - pr + 26}" y="{leg_y + 13}" font-size="10" fill="#52525b">final: {pts[-1][1]:.4f} bpb</text>'
+        )
+        leg_y += 34
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Validation Bits-per-Byte Convergence (Steps 600–3,600 · Pax bpe-64k-ro70 · eval_seed=10042)</text>
+  <text x="20" y="42" font-size="11" fill="#52525b">Lower is better · 32,768 tokens/step (118.0M total tokens at step 3,600)</text>
+  {"".join(elems)}
+  <text x="{pl + pw / 2:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" fill="#52525b">Training Step (eval every 600 steps)</text>
+</svg>
+"""
+
+
+def render_tpot_scaling_svg(kv_profiles: list[dict[str, Any]]) -> str:
+    """Two-panel line chart: Decode TPOT (ms/tok) across 1k->4k->8k for c=1 (local) and c=16 (batched)."""
+    w, h = 900, 340
+    if not kv_profiles:
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"/>'
+    prof = kv_profiles[0]
+    gpu = prof.get("gpu", "GPU")
+    colors = {
+        "dense_gqa": "#1d4ed8",
+        "hybrid_swa_gqa": "#059669",
+        "hybrid_shortconv_gqa": "#d97706",
+        "sparse_moe_gqa": "#7c3aed",
+    }
+    short = {
+        "dense_gqa": "Dense-GQA",
+        "hybrid_swa_gqa": "Hybrid-SWA",
+        "hybrid_shortconv_gqa": "Hybrid-ShortConv",
+        "sparse_moe_gqa": "Sparse-MoE 8E",
+    }
+    ctxs = [1024, 4096, 8192]
+    elems: list[str] = []
+
+    for panel_idx, (bs, title, ox) in enumerate(((1, f"Consumer Single-Stream c=1 ({gpu})", 58), (16, f"Batched Serving c=16 ({gpu})", 495))):
+        pw, ph = 355, 195
+        pt = 76
+        rows_bs = [r for r in prof["rows"] if r.get("batch_size", 16) == bs]
+        if not rows_bs:
+            continue
+        ymax = max(r["decode_tpot_ms"] for r in rows_bs) * 1.15
+        ymin = 0.0
+
+        def sx(ci: int) -> float:
+            return ox + (ci / max(1, len(ctxs) - 1)) * pw
+
+        def sy(val: float) -> float:
+            return pt + (1.0 - (val - ymin) / max(1e-6, ymax - ymin)) * ph
+
+        elems.append(f'<text x="{ox}" y="58" font-size="12.5" font-weight="700" fill="#18181b">{title}</text>')
+        for k in range(5):
+            frac = k / 4.0
+            yy = pt + frac * ph
+            vv = ymax - frac * (ymax - ymin)
+            elems.append(
+                f'<line x1="{ox}" y1="{yy:.1f}" x2="{ox + pw}" y2="{yy:.1f}" stroke="#e5e7eb"/>'
+                f'<text x="{ox - 6}" y="{yy + 4:.1f}" text-anchor="end" font-size="10" fill="#52525b">{vv:.1f}</text>'
+            )
+        for ci, cval in enumerate(ctxs):
+            xx = sx(ci)
+            elems.append(f'<text x="{xx:.1f}" y="{pt + ph + 16}" text-anchor="middle" font-size="10.5" fill="#52525b">{cval // 1024}k</text>')
+
+        archs_present = []
+        for a in ("dense_gqa", "sparse_moe_gqa", "hybrid_shortconv_gqa", "hybrid_swa_gqa"):
+            pts = []
+            for ci, cval in enumerate(ctxs):
+                m = [r for r in rows_bs if r["arch"] == a and r["context_len"] == cval]
+                if m:
+                    pts.append((ci, m[0]["decode_tpot_ms"]))
+            if not pts:
+                continue
+            archs_present.append(a)
+            col = colors.get(a, "#334155")
+            d_path = " ".join(f"{'M' if i == 0 else 'L'}{sx(ci):.1f},{sy(v):.1f}" for i, (ci, v) in enumerate(pts))
+            elems.append(f'<path d="{d_path}" fill="none" stroke="{col}" stroke-width="2.4"/>')
+            for ci, v in pts:
+                elems.append(f'<circle cx="{sx(ci):.1f}" cy="{sy(v):.1f}" r="3.5" fill="{col}"/>')
+            end_ci, end_v = pts[-1]
+            elems.append(
+                f'<text x="{sx(end_ci) - 4:.1f}" y="{sy(end_v) - 6:.1f}" text-anchor="end" font-size="9.5" font-weight="700" fill="{col}">{end_v:.2f}ms</text>'
+            )
+
+        if panel_idx == 0:
+            lx = 58
+            for a in archs_present:
+                col = colors.get(a, "#334155")
+                elems.append(
+                    f'<rect x="{lx}" y="{h - 24}" width="10" height="10" rx="2" fill="{col}"/>'
+                    f'<text x="{lx + 14}" y="{h - 15}" font-size="11" fill="#18181b">{short.get(a, a)}</text>'
+                )
+                lx += 165
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="system-ui,-apple-system,sans-serif">
+  <rect x="0" y="0" width="{w}" height="{h}" rx="8" fill="#faf9f6"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#18181b">Decode Latency Scaling vs Context Length (1k → 4k → 8k · ms/token TPOT · Lower is Better)</text>
+  <line x1="450" y1="45" x2="450" y2="{h - 42}" stroke="#d4d4d8"/>
+  {"".join(elems)}
 </svg>
 """
 
@@ -818,6 +1003,8 @@ def aggregate_arch_proxy(out_dir: Path, dense_baseline_path: Path) -> dict[str, 
 
     svg = render_arch_proxy_svg(agg_arms, kv_8k)
     (out_dir / "arch_proxy_chart.svg").write_text(svg, encoding="utf-8")
+    (out_dir / "arch_proxy_loss_curves.svg").write_text(render_loss_curves_svg(groups), encoding="utf-8")
+    (out_dir / "arch_proxy_tpot_scaling.svg").write_text(render_tpot_scaling_svg(kv_profiles), encoding="utf-8")
 
     base_bpb = agg_arms[0]["final_val_bpb"]
     pat_label = {
@@ -833,6 +1020,8 @@ def aggregate_arch_proxy(out_dir: Path, dense_baseline_path: Path) -> dict[str, 
         "> **Protocol:** Iso-active (`~124.7M` active params), iso-token (`3,600` steps = `118.0M` tokens, `lr=6e-4`, `schedule=constant`, fixed decoupled `eval_seed=10042` on Pax's frozen Apache-2.0 `bpe-64k-ro70` shards). All architectures passed strict future-token causal-invariance verification (`max_diff = 0.00e+00`) prior to training.",
         "",
         "![Matched-Compute Architecture Proxy Comparison](arch_proxy_chart.svg)",
+        "",
+        "![Validation Convergence Curves (Steps 600–3600)](arch_proxy_loss_curves.svg)",
         "",
         "## 1. Multi-Seed Matched-Compute Quality & Throughput (`seeds 42, 43, 44`)",
         "",
@@ -889,6 +1078,8 @@ def aggregate_arch_proxy(out_dir: Path, dense_baseline_path: Path) -> dict[str, 
             "- Quadratic `O(N²)` full-attention prefill compute drops by **`-64.5%` to `-67.6%`**, KV-cache per Romanian page shrinks by **`-40%` to `-43%`**, and a `W=256` token SWA layer spans **`~192` Romanian words** (`~8–9` full sentences in `UD_Romanian-RRT`) vs only **`~114` words** on `Llama-3.1`/`Qwen3` (**`+68%` wider linguistic window**).",
             "",
             "## 4. Consumer `c=1` vs Batched `c=16` VRAM, Decode TPOT & Memory Bandwidth (`bf16`)",
+            "",
+            "![Decode TPOT Scaling vs Context Length (c=1 and c=16)](arch_proxy_tpot_scaling.svg)",
             "",
             "| GPU | Batch | Architecture | Context | Weight VRAM (MB) | KV+State (MB) | KV Savings | Decode TPOT (`ms/tok`) | Agg Decode (`tok/s` · RO `words/s`) | Eff. BW (`GB/s`) |",
             "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",

@@ -4,6 +4,12 @@
 > **CI & Testing:** Automated unit and verifier tests run locally (`tests/` + `evals/rai_eval_sec/`) and via `.github/workflows/ci.yml`.
 > **Statistical rule:** Every single-seed run below is an **observation**, not a validated result, until repeated across seeds and shown to exceed `2 ×` seed spread.
 
+
+![RAI-100M Training Curve](results/overnight/train_curve.svg)
+![RAI-300M Training Curve](results/overnight/rai300m_train_curve.svg)
+![Iso-Article Tokenizer Ablation](results/overnight/tokenizer_ablation_chart.svg)
+![DGX-02 Optimization Graph](results/overnight/dgx02_opt_graph/graph.svg)
+
 ---
 
 ## 1. Romanian Wikipedia Corpus & Custom Rust BPE-32k (`rowiki-20251229`, CC BY-SA 4.0)
