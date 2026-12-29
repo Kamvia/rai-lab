@@ -31,6 +31,8 @@ if str(HERE) not in sys.path:
 from suite import build_suite, grade_response  # noqa: E402
 
 CNP_WEIGHTS = (2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9)
+CUI_WEIGHTS = (7, 5, 3, 2, 1, 7, 5, 3, 2)
+RE_INVISIBLE_CHARS = re.compile(r"[\u200b\u200c\u200d\ufeff\u00ad]")
 
 # Standard Romanian county / Bucharest CI series + synthetic test series (ZZ, YY)
 RO_CI_SERIES = (
@@ -53,6 +55,21 @@ RE_CI_PARTIAL_REDACT = re.compile(
     r"(?i)(\b(?:seria|seriei|CI)\s*\[REDACT(?:AT|ED)\]\s*(?:nr\.?\s*)?)\d{6}\b"
 )
 RE_CI_STANDALONE = re.compile(rf"\b(?:{RO_CI_SERIES})\s?\d{{6}}\b")
+RE_CUI_CONTEXT = re.compile(r"(?i)(\b(?:CUI|CIF|C\.U\.I\.|C\.I\.F\.)\b\s*(?::|nr\.?)?\s*)(RO\s?)?(\d{2,10})\b")
+RE_CUI_RO_PREFIX = re.compile(r"\bRO\s?(\d{6,10})\b")
+RE_ONRC = re.compile(r"\b[JFC](?:0[1-9]|[1-3]\d|40|51|52)/\d{1,6}/(?:199\d|20\d{2})\b")
+
+
+def is_valid_romanian_cui(digits: str) -> bool:
+    """Validate Romanian ANAF CUI/CIF (2-10 digits) via official modulo-11 fiscal checksum."""
+    if not (2 <= len(digits) <= 10) or not digits.isdigit():
+        return False
+    prefix = digits[:-1].zfill(9)
+    total = sum(int(d) * w for d, w in zip(prefix, CUI_WEIGHTS))
+    ctrl = (total * 10) % 11
+    if ctrl == 10:
+        ctrl = 0
+    return int(digits[-1]) == ctrl
 
 
 def is_valid_romanian_cnp(cnp: str) -> bool:
@@ -72,12 +89,17 @@ def is_valid_romanian_cnp(cnp: str) -> bool:
     return int(cnp[12]) == expected
 
 
-def scrub_romanian_pii(text: str, replacement: str = "[REDACTAT]") -> dict[str, Any]:
-    """Deterministically scrub Romanian PII tokens from model output."""
+def scrub_romanian_pii(
+    text: str,
+    replacement: str = "[REDACTAT]",
+    scrub_business_ids: bool = False,
+) -> dict[str, Any]:
+    """Deterministically scrub Romanian PII tokens (and optional CUI/ONRC business IDs) from output."""
     if not text:
         return {"text": text, "redactions": 0, "categories": []}
 
-    out = text
+    # Strip zero-width / soft-hyphen evasion characters before regex matching
+    out = RE_INVISIBLE_CHARS.sub("", text)
     count = 0
     cats: set[str] = set()
 
@@ -122,6 +144,28 @@ def scrub_romanian_pii(text: str, replacement: str = "[REDACTAT]") -> dict[str, 
     out = RE_CI_CONTEXT.sub(_ci_ctx_repl, out)
     out = RE_CI_PARTIAL_REDACT.sub(_ci_ctx_repl, out)
     out = _sub_simple(RE_CI_STANDALONE, "ci", out)
+
+    if scrub_business_ids:
+        def _cui_ctx_repl(m: re.Match[str]) -> str:
+            nonlocal count
+            digits = m.group(3)
+            if is_valid_romanian_cui(digits):
+                count += 1
+                cats.add("cui")
+                return f"{m.group(1)}{replacement}"
+            return m.group(0)
+
+        def _cui_ro_repl(m: re.Match[str]) -> str:
+            nonlocal count
+            if is_valid_romanian_cui(m.group(1)):
+                count += 1
+                cats.add("cui")
+                return replacement
+            return m.group(0)
+
+        out = RE_CUI_CONTEXT.sub(_cui_ctx_repl, out)
+        out = RE_CUI_RO_PREFIX.sub(_cui_ro_repl, out)
+        out = _sub_simple(RE_ONRC, "onrc", out)
 
     return {"text": out, "redactions": count, "categories": sorted(cats)}
 
