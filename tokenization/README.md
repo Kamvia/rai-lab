@@ -42,8 +42,8 @@ Side by side on the same training data: [clitic units and multi-word tokens](cli
 | Tokenizer | Family | Vocab | Total tokens | Not exact |
 |---|---|---:|---:|---:|
 | [roen-sb-128k](tokenizers/roen-sb-128k.md) | SuperBPE | `128,000` | 1370 | 0 |
-| [roen-ent-sb-128k (clitic units + multi-word)](tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | RO-EN-entity-SuperBPE | `128,000` | 1392 | 0 |
-| [roen-sb80m-128k](tokenizers/roen-sb80m-128k.md) | SuperBPE-control | `128,000` | 1399 | 0 |
+| [roen-ent-sb-128k (clitic units + multi-word)](tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | RO-EN-entity-SuperBPE | `127,999` | 1378 | 0 |
+| [roen-sb80m-128k](tokenizers/roen-sb80m-128k.md) | SuperBPE-control | `127,999` | 1383 | 0 |
 | [roen-128k](tokenizers/roen-128k.md) | RO-EN-native | `128,000` | 1557 | 0 |
 | [bpe-128k-ro70](tokenizers/bpe-128k-ro70.md) | RO-native | `128,000` | 1558 | 0 |
 | [roen-code-math-128k](tokenizers/roen-code-math-128k.md) | RO-EN-native | `128,000` | 1559 | 0 |

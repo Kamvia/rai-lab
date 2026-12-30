@@ -111508,8 +111508,8 @@
   {
    "name": "roen-sb80m-128k",
    "family": "SuperBPE-control",
-   "vocab_size": 128000,
-   "total_tokens": 1399,
+   "vocab_size": 127999,
+   "total_tokens": 1383,
    "lossy_examples": 0,
    "examples": {
     "common_words": [
@@ -111582,10 +111582,11 @@
      },
      {
       "text": "calculator",
-      "tokens": 1,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "calculator"
+       "calcul",
+       "ator"
       ]
      },
      {
@@ -111626,30 +111627,33 @@
      },
      {
       "text": "țară",
-      "tokens": 1,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "țară"
+       "ț",
+       "ară"
       ]
      }
     ],
     "long_words": [
      {
       "text": "constituționalitate",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "constitu",
+       "con",
+       "stitu",
        "ționalitate"
       ]
      },
      {
       "text": "neconstituționalitatea",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "ne",
-       "constitu",
+       "con",
+       "stitu",
        "țion",
        "alitatea"
       ]
@@ -111675,13 +111679,14 @@
      },
      {
       "text": "antiinflaționist",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "anti",
        "inf",
        "la",
-       "ționist"
+       "țion",
+       "ist"
       ]
      },
      {
@@ -111820,10 +111825,11 @@
      },
      {
       "text": "țară țara țării țărilor",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "țară",
+       "ț",
+       "ară",
        "·țara",
        "·țării",
        "·țărilor"
@@ -111845,22 +111851,20 @@
     "clitics": [
      {
       "text": "S-a dus acasă.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "S-a",
        "·dus",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
       "text": "L-am văzut ieri.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "L",
-       "-am",
+       "L-am",
        "·văzut",
        "·ieri",
        "."
@@ -111889,11 +111893,10 @@
      },
      {
       "text": "N-am timp acum.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "N",
-       "-am",
+       "N-am",
        "·timp",
        "·acum."
       ]
@@ -111984,11 +111987,10 @@
     "clitics_perfect": [
      {
       "text": "M-a sunat aseară.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "M",
-       "-a",
+       "M-a",
        "·sunat",
        "·aseară",
        "."
@@ -112034,14 +112036,13 @@
      },
      {
       "text": "Ne-a invitat la masă.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Ne",
        "-a",
        "·invitat",
-       "·la",
-       "·masă",
+       "·la·masă",
        "."
       ]
      },
@@ -112104,14 +112105,13 @@
      },
      {
       "text": "Și-a cumpărat o mașină.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Și",
        "-a",
        "·cumpărat",
-       "·o",
-       "·mașină",
+       "·o·mașină",
        "."
       ]
      },
@@ -112202,14 +112202,13 @@
      },
      {
       "text": "I-l trimit azi.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "I",
        "-l",
        "·trimit",
-       "·azi",
-       "."
+       "·azi."
       ]
      },
      {
@@ -112272,12 +112271,11 @@
      },
      {
       "text": "Mi l-a dat ieri.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Mi",
-       "·l-a",
-       "·dat",
+       "·l-a·dat",
        "·ieri",
        "."
       ]
@@ -112295,14 +112293,13 @@
      },
      {
       "text": "Nu ți le-am dat.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Nu",
        "·ți",
        "·le-am",
-       "·dat",
-       "."
+       "·dat."
       ]
      },
      {
@@ -112318,12 +112315,11 @@
      },
      {
       "text": "Să mi-l dai.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Să",
-       "·mi",
-       "-l",
+       "·mi-l",
        "·dai",
        "."
       ]
@@ -112344,25 +112340,23 @@
     "clitics_negation": [
      {
       "text": "N-am înțeles.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "N",
-       "-am",
+       "N-am",
        "·înțeles",
        "."
       ]
      },
      {
       "text": "N-a venit nimeni.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "N",
        "-a",
        "·venit",
-       "·nimeni",
-       "."
+       "·nimeni."
       ]
      },
      {
@@ -112433,11 +112427,10 @@
      },
      {
       "text": "Nu-i nimic.",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "Nu",
-       "-i",
+       "Nu-i",
        "·nimic."
       ]
      },
@@ -112477,13 +112470,12 @@
      },
      {
       "text": "Nu-s acasă.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Nu",
        "-s",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
@@ -112523,11 +112515,10 @@
      },
      {
       "text": "S-ar putea.",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "S",
-       "-ar·putea",
+       "S-ar·putea",
        "."
       ]
      },
@@ -112580,13 +112571,12 @@
      },
      {
       "text": "Să-ți fie de bine.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Să",
        "-ți",
-       "·fie",
-       "·de",
+       "·fie·de",
        "·bine."
       ]
      },
@@ -112627,13 +112617,12 @@
      },
      {
       "text": "O să-l sun.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "O",
        "·să-l",
-       "·sun",
-       "."
+       "·sun."
       ]
      },
      {
@@ -112660,11 +112649,10 @@
      },
      {
       "text": "Ar fi bine s-o știi.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Ar",
-       "·fi",
+       "Ar·fi",
        "·bine",
        "·s-o",
        "·știi",
@@ -112684,13 +112672,12 @@
      },
      {
       "text": "Dintr-o dată.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Dintr",
        "-o",
-       "·dată",
-       "."
+       "·dată."
       ]
      },
      {
@@ -112770,25 +112757,23 @@
      },
      {
       "text": "Pe-un drum lung.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Pe",
        "-un",
        "·drum",
-       "·lung",
-       "."
+       "·lung."
       ]
      },
      {
       "text": "Câte-o dată.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Câte",
        "-o",
-       "·dată",
-       "."
+       "·dată."
       ]
      },
      {
@@ -112804,11 +112789,12 @@
      },
      {
       "text": "La-nceput a fost cuvântul.",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
        "La",
-       "-nceput",
+       "-n",
+       "ceput",
        "·a·fost",
        "·cuvântul",
        "."
@@ -112840,10 +112826,11 @@
      },
      {
       "text": "Adu-mi-o aici.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Adu",
+       "A",
+       "du",
        "-mi",
        "-o",
        "·aici."
@@ -112874,24 +112861,22 @@
      },
      {
       "text": "Ia-l cu tine.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Ia",
        "-l",
-       "·cu·tine",
-       "."
+       "·cu·tine."
       ]
      },
      {
       "text": "Lasă-mă în pace.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Lasă",
        "-mă",
-       "·în",
-       "·pace",
+       "·în·pace",
        "."
       ]
      },
@@ -112963,13 +112948,12 @@
      },
      {
       "text": "Întoarce-te!",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "În",
        "toarce",
-       "-te",
-       "!"
+       "-te!"
       ]
      },
      {
@@ -112985,10 +112969,11 @@
      },
      {
       "text": "Spunându-mi asta, a plecat.",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
-       "Spun",
+       "S",
+       "pun",
        "ându",
        "-mi",
        "·asta",
@@ -112999,12 +112984,11 @@
      },
      {
       "text": "Făcându-se seară.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Fă",
-       "cându",
-       "-se",
+       "cându-se",
        "·seară",
        "."
       ]
@@ -113023,12 +113007,11 @@
      },
      {
       "text": "Fără a-l întreba.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Fără",
-       "·a",
-       "-l",
+       "·a-l",
        "·întreba",
        "."
       ]
@@ -113048,10 +113031,11 @@
     "clitics_literary": [
      {
       "text": "Dusu-s-a.",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
-       "Dus",
+       "D",
+       "us",
        "u",
        "-s",
        "-a",
@@ -113076,12 +113060,12 @@
       "tokens": 6,
       "exact": true,
       "pieces": [
-       "Fost",
+       "F",
+       "ost",
        "-a",
        "·odată",
        "·ca",
-       "·niciodată",
-       "."
+       "·niciodată."
       ]
      },
      {
@@ -113149,10 +113133,11 @@
      },
      {
       "text": "Adu-ți aminte.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Adu",
+       "A",
+       "du",
        "-ți",
        "·aminte",
        "."
@@ -113196,13 +113181,12 @@
      },
      {
       "text": "De-aia am venit.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "De",
        "-aia",
-       "·am",
-       "·venit",
+       "·am·venit",
        "."
       ]
      },
@@ -113271,11 +113255,10 @@
      },
      {
       "text": "Mi-e foame.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "Mi",
-       "-e",
+       "Mi-e",
        "·foame",
        "."
       ]
@@ -113305,11 +113288,10 @@
      },
      {
       "text": "Ce-i asta?",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "Ce",
-       "-i",
+       "Ce-i",
        "·asta?"
       ]
      },
@@ -113369,11 +113351,10 @@
      },
      {
       "text": "Nu-i așa?",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "Nu",
-       "-i",
+       "Nu-i",
        "·așa",
        "?"
       ]
@@ -113497,11 +113478,12 @@
      },
      {
       "text": "S‑a dus.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "S",
-       "‑a",
+       "‑",
+       "a",
        "·dus",
        "."
       ]
@@ -113519,13 +113501,12 @@
      },
      {
       "text": "Sa dus acasă.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Sa",
        "·dus",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
@@ -113553,13 +113534,12 @@
     "clitics_ambiguous": [
      {
       "text": "Ia cartea. I-a dat cartea.",
-      "tokens": 7,
+      "tokens": 6,
       "exact": true,
       "pieces": [
        "Ia",
        "·cartea",
-       ".·I",
-       "-a",
+       ".·I-a",
        "·dat",
        "·cartea",
        "."
@@ -113567,26 +113547,24 @@
      },
      {
       "text": "Casa sa. S-a dus acasă.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Casa",
        "·sa",
        ".·S-a",
        "·dus",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
       "text": "Merg la mare. L-a văzut.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Merg",
        "·la·mare",
-       ".·L",
-       "-a",
+       ".·L-a",
        "·văzut",
        "."
       ]
@@ -113848,15 +113826,14 @@
      },
      {
       "text": "Mi-a zis c-o să mi-l aducă mâine, dar n-a mai venit.",
-      "tokens": 12,
+      "tokens": 11,
       "exact": true,
       "pieces": [
        "Mi-a",
        "·zis",
        "·c-o",
        "·să",
-       "·mi",
-       "-l",
+       "·mi-l",
        "·aducă",
        "·mâine",
        ",·dar",
@@ -113867,13 +113844,12 @@
      },
      {
       "text": "Dându-și seama că n-are timp, s-a grăbit să-i scrie.",
-      "tokens": 11,
+      "tokens": 10,
       "exact": true,
       "pieces": [
        "D",
        "ându-și",
-       "·seama",
-       "·că",
+       "·seama·că",
        "·n-are",
        "·timp",
        ",·s-a",
@@ -113885,7 +113861,7 @@
      },
      {
       "text": "Spune-mi ce-ai făcut și nu-ți mai face griji.",
-      "tokens": 11,
+      "tokens": 10,
       "exact": true,
       "pieces": [
        "Spune",
@@ -113895,25 +113871,22 @@
        "·făcut",
        "·și·nu",
        "-ți",
-       "·mai",
-       "·face",
+       "·mai·face",
        "·griji",
        "."
       ]
      },
      {
       "text": "De-a lungul anilor, și-au construit singuri casa.",
-      "tokens": 8,
+      "tokens": 6,
       "exact": true,
       "pieces": [
        "De-a·lungul",
        "·anilor",
-       ",·și",
-       "-au",
+       ",·și-au",
        "·construit",
        "·singuri",
-       "·casa",
-       "."
+       "·casa."
       ]
      },
      {
@@ -113953,25 +113926,23 @@
      },
      {
       "text": "Nu știu dacă mi-ar plăcea să mă mut într-o țară străină.",
-      "tokens": 11,
+      "tokens": 9,
       "exact": true,
       "pieces": [
        "Nu",
-       "·știu",
-       "·dacă",
+       "·știu·dacă",
        "·mi-ar",
        "·plăcea",
        "·să·mă",
        "·mut",
-       "·într-o",
-       "·țară",
+       "·într-o·țară",
        "·străină",
        "."
       ]
      },
      {
       "text": "Ți-am spus de o mie de ori: nu-l mai lăsa să-și facă de cap.",
-      "tokens": 13,
+      "tokens": 12,
       "exact": true,
       "pieces": [
        "Ți",
@@ -113983,8 +113954,7 @@
        "·nu-l",
        "·mai",
        "·lăsa",
-       "·să-și",
-       "·facă",
+       "·să-și·facă",
        "·de·cap",
        "."
       ]
@@ -114015,10 +113985,11 @@
      },
      {
       "text": "Stiinta si tara",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Stiinta",
+       "Sti",
+       "inta",
        "·si",
        "·tara"
       ]
@@ -114038,10 +114009,11 @@
      },
      {
       "text": "fată față",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "fată",
+       "f",
+       "ată",
        "·față"
       ]
      },
@@ -114065,10 +114037,11 @@
      },
      {
       "text": "rău rau",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "rău",
+       "ră",
+       "u",
        "·rau"
       ]
      },
@@ -114135,10 +114108,11 @@
      },
      {
       "text": "Târgu Mureș",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Târ",
+       "T",
+       "âr",
        "gu",
        "·Mureș"
       ]
@@ -114153,11 +114127,12 @@
      },
      {
       "text": "Munții Făgăraș",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Munții",
-       "·Făgăraș"
+       "·Făgă",
+       "raș"
       ]
      },
      {
@@ -114340,10 +114315,11 @@
      },
      {
       "text": "OUG nr. 155/2024",
-      "tokens": 11,
+      "tokens": 12,
       "exact": true,
       "pieces": [
-       "OUG",
+       "O",
+       "UG",
        "·nr.",
        "·",
        "1",
@@ -114358,10 +114334,11 @@
      },
      {
       "text": "Monitorul Oficial al României, Partea I",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
-       "Monitorul",
+       "Mon",
+       "itorul",
        "·Oficial",
        "·al·României",
        ",·Partea",
@@ -114384,12 +114361,11 @@
      },
      {
       "text": "Codul de procedură civilă",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
        "Codul",
-       "·de·procedură",
-       "·civilă"
+       "·de·procedură·civilă"
       ]
      },
      {
@@ -114410,24 +114386,26 @@
     "romgleza_tech": [
      {
       "text": "Am făcut deploy pe staging.",
-      "tokens": 6,
+      "tokens": 7,
       "exact": true,
       "pieces": [
        "Am",
        "·făcut",
        "·deploy",
        "·pe",
-       "·staging",
+       "·sta",
+       "ging",
        "."
       ]
      },
      {
       "text": "fine-tuning-ul modelului",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
        "fine",
-       "-tun",
+       "-t",
+       "un",
        "ing",
        "-ul",
        "·modelului"
@@ -114459,10 +114437,11 @@
      },
      {
       "text": "upload-ul fișierului",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "upload",
+       "up",
+       "load",
        "-ul",
        "·fișierului"
       ]
@@ -114486,8 +114465,8 @@
       "pieces": [
        "rele",
        "ase",
-       "-ul·de",
-       "·vineri"
+       "-ul",
+       "·de·vineri"
       ]
      }
     ],
@@ -114587,10 +114566,11 @@
      },
      {
       "text": "Monitorul Oficial al României",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Monitorul",
+       "Mon",
+       "itorul",
        "·Oficial",
        "·al·României"
       ]
@@ -114658,13 +114638,12 @@
      },
      {
       "text": "De asemenea, s-a stabilit că nu e cazul.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "De·asemenea,",
        "·s-a·stabilit",
-       "·că",
-       "·nu·e",
+       "·că·nu·e",
        "·cazul",
        "."
       ]
@@ -114734,11 +114713,11 @@
        "M",
        "âine",
        "·dimineață",
-       "·plecăm",
+       "·ple",
+       "căm",
        "·spre",
        "·munte",
-       "·cu",
-       "·trenul",
+       "·cu·trenul",
        "·de·la·ora",
        "·opt",
        "."
@@ -114746,14 +114725,13 @@
      },
      {
       "text": "Legea intră în vigoare la trei zile de la publicare.",
-      "tokens": 8,
+      "tokens": 7,
       "exact": true,
       "pieces": [
        "Legea",
        "·intră",
        "·în·vigoare",
-       "·la",
-       "·trei",
+       "·la·trei",
        "·zile·de·la",
        "·publicare",
        "."
@@ -114761,12 +114739,11 @@
      },
      {
       "text": "Nu știu dacă o să reușim să terminăm proiectul până vineri.",
-      "tokens": 13,
+      "tokens": 12,
       "exact": true,
       "pieces": [
        "Nu",
-       "·știu",
-       "·dacă",
+       "·știu·dacă",
        "·o·să",
        "·reuș",
        "im",
@@ -114847,16 +114824,18 @@
      },
      {
       "text": "The quick brown fox jumps over the lazy dog.",
-      "tokens": 9,
+      "tokens": 11,
       "exact": true,
       "pieces": [
        "The",
        "·quick",
        "·brown",
        "·fox",
-       "·jumps",
+       "·jum",
+       "ps",
        "·over·the",
-       "·lazy",
+       "·la",
+       "zy",
        "·dog",
        "."
       ]
@@ -114946,7 +114925,7 @@
      },
      {
       "text": "if err != nil { return err }",
-      "tokens": 12,
+      "tokens": 13,
       "exact": true,
       "pieces": [
        "if",
@@ -114960,12 +114939,13 @@
        "·return",
        "·er",
        "r",
-       "·}"
+       "·",
+       "}"
       ]
      },
      {
       "text": "<div class=\"container\">",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
        "<",
@@ -114974,7 +114954,8 @@
        "=\"",
        "con",
        "tainer",
-       "\">"
+       "\"",
+       ">"
       ]
      }
     ],
@@ -114996,10 +114977,11 @@
      },
      {
       "text": "\tIndentat\n\tpe două rânduri",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
-       "→In",
+       "→",
+       "In",
        "den",
        "tat",
        "↵",
@@ -115021,14 +115003,16 @@
      },
      {
       "text": "CO₂ și H₂O",
-      "tokens": 6,
+      "tokens": 8,
       "exact": true,
       "pieces": [
        "CO",
-       "₂",
+       "‹E2›‹82›",
+       "‹82›",
        "·și",
        "·H",
-       "₂",
+       "‹E2›‹82›",
+       "‹82›",
        "O"
       ]
      },
@@ -118868,8 +118852,8 @@
   {
    "name": "roen-ent-sb-128k (clitic units + multi-word)",
    "family": "RO-EN-entity-SuperBPE",
-   "vocab_size": 128000,
-   "total_tokens": 1392,
+   "vocab_size": 127999,
+   "total_tokens": 1378,
    "lossy_examples": 0,
    "examples": {
     "common_words": [
@@ -118942,10 +118926,11 @@
      },
      {
       "text": "calculator",
-      "tokens": 1,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "calculator"
+       "calcul",
+       "ator"
       ]
      },
      {
@@ -118986,30 +118971,33 @@
      },
      {
       "text": "țară",
-      "tokens": 1,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "țară"
+       "ț",
+       "ară"
       ]
      }
     ],
     "long_words": [
      {
       "text": "constituționalitate",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "constitu",
+       "con",
+       "stitu",
        "ționalitate"
       ]
      },
      {
       "text": "neconstituționalitatea",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "ne",
-       "constitu",
+       "con",
+       "stitu",
        "țion",
        "alitatea"
       ]
@@ -119035,13 +119023,14 @@
      },
      {
       "text": "antiinflaționist",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "anti",
        "inf",
        "la",
-       "ționist"
+       "țion",
+       "ist"
       ]
      },
      {
@@ -119180,10 +119169,11 @@
      },
      {
       "text": "țară țara țării țărilor",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "țară",
+       "ț",
+       "ară",
        "·țara",
        "·țării",
        "·țărilor"
@@ -119205,13 +119195,12 @@
     "clitics": [
      {
       "text": "S-a dus acasă.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "⟦^⟧⟦s-a⟧",
        "·dus",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
@@ -119341,11 +119330,10 @@
     "clitics_perfect": [
      {
       "text": "M-a sunat aseară.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦m-a⟧",
+       "⟦^⟧⟦m-a⟧",
        "·sunat",
        "·aseară",
        "."
@@ -119365,11 +119353,10 @@
      },
      {
       "text": "L-au prins pe hoț.",
-      "tokens": 7,
+      "tokens": 6,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦l-au⟧",
+       "⟦^⟧⟦l-au⟧",
        "·prins",
        "·pe",
        "·ho",
@@ -119391,24 +119378,22 @@
      },
      {
       "text": "Ne-a invitat la masă.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦ne-a⟧",
        "·invitat",
-       "·la",
-       "·masă",
+       "·la·masă",
        "."
       ]
      },
      {
       "text": "V-a plăcut filmul?",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦v-a⟧",
+       "⟦^⟧⟦v-a⟧",
        "·plăcut",
        "·filmul",
        "?"
@@ -119462,14 +119447,12 @@
      },
      {
       "text": "Și-a cumpărat o mașină.",
-      "tokens": 6,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦și-a⟧",
+       "⟦^⟧⟦și-a⟧",
        "·cumpărat",
-       "·o",
-       "·mașină",
+       "·o·mașină",
        "."
       ]
      },
@@ -119560,14 +119543,13 @@
      },
      {
       "text": "I-l trimit azi.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦i-l⟧",
        "·trimit",
-       "·azi",
-       "."
+       "·azi."
       ]
      },
      {
@@ -119630,12 +119612,11 @@
      },
      {
       "text": "Mi l-a dat ieri.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Mi",
-       "⟦l-a⟧",
-       "·dat",
+       "⟦l-a⟧·dat",
        "·ieri",
        "."
       ]
@@ -119712,14 +119693,13 @@
      },
      {
       "text": "N-a venit nimeni.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦n-a⟧",
        "·venit",
-       "·nimeni",
-       "."
+       "·nimeni."
       ]
      },
      {
@@ -119799,23 +119779,21 @@
      },
      {
       "text": "Nu-l mai văd.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "⟦^⟧",
-       "⟦nu-l⟧",
-       "·mai",
+       "⟦nu-l⟧·mai",
        "·văd",
        "."
       ]
      },
      {
       "text": "Nu-mi place.",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦nu-mi⟧",
+       "⟦^⟧⟦nu-mi⟧",
        "·place."
       ]
      },
@@ -119833,13 +119811,12 @@
      },
      {
       "text": "Nu-s acasă.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦nu-s⟧",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
@@ -119879,11 +119856,10 @@
      },
      {
       "text": "S-ar putea.",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦s-ar⟧·putea",
+       "⟦^⟧⟦s-ar⟧·putea",
        "."
       ]
      },
@@ -119982,13 +119958,12 @@
      },
      {
       "text": "O să-l sun.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "O",
        "⟦să-l⟧",
-       "·sun",
-       "."
+       "·sun."
       ]
      },
      {
@@ -120015,11 +119990,10 @@
      },
      {
       "text": "Ar fi bine s-o știi.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Ar",
-       "·fi",
+       "Ar·fi",
        "·bine",
        "⟦s-o⟧",
        "·știi",
@@ -120039,13 +120013,12 @@
      },
      {
       "text": "Dintr-o dată.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦dintr-o⟧",
-       "·dată",
-       "."
+       "·dată."
       ]
      },
      {
@@ -120083,11 +120056,10 @@
      },
      {
       "text": "De-a lungul râului.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦de-a⟧·lungul",
+       "⟦^⟧⟦de-a⟧·lungul",
        "·râului",
        "."
       ]
@@ -120125,25 +120097,23 @@
      },
      {
       "text": "Pe-un drum lung.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦pe-un⟧",
        "·drum",
-       "·lung",
-       "."
+       "·lung."
       ]
      },
      {
       "text": "Câte-o dată.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Câte",
        "-o",
-       "·dată",
-       "."
+       "·dată."
       ]
      },
      {
@@ -120198,10 +120168,11 @@
      },
      {
       "text": "Adu-mi-o aici.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Adu",
+       "A",
+       "du",
        "-mi",
        "-o",
        "·aici."
@@ -120232,24 +120203,22 @@
      },
      {
       "text": "Ia-l cu tine.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Ia",
        "-l",
-       "·cu·tine",
-       "."
+       "·cu·tine."
       ]
      },
      {
       "text": "Lasă-mă în pace.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Lasă",
        "-mă",
-       "·în",
-       "·pace",
+       "·în·pace",
        "."
       ]
      },
@@ -120321,13 +120290,12 @@
      },
      {
       "text": "Întoarce-te!",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "În",
        "toarce",
-       "-te",
-       "!"
+       "-te!"
       ]
      },
      {
@@ -120343,10 +120311,11 @@
      },
      {
       "text": "Spunându-mi asta, a plecat.",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
-       "Spun",
+       "S",
+       "pun",
        "ându",
        "-mi",
        "·asta",
@@ -120357,12 +120326,11 @@
      },
      {
       "text": "Făcându-se seară.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Fă",
-       "cându",
-       "-se",
+       "cându-se",
        "·seară",
        "."
       ]
@@ -120405,10 +120373,11 @@
     "clitics_literary": [
      {
       "text": "Dusu-s-a.",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
-       "Dus",
+       "D",
+       "us",
        "u",
        "-s",
        "-a",
@@ -120433,12 +120402,12 @@
       "tokens": 6,
       "exact": true,
       "pieces": [
-       "Fost",
+       "F",
+       "ost",
        "-a",
        "·odată",
        "·ca",
-       "·niciodată",
-       "."
+       "·niciodată."
       ]
      },
      {
@@ -120506,10 +120475,11 @@
      },
      {
       "text": "Adu-ți aminte.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Adu",
+       "A",
+       "du",
        "-ți",
        "·aminte",
        "."
@@ -120553,13 +120523,12 @@
      },
      {
       "text": "De-aia am venit.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "⟦^⟧",
        "⟦de-aia⟧",
-       "·am",
-       "·venit",
+       "·am·venit",
        "."
       ]
      },
@@ -120660,11 +120629,10 @@
      },
      {
       "text": "Ce-i asta?",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦ce-i⟧",
+       "⟦^⟧⟦ce-i⟧",
        "·asta?"
       ]
      },
@@ -120772,12 +120740,11 @@
      },
      {
       "text": "Sa-mi spui.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "⟦^⟧",
-       "⟦~⟧⟦să-mi⟧",
-       "·spui",
+       "⟦~⟧⟦să-mi⟧·spui",
        "."
       ]
      },
@@ -120838,11 +120805,10 @@
      },
      {
       "text": "S–a dus.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "⟦^⟧",
-       "⟦–⟧",
+       "⟦^⟧⟦–⟧",
        "⟦s-a⟧·dus",
        "."
       ]
@@ -120871,13 +120837,12 @@
      },
      {
       "text": "Sa dus acasă.",
-      "tokens": 4,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Sa",
        "·dus",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
@@ -120919,26 +120884,24 @@
      },
      {
       "text": "Casa sa. S-a dus acasă.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Casa",
        "·sa",
        ".⟦^⟧⟦s-a⟧",
        "·dus",
-       "·acasă",
-       "."
+       "·acasă."
       ]
      },
      {
       "text": "Merg la mare. L-a văzut.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Merg",
        "·la·mare",
-       ".⟦^⟧",
-       "⟦l-a⟧",
+       ".⟦^⟧⟦l-a⟧",
        "·văzut",
        "."
       ]
@@ -121145,11 +121108,12 @@
      },
      {
       "text": "anti-COVID",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "anti",
-       "-CO",
+       "-",
+       "CO",
        "VID"
       ]
      },
@@ -121219,13 +121183,12 @@
      },
      {
       "text": "Dându-și seama că n-are timp, s-a grăbit să-i scrie.",
-      "tokens": 11,
+      "tokens": 10,
       "exact": true,
       "pieces": [
        "D",
        "ându-și",
-       "·seama",
-       "·că",
+       "·seama·că",
        "⟦n-⟧are",
        "·timp",
        ",⟦s-a⟧",
@@ -121237,7 +121200,7 @@
      },
      {
       "text": "Spune-mi ce-ai făcut și nu-ți mai face griji.",
-      "tokens": 10,
+      "tokens": 9,
       "exact": true,
       "pieces": [
        "Spune",
@@ -121246,15 +121209,14 @@
        "·făcut",
        "·și",
        "⟦nu-ți⟧",
-       "·mai",
-       "·face",
+       "·mai·face",
        "·griji",
        "."
       ]
      },
      {
       "text": "De-a lungul anilor, și-au construit singuri casa.",
-      "tokens": 8,
+      "tokens": 7,
       "exact": true,
       "pieces": [
        "⟦^⟧",
@@ -121263,8 +121225,7 @@
        "⟦și-au⟧",
        "·construit",
        "·singuri",
-       "·casa",
-       "."
+       "·casa."
       ]
      },
      {
@@ -121304,25 +121265,23 @@
      },
      {
       "text": "Nu știu dacă mi-ar plăcea să mă mut într-o țară străină.",
-      "tokens": 11,
+      "tokens": 9,
       "exact": true,
       "pieces": [
        "Nu",
-       "·știu",
-       "·dacă",
+       "·știu·dacă",
        "⟦mi-ar⟧",
        "·plăcea",
        "·să·mă",
        "·mut",
-       "⟦într-o⟧",
-       "·țară",
+       "⟦într-o⟧·țară",
        "·străină",
        "."
       ]
      },
      {
       "text": "Ți-am spus de o mie de ori: nu-l mai lăsa să-și facă de cap.",
-      "tokens": 13,
+      "tokens": 12,
       "exact": true,
       "pieces": [
        "⟦^⟧",
@@ -121332,8 +121291,7 @@
        "·mie",
        "·de·ori",
        ":",
-       "⟦nu-l⟧",
-       "·mai",
+       "⟦nu-l⟧·mai",
        "·lăsa",
        "⟦să-și⟧·facă",
        "·de·cap",
@@ -121366,10 +121324,11 @@
      },
      {
       "text": "Stiinta si tara",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Stiinta",
+       "Sti",
+       "inta",
        "·si",
        "·tara"
       ]
@@ -121389,10 +121348,11 @@
      },
      {
       "text": "fată față",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
-       "fată",
+       "f",
+       "ată",
        "·față"
       ]
      },
@@ -121487,10 +121447,11 @@
      },
      {
       "text": "Târgu Mureș",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Târ",
+       "T",
+       "âr",
        "gu",
        "·Mureș"
       ]
@@ -121505,11 +121466,12 @@
      },
      {
       "text": "Munții Făgăraș",
-      "tokens": 2,
+      "tokens": 3,
       "exact": true,
       "pieces": [
        "Munții",
-       "·Făgăraș"
+       "·Făgă",
+       "raș"
       ]
      },
      {
@@ -121692,10 +121654,11 @@
      },
      {
       "text": "OUG nr. 155/2024",
-      "tokens": 11,
+      "tokens": 12,
       "exact": true,
       "pieces": [
-       "OUG",
+       "O",
+       "UG",
        "·nr.",
        "·",
        "1",
@@ -121710,10 +121673,11 @@
      },
      {
       "text": "Monitorul Oficial al României, Partea I",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
-       "Monitorul",
+       "Mon",
+       "itorul",
        "·Oficial",
        "·al·României",
        ",·Partea",
@@ -121736,12 +121700,11 @@
      },
      {
       "text": "Codul de procedură civilă",
-      "tokens": 3,
+      "tokens": 2,
       "exact": true,
       "pieces": [
        "Codul",
-       "·de·procedură",
-       "·civilă"
+       "·de·procedură·civilă"
       ]
      },
      {
@@ -121762,24 +121725,26 @@
     "romgleza_tech": [
      {
       "text": "Am făcut deploy pe staging.",
-      "tokens": 6,
+      "tokens": 7,
       "exact": true,
       "pieces": [
        "Am",
        "·făcut",
        "·deploy",
        "·pe",
-       "·staging",
+       "·sta",
+       "ging",
        "."
       ]
      },
      {
       "text": "fine-tuning-ul modelului",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
        "fine",
-       "-tun",
+       "-t",
+       "un",
        "ing",
        "-ul",
        "·modelului"
@@ -121940,10 +121905,11 @@
      },
      {
       "text": "Monitorul Oficial al României",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Monitorul",
+       "Mon",
+       "itorul",
        "·Oficial",
        "·al·României"
       ]
@@ -122010,13 +121976,12 @@
      },
      {
       "text": "De asemenea, s-a stabilit că nu e cazul.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "De·asemenea,",
        "⟦s-a⟧·stabilit",
-       "·că",
-       "·nu·e",
+       "·că·nu·e",
        "·cazul",
        "."
       ]
@@ -122086,11 +122051,11 @@
        "M",
        "âine",
        "·dimineață",
-       "·plecăm",
+       "·ple",
+       "căm",
        "·spre",
        "·munte",
-       "·cu",
-       "·trenul",
+       "·cu·trenul",
        "·de·la·ora",
        "·opt",
        "."
@@ -122098,14 +122063,13 @@
      },
      {
       "text": "Legea intră în vigoare la trei zile de la publicare.",
-      "tokens": 8,
+      "tokens": 7,
       "exact": true,
       "pieces": [
        "Legea",
        "·intră",
        "·în·vigoare",
-       "·la",
-       "·trei",
+       "·la·trei",
        "·zile·de·la",
        "·publicare",
        "."
@@ -122113,12 +122077,11 @@
      },
      {
       "text": "Nu știu dacă o să reușim să terminăm proiectul până vineri.",
-      "tokens": 13,
+      "tokens": 12,
       "exact": true,
       "pieces": [
        "Nu",
-       "·știu",
-       "·dacă",
+       "·știu·dacă",
        "·o·să",
        "·reuș",
        "im",
@@ -122200,16 +122163,18 @@
      },
      {
       "text": "The quick brown fox jumps over the lazy dog.",
-      "tokens": 9,
+      "tokens": 11,
       "exact": true,
       "pieces": [
        "The",
        "·quick",
        "·brown",
        "·fox",
-       "·jumps",
+       "·jum",
+       "ps",
        "·over·the",
-       "·lazy",
+       "·la",
+       "zy",
        "·dog",
        "."
       ]
@@ -122299,7 +122264,7 @@
      },
      {
       "text": "if err != nil { return err }",
-      "tokens": 12,
+      "tokens": 13,
       "exact": true,
       "pieces": [
        "if",
@@ -122313,12 +122278,13 @@
        "·return",
        "·er",
        "r",
-       "·}"
+       "·",
+       "}"
       ]
      },
      {
       "text": "<div class=\"container\">",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
        "<",
@@ -122327,7 +122293,8 @@
        "=\"",
        "con",
        "tainer",
-       "\">"
+       "\"",
+       ">"
       ]
      }
     ],
@@ -122349,10 +122316,11 @@
      },
      {
       "text": "\tIndentat\n\tpe două rânduri",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
-       "→In",
+       "→",
+       "In",
        "den",
        "tat",
        "↵",
@@ -122374,14 +122342,16 @@
      },
      {
       "text": "CO₂ și H₂O",
-      "tokens": 6,
+      "tokens": 8,
       "exact": true,
       "pieces": [
        "CO",
-       "₂",
+       "‹E2›‹82›",
+       "‹82›",
        "·și",
        "·H",
-       "₂",
+       "‹E2›‹82›",
+       "‹82›",
        "O"
       ]
      },

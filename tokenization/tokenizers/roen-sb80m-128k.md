@@ -1,6 +1,6 @@
 # roen-sb80m-128k
 
-Family: SuperBPE-control · vocabulary `128,000` · **1399** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
+Family: SuperBPE-control · vocabulary `127,999` · **1383** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 
 Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only part of a character · `⟦..⟧` roen clitic unit · `│` separates tokens. Exact: ✓ decodes back to the same text (after NFC, with ş/ș and ţ/ț as one letter), ✗ something is lost (for example whitespace).
 
@@ -16,22 +16,22 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | oamenii | 1 | ✓ | `oamenii` |
 | frumoasă | 2 | ✓ | `frum │ oasă` |
 | întotdeauna | 2 | ✓ | `înt │ otdeauna` |
-| calculator | 1 | ✓ | `calculator` |
+| calculator | 2 | ✓ | `calcul │ ator` |
 | dezvoltare | 1 | ✓ | `dezvoltare` |
 | învățământ | 2 | ✓ | `învăță │ mânt` |
 | sănătate | 3 | ✓ | `să │ nă │ tate` |
 | mulțumesc | 2 | ✓ | `mulț │ umesc` |
-| țară | 1 | ✓ | `țară` |
+| țară | 2 | ✓ | `ț │ ară` |
 
 ## Long and derived words
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| constituționalitate | 2 | ✓ | `constitu │ ționalitate` |
-| neconstituționalitatea | 4 | ✓ | `ne │ constitu │ țion │ alitatea` |
+| constituționalitate | 3 | ✓ | `con │ stitu │ ționalitate` |
+| neconstituționalitatea | 5 | ✓ | `ne │ con │ stitu │ țion │ alitatea` |
 | responsabilitatea | 2 | ✓ | `responsa │ bilitatea` |
 | internaționalizare | 3 | ✓ | `interna │ țion │ alizare` |
-| antiinflaționist | 4 | ✓ | `anti │ inf │ la │ ționist` |
+| antiinflaționist | 5 | ✓ | `anti │ inf │ la │ țion │ ist` |
 | binecuvântare | 3 | ✓ | `bine │ cuvân │ tare` |
 | nemaipomenit | 5 | ✓ | `ne │ ma │ ip │ omen │ it` |
 | dezinformare | 3 | ✓ | `dez │ in │ formare` |
@@ -48,18 +48,18 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | lucrez lucrăm lucraserăm lucrând | 8 | ✓ | `lu │ cre │ z │ ·lucrăm │ ·lucra │ seră │ m │ ·lucrând` |
 | știu știm știuserăm știind | 7 | ✓ | `ști │ u │ ·știm │ ·ști │ useră │ m │ ·știind` |
 | hotărăsc hotărâm hotărâserăm hotărând | 10 | ✓ | `hot │ ără │ sc │ ·hotărâ │ m │ ·hotărâ │ seră │ m │ ·hotăr │ ând` |
-| țară țara țării țărilor | 4 | ✓ | `țară │ ·țara │ ·țării │ ·țărilor` |
+| țară țara țării țărilor | 5 | ✓ | `ț │ ară │ ·țara │ ·țării │ ·țărilor` |
 | pădure pădurea pădurii pădurilor | 5 | ✓ | `pă │ dure │ ·pădurea │ ·pădurii │ ·pădurilor` |
 
 ## Clitics: basics
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| S-a dus acasă. | 4 | ✓ | `S-a │ ·dus │ ·acasă │ .` |
-| L-am văzut ieri. | 5 | ✓ | `L │ -am │ ·văzut │ ·ieri │ .` |
+| S-a dus acasă. | 3 | ✓ | `S-a │ ·dus │ ·acasă.` |
+| L-am văzut ieri. | 4 | ✓ | `L-am │ ·văzut │ ·ieri │ .` |
 | Nu mi-a spus nimic. | 3 | ✓ | `Nu │ ·mi-a·spus │ ·nimic.` |
 | Într-o zi de vară. | 4 | ✓ | `Într-o │ ·zi·de │ ·vară │ .` |
-| N-am timp acum. | 4 | ✓ | `N │ -am │ ·timp │ ·acum.` |
+| N-am timp acum. | 3 | ✓ | `N-am │ ·timp │ ·acum.` |
 | Să-și ia haina. | 5 | ✓ | `Să │ -și │ ·ia │ ·haina │ .` |
 | Spune-mi-o! | 4 | ✓ | `Spune │ -mi │ -o │ !` |
 | Dându-i-le, a plecat. | 6 | ✓ | `D │ ându-i │ -le │ ,·a │ ·plecat │ .` |
@@ -72,17 +72,17 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| M-a sunat aseară. | 5 | ✓ | `M │ -a │ ·sunat │ ·aseară │ .` |
+| M-a sunat aseară. | 4 | ✓ | `M-a │ ·sunat │ ·aseară │ .` |
 | Te-a căutat cineva. | 5 | ✓ | `Te │ -a │ ·căutat │ ·cineva │ .` |
 | L-au prins pe hoț. | 7 | ✓ | `L │ -au │ ·prins │ ·pe │ ·ho │ ț │ .` |
 | I-au scris o scrisoare. | 5 | ✓ | `I │ -au │ ·scris │ ·o·scrisoare │ .` |
-| Ne-a invitat la masă. | 6 | ✓ | `Ne │ -a │ ·invitat │ ·la │ ·masă │ .` |
+| Ne-a invitat la masă. | 5 | ✓ | `Ne │ -a │ ·invitat │ ·la·masă │ .` |
 | V-a plăcut filmul? | 5 | ✓ | `V │ -a │ ·plăcut │ ·filmul │ ?` |
 | Le-am spus adevărul. | 4 | ✓ | `Le │ -am·spus │ ·adevărul │ .` |
 | Ți-am adus ceva. | 4 | ✓ | `Ți │ -am │ ·adus │ ·ceva.` |
 | Mi-ai promis. | 4 | ✓ | `Mi │ -ai │ ·promis │ .` |
 | S-au întâlnit la gară. | 5 | ✓ | `S-au │ ·întâlnit │ ·la │ ·gară │ .` |
-| Și-a cumpărat o mașină. | 6 | ✓ | `Și │ -a │ ·cumpărat │ ·o │ ·mașină │ .` |
+| Și-a cumpărat o mașină. | 5 | ✓ | `Și │ -a │ ·cumpărat │ ·o·mașină │ .` |
 | Și-au luat rămas-bun. | 6 | ✓ | `Și │ -au │ ·luat │ ·rămas │ -bun │ .` |
 | V-ați gândit bine? | 5 | ✓ | `V │ -ați │ ·gândit │ ·bine │ ?` |
 | Ne-ați ajutat mult. | 4 | ✓ | `Ne │ -ați │ ·ajutat │ ·mult.` |
@@ -95,36 +95,36 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | Mi-l dai și mie? | 6 | ✓ | `Mi │ -l │ ·dai │ ·și │ ·mie │ ?` |
 | Ți-o dau mâine. | 5 | ✓ | `Ți │ -o │ ·dau │ ·mâine │ .` |
-| I-l trimit azi. | 5 | ✓ | `I │ -l │ ·trimit │ ·azi │ .` |
+| I-l trimit azi. | 4 | ✓ | `I │ -l │ ·trimit │ ·azi.` |
 | Ni-l prezintă directorul. | 5 | ✓ | `Ni │ -l │ ·prezintă │ ·directorul │ .` |
 | Vi-l recomand. | 4 | ✓ | `Vi │ -l │ ·recomand │ .` |
 | Li-l arăt eu. | 4 | ✓ | `Li │ -l │ ·arăt │ ·eu.` |
 | Mi-i aduce fratele. | 5 | ✓ | `Mi │ -i │ ·aduce │ ·fratele │ .` |
 | Ți-le dau înapoi. | 5 | ✓ | `Ți │ -le │ ·dau │ ·înapoi │ .` |
-| Mi l-a dat ieri. | 5 | ✓ | `Mi │ ·l-a │ ·dat │ ·ieri │ .` |
+| Mi l-a dat ieri. | 4 | ✓ | `Mi │ ·l-a·dat │ ·ieri │ .` |
 | Ți l-am trimis. | 4 | ✓ | `Ți │ ·l-am │ ·trimis │ .` |
-| Nu ți le-am dat. | 5 | ✓ | `Nu │ ·ți │ ·le-am │ ·dat │ .` |
+| Nu ți le-am dat. | 4 | ✓ | `Nu │ ·ți │ ·le-am │ ·dat.` |
 | Și l-a asumat. | 4 | ✓ | `Și │ ·l-a │ ·asumat │ .` |
-| Să mi-l dai. | 5 | ✓ | `Să │ ·mi │ -l │ ·dai │ .` |
+| Să mi-l dai. | 4 | ✓ | `Să │ ·mi-l │ ·dai │ .` |
 | Nu mi-o mai cere. | 5 | ✓ | `Nu │ ·mi-o │ ·mai │ ·cere │ .` |
 
 ## Clitics: negation (n-am, nu-i, nu-mi)
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| N-am înțeles. | 4 | ✓ | `N │ -am │ ·înțeles │ .` |
-| N-a venit nimeni. | 5 | ✓ | `N │ -a │ ·venit │ ·nimeni │ .` |
+| N-am înțeles. | 3 | ✓ | `N-am │ ·înțeles │ .` |
+| N-a venit nimeni. | 4 | ✓ | `N │ -a │ ·venit │ ·nimeni.` |
 | N-au plecat încă. | 5 | ✓ | `N │ -au │ ·plecat │ ·încă │ .` |
 | N-ai dreptate. | 3 | ✓ | `N │ -ai │ ·dreptate.` |
 | N-ați auzit? | 4 | ✓ | `N │ -ați │ ·auzit │ ?` |
 | N-aș zice asta. | 4 | ✓ | `N │ -aș │ ·zice │ ·asta.` |
 | N-o cunosc. | 4 | ✓ | `N │ -o │ ·cunosc │ .` |
 | N-are rost. | 4 | ✓ | `N │ -are │ ·rost │ .` |
-| Nu-i nimic. | 3 | ✓ | `Nu │ -i │ ·nimic.` |
+| Nu-i nimic. | 2 | ✓ | `Nu-i │ ·nimic.` |
 | Nu-l mai văd. | 5 | ✓ | `Nu │ -l │ ·mai │ ·văd │ .` |
 | Nu-mi place. | 3 | ✓ | `Nu │ -mi │ ·place.` |
 | Nu-ți face griji. | 5 | ✓ | `Nu │ -ți │ ·face │ ·griji │ .` |
-| Nu-s acasă. | 4 | ✓ | `Nu │ -s │ ·acasă │ .` |
+| Nu-s acasă. | 3 | ✓ | `Nu │ -s │ ·acasă.` |
 | N-o să meargă. | 4 | ✓ | `N │ -o │ ·să·meargă │ .` |
 
 ## Clitics: conditional, future, subjunctive (m-aș, s-ar, să-l, s-o)
@@ -133,26 +133,26 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | M-aș bucura. | 4 | ✓ | `M │ -aș │ ·bucura │ .` |
 | L-aș întreba. | 4 | ✓ | `L │ -aș │ ·întreba │ .` |
-| S-ar putea. | 3 | ✓ | `S │ -ar·putea │ .` |
+| S-ar putea. | 2 | ✓ | `S-ar·putea │ .` |
 | I-ar plăcea. | 4 | ✓ | `I │ -ar │ ·plăcea │ .` |
 | Ne-am duce dacă am putea. | 5 | ✓ | `Ne-am │ ·duce │ ·dacă │ ·am·putea │ .` |
 | V-ați supăra? | 5 | ✓ | `V │ -ați │ ·supă │ ra │ ?` |
 | Să-mi spui tot. | 5 | ✓ | `Să │ -mi │ ·spui │ ·tot │ .` |
-| Să-ți fie de bine. | 5 | ✓ | `Să │ -ți │ ·fie │ ·de │ ·bine.` |
+| Să-ți fie de bine. | 4 | ✓ | `Să │ -ți │ ·fie·de │ ·bine.` |
 | Să-i spunem. | 4 | ✓ | `Să │ -i │ ·spunem │ .` |
 | Să-l chemăm. | 5 | ✓ | `Să │ -l │ ·che │ măm │ .` |
 | Să-și facă temele. | 5 | ✓ | `Să │ -și │ ·facă │ ·temele │ .` |
-| O să-l sun. | 4 | ✓ | `O │ ·să-l │ ·sun │ .` |
+| O să-l sun. | 3 | ✓ | `O │ ·să-l │ ·sun.` |
 | Am să-ți scriu. | 4 | ✓ | `Am │ ·să-ți │ ·scriu │ .` |
 | Hai s-o facem! | 4 | ✓ | `Hai │ ·s-o │ ·facem │ !` |
-| Ar fi bine s-o știi. | 6 | ✓ | `Ar │ ·fi │ ·bine │ ·s-o │ ·știi │ .` |
+| Ar fi bine s-o știi. | 5 | ✓ | `Ar·fi │ ·bine │ ·s-o │ ·știi │ .` |
 
 ## Clitics: prepositions and articles (într-un, de-a, pe-un)
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | Într-un an. | 2 | ✓ | `Într-un │ ·an.` |
-| Dintr-o dată. | 4 | ✓ | `Dintr │ -o │ ·dată │ .` |
+| Dintr-o dată. | 3 | ✓ | `Dintr │ -o │ ·dată.` |
 | Printr-un miracol. | 4 | ✓ | `Printr │ -un │ ·miracol │ .` |
 | Printr-o fereastră. | 4 | ✓ | `Printr │ -o │ ·fereastră │ .` |
 | Dintr-un motiv. | 4 | ✓ | `Dintr │ -un │ ·motiv │ .` |
@@ -160,10 +160,10 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Pe-a doua zi. | 4 | ✓ | `Pe │ -a │ ·doua │ ·zi.` |
 | De-a dreptul. | 4 | ✓ | `De │ -a │ ·dreptul │ .` |
 | De-un an. | 3 | ✓ | `De │ -un │ ·an.` |
-| Pe-un drum lung. | 5 | ✓ | `Pe │ -un │ ·drum │ ·lung │ .` |
-| Câte-o dată. | 4 | ✓ | `Câte │ -o │ ·dată │ .` |
+| Pe-un drum lung. | 4 | ✓ | `Pe │ -un │ ·drum │ ·lung.` |
+| Câte-o dată. | 3 | ✓ | `Câte │ -o │ ·dată.` |
 | Într-însul. | 4 | ✓ | `Într │ -în │ sul │ .` |
-| La-nceput a fost cuvântul. | 5 | ✓ | `La │ -nceput │ ·a·fost │ ·cuvântul │ .` |
+| La-nceput a fost cuvântul. | 6 | ✓ | `La │ -n │ ceput │ ·a·fost │ ·cuvântul │ .` |
 
 ## Clitics after the verb: imperative, gerund, infinitive (dă-mi-l, dându-și, a-l)
 
@@ -171,39 +171,39 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | Spune-mi adevărul! | 4 | ✓ | `Spune │ -mi │ ·adevărul │ !` |
 | Dă-mi-l! | 4 | ✓ | `Dă │ -mi │ -l │ !` |
-| Adu-mi-o aici. | 4 | ✓ | `Adu │ -mi │ -o │ ·aici.` |
+| Adu-mi-o aici. | 5 | ✓ | `A │ du │ -mi │ -o │ ·aici.` |
 | Du-te acasă! | 4 | ✓ | `Du │ -te │ ·acasă │ !` |
 | Uită-te la mine. | 5 | ✓ | `U │ ită │ -te │ ·la·mine │ .` |
-| Ia-l cu tine. | 4 | ✓ | `Ia │ -l │ ·cu·tine │ .` |
-| Lasă-mă în pace. | 5 | ✓ | `Lasă │ -mă │ ·în │ ·pace │ .` |
+| Ia-l cu tine. | 3 | ✓ | `Ia │ -l │ ·cu·tine.` |
+| Lasă-mă în pace. | 4 | ✓ | `Lasă │ -mă │ ·în·pace │ .` |
 | Fă-o acum. | 3 | ✓ | `Fă │ -o │ ·acum.` |
 | Spuneți-mi! | 4 | ✓ | `Spune │ ți │ -mi │ !` |
 | Dați-mi-le! | 5 | ✓ | `Da │ ți │ -mi │ -le │ !` |
 | Zi-i ce vrei. | 4 | ✓ | `Zi │ -i │ ·ce·vrei │ .` |
 | Las-o baltă. | 4 | ✓ | `Las │ -o │ ·bal │ tă.` |
 | Ajută-ne! | 4 | ✓ | `A │ jută │ -ne │ !` |
-| Întoarce-te! | 4 | ✓ | `În │ toarce │ -te │ !` |
+| Întoarce-te! | 3 | ✓ | `În │ toarce │ -te!` |
 | Gândește-te bine. | 4 | ✓ | `G │ ândește │ -te │ ·bine.` |
-| Spunându-mi asta, a plecat. | 7 | ✓ | `Spun │ ându │ -mi │ ·asta │ ,·a │ ·plecat │ .` |
-| Făcându-se seară. | 5 | ✓ | `Fă │ cându │ -se │ ·seară │ .` |
+| Spunându-mi asta, a plecat. | 8 | ✓ | `S │ pun │ ându │ -mi │ ·asta │ ,·a │ ·plecat │ .` |
+| Făcându-se seară. | 4 | ✓ | `Fă │ cându-se │ ·seară │ .` |
 | Dându-și seama de greșeală. | 5 | ✓ | `D │ ându-și │ ·seama·de │ ·greșeală │ .` |
-| Fără a-l întreba. | 5 | ✓ | `Fără │ ·a │ -l │ ·întreba │ .` |
+| Fără a-l întreba. | 4 | ✓ | `Fără │ ·a-l │ ·întreba │ .` |
 | Înainte de a-și da seama. | 4 | ✓ | `Înainte │ ·de·a-și │ ·da·seama │ .` |
 
 ## Clitics: literary inversion and possessive dative (văzutu-l-am, inima-mi)
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| Dusu-s-a. | 5 | ✓ | `Dus │ u │ -s │ -a │ .` |
+| Dusu-s-a. | 6 | ✓ | `D │ us │ u │ -s │ -a │ .` |
 | Văzutu-l-am. | 6 | ✓ | `Vă │ zut │ u │ -l │ -am │ .` |
-| Fost-a odată ca niciodată. | 6 | ✓ | `Fost │ -a │ ·odată │ ·ca │ ·niciodată │ .` |
+| Fost-a odată ca niciodată. | 6 | ✓ | `F │ ost │ -a │ ·odată │ ·ca │ ·niciodată.` |
 | Inima-mi bate. | 4 | ✓ | `Inima │ -mi │ ·bate │ .` |
 | Mama-ți spune. | 4 | ✓ | `Mama │ -ți │ ·spune │ .` |
 | Casa-i mare. | 3 | ✓ | `Casa │ -i │ ·mare.` |
 | Uite-l! | 3 | ✓ | `Uite │ -l │ !` |
 | Iată-l! | 3 | ✓ | `Iată │ -l │ !` |
 | Iat-o! | 4 | ✓ | `I │ at │ -o │ !` |
-| Adu-ți aminte. | 4 | ✓ | `Adu │ -ți │ ·aminte │ .` |
+| Adu-ți aminte. | 5 | ✓ | `A │ du │ -ți │ ·aminte │ .` |
 
 ## Clitics: colloquial elision (c-am, de-aia, mi-e, care-i)
 
@@ -212,23 +212,23 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | C-am zis eu. | 4 | ✓ | `C │ -am │ ·zis │ ·eu.` |
 | C-o să plouă. | 5 | ✓ | `C │ -o │ ·să │ ·plouă │ .` |
 | Că-i frig. | 4 | ✓ | `Că │ -i │ ·frig │ .` |
-| De-aia am venit. | 5 | ✓ | `De │ -aia │ ·am │ ·venit │ .` |
+| De-aia am venit. | 4 | ✓ | `De │ -aia │ ·am·venit │ .` |
 | D-aia. | 3 | ✓ | `D │ -aia │ .` |
 | De-acum înainte. | 4 | ✓ | `De │ -acum │ ·înainte │ .` |
 | Pe-acolo. | 3 | ✓ | `Pe │ -acolo │ .` |
 | P-aici. | 3 | ✓ | `P │ -aici │ .` |
 | Ca-n povești. | 4 | ✓ | `Ca │ -n │ ·povești │ .` |
 | Pân-acum. | 4 | ✓ | `P │ ân │ -acum │ .` |
-| Mi-e foame. | 4 | ✓ | `Mi │ -e │ ·foame │ .` |
+| Mi-e foame. | 3 | ✓ | `Mi-e │ ·foame │ .` |
 | Ți-e dor de casă? | 5 | ✓ | `Ți │ -e │ ·dor │ ·de·casă │ ?` |
 | Care-i problema? | 4 | ✓ | `Care │ -i │ ·problema │ ?` |
-| Ce-i asta? | 3 | ✓ | `Ce │ -i │ ·asta?` |
+| Ce-i asta? | 2 | ✓ | `Ce-i │ ·asta?` |
 | Cine-a fost? | 3 | ✓ | `Cine │ -a·fost │ ?` |
 | Unde-ai fost? | 4 | ✓ | `Unde │ -ai │ ·fost │ ?` |
 | Cum ți-a mers? | 4 | ✓ | `Cum │ ·ți-a │ ·mers │ ?` |
 | Când l-ai văzut? | 4 | ✓ | `Când │ ·l-ai │ ·văzut │ ?` |
 | Mi-s dragi. | 4 | ✓ | `Mi │ -s │ ·dragi │ .` |
-| Nu-i așa? | 4 | ✓ | `Nu │ -i │ ·așa │ ?` |
+| Nu-i așa? | 3 | ✓ | `Nu-i │ ·așa │ ?` |
 
 ## Clitics: capitals, missing diacritics, dash and apostrophe variants
 
@@ -244,9 +244,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Dandu-i-le. | 4 | ✓ | `D │ andu-i │ -le │ .` |
 | Sa-si ia haina. | 5 | ✓ | `Sa │ -si │ ·ia │ ·haina │ .` |
 | S–a dus. | 4 | ✓ | `S │ –a │ ·dus │ .` |
-| S‑a dus. | 4 | ✓ | `S │ ‑a │ ·dus │ .` |
+| S‑a dus. | 5 | ✓ | `S │ ‑ │ a │ ·dus │ .` |
 | S - a dus. | 4 | ✓ | `S │ ·-·a │ ·dus │ .` |
-| Sa dus acasă. | 4 | ✓ | `Sa │ ·dus │ ·acasă │ .` |
+| Sa dus acasă. | 3 | ✓ | `Sa │ ·dus │ ·acasă.` |
 | S'a dus. | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | Într'o zi. | 3 | ✓ | `Într │ 'o │ ·zi.` |
 
@@ -254,9 +254,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| Ia cartea. I-a dat cartea. | 7 | ✓ | `Ia │ ·cartea │ .·I │ -a │ ·dat │ ·cartea │ .` |
-| Casa sa. S-a dus acasă. | 6 | ✓ | `Casa │ ·sa │ .·S-a │ ·dus │ ·acasă │ .` |
-| Merg la mare. L-a văzut. | 6 | ✓ | `Merg │ ·la·mare │ .·L │ -a │ ·văzut │ .` |
+| Ia cartea. I-a dat cartea. | 6 | ✓ | `Ia │ ·cartea │ .·I-a │ ·dat │ ·cartea │ .` |
+| Casa sa. S-a dus acasă. | 5 | ✓ | `Casa │ ·sa │ .·S-a │ ·dus │ ·acasă.` |
+| Merg la mare. L-a văzut. | 5 | ✓ | `Merg │ ·la·mare │ .·L-a │ ·văzut │ .` |
 | Mama. M-am dus. | 4 | ✓ | `Mama │ .·M-am │ ·dus │ .` |
 | Nea Ion. Ne-a sunat. | 6 | ✓ | `Nea │ ·Ion │ .·Ne │ -a │ ·sunat │ .` |
 | Vă rog. V-a sunat cineva. | 7 | ✓ | `Vă │ ·rog │ .·V │ -a │ ·sunat │ ·cineva │ .` |
@@ -290,14 +290,14 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | Nu mi-a spus nimeni că s-a mutat într-un alt oraș. | 9 | ✓ | `Nu │ ·mi-a·spus │ ·nimeni │ ·că │ ·s-a·mutat │ ·într-un │ ·alt │ ·oraș │ .` |
 | Dacă l-aș fi știut, i-aș fi spus să nu se ducă. | 10 | ✓ | `Dacă │ ·l │ -aș·fi │ ·știut │ ,·i │ -aș·fi │ ·spus │ ·să·nu·se │ ·ducă │ .` |
-| Mi-a zis c-o să mi-l aducă mâine, dar n-a mai venit. | 12 | ✓ | `Mi-a │ ·zis │ ·c-o │ ·să │ ·mi │ -l │ ·aducă │ ·mâine │ ,·dar │ ·n-a·mai │ ·venit │ .` |
-| Dându-și seama că n-are timp, s-a grăbit să-i scrie. | 11 | ✓ | `D │ ându-și │ ·seama │ ·că │ ·n-are │ ·timp │ ,·s-a │ ·grăbit │ ·să-i │ ·scrie │ .` |
-| Spune-mi ce-ai făcut și nu-ți mai face griji. | 11 | ✓ | `Spune │ -mi │ ·ce │ -ai │ ·făcut │ ·și·nu │ -ți │ ·mai │ ·face │ ·griji │ .` |
-| De-a lungul anilor, și-au construit singuri casa. | 8 | ✓ | `De-a·lungul │ ·anilor │ ,·și │ -au │ ·construit │ ·singuri │ ·casa │ .` |
+| Mi-a zis c-o să mi-l aducă mâine, dar n-a mai venit. | 11 | ✓ | `Mi-a │ ·zis │ ·c-o │ ·să │ ·mi-l │ ·aducă │ ·mâine │ ,·dar │ ·n-a·mai │ ·venit │ .` |
+| Dându-și seama că n-are timp, s-a grăbit să-i scrie. | 10 | ✓ | `D │ ându-și │ ·seama·că │ ·n-are │ ·timp │ ,·s-a │ ·grăbit │ ·să-i │ ·scrie │ .` |
+| Spune-mi ce-ai făcut și nu-ți mai face griji. | 10 | ✓ | `Spune │ -mi │ ·ce │ -ai │ ·făcut │ ·și·nu │ -ți │ ·mai·face │ ·griji │ .` |
+| De-a lungul anilor, și-au construit singuri casa. | 6 | ✓ | `De-a·lungul │ ·anilor │ ,·și-au │ ·construit │ ·singuri │ ·casa.` |
 | Te-am căutat peste tot, dar n-am reușit să te găsesc. | 10 | ✓ | `Te │ -am │ ·căutat │ ·peste·tot │ ,·dar │ ·n-am │ ·reușit │ ·să·te │ ·găsesc │ .` |
 | Ia-l de mână și du-l acasă, că s-a făcut târziu. | 11 | ✓ | `Ia │ -l │ ·de·mână │ ·și │ ·du │ -l │ ·acasă │ ,·că │ ·s-a·făcut │ ·târziu │ .` |
-| Nu știu dacă mi-ar plăcea să mă mut într-o țară străină. | 11 | ✓ | `Nu │ ·știu │ ·dacă │ ·mi-ar │ ·plăcea │ ·să·mă │ ·mut │ ·într-o │ ·țară │ ·străină │ .` |
-| Ți-am spus de o mie de ori: nu-l mai lăsa să-și facă de cap. | 13 | ✓ | `Ți │ -am·spus │ ·de·o │ ·mie │ ·de·ori │ : │ ·nu-l │ ·mai │ ·lăsa │ ·să-și │ ·facă │ ·de·cap │ .` |
+| Nu știu dacă mi-ar plăcea să mă mut într-o țară străină. | 9 | ✓ | `Nu │ ·știu·dacă │ ·mi-ar │ ·plăcea │ ·să·mă │ ·mut │ ·într-o·țară │ ·străină │ .` |
+| Ți-am spus de o mie de ori: nu-l mai lăsa să-și facă de cap. | 12 | ✓ | `Ți │ -am·spus │ ·de·o │ ·mie │ ·de·ori │ : │ ·nu-l │ ·mai │ ·lăsa │ ·să-și·facă │ ·de·cap │ .` |
 
 ## Diacritics: comma-below, cedilla, none, capitals
 
@@ -305,12 +305,12 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | Știința și țara | 4 | ✓ | `Ști │ ința │ ·și │ ·țara` |
 | Ştiinţa şi ţara | 4 | ✓ | `Ști │ ința │ ·și │ ·țara` |
-| Stiinta si tara | 3 | ✓ | `Stiinta │ ·si │ ·tara` |
+| Stiinta si tara | 4 | ✓ | `Sti │ inta │ ·si │ ·tara` |
 | ȘTIINȚA ȘI ȚARA | 6 | ✓ | `ȘT │ II │ NȚA │ ·ȘI │ ·Ț │ ARA` |
-| fată față | 2 | ✓ | `fată │ ·față` |
+| fată față | 3 | ✓ | `f │ ată │ ·față` |
 | pește peste | 2 | ✓ | `pește │ ·peste` |
 | mână mana | 2 | ✓ | `mână │ ·mana` |
-| rău rau | 2 | ✓ | `rău │ ·rau` |
+| rău rau | 3 | ✓ | `ră │ u │ ·rau` |
 | Țepeș | 3 | ✓ | `Ț │ e │ peș` |
 | Ţepeş | 3 | ✓ | `Ț │ e │ peș` |
 
@@ -322,9 +322,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Mihai Eminescu | 1 | ✓ | `Mihai·Eminescu` |
 | Cluj-Napoca | 2 | ✓ | `Cluj │ -Napoca` |
 | Bistrița-Năsăud | 6 | ✓ | `B │ istri │ ța │ -N │ ă │ săud` |
-| Târgu Mureș | 3 | ✓ | `Târ │ gu │ ·Mureș` |
+| Târgu Mureș | 4 | ✓ | `T │ âr │ gu │ ·Mureș` |
 | Dunărea | 1 | ✓ | `Dunărea` |
-| Munții Făgăraș | 2 | ✓ | `Munții │ ·Făgăraș` |
+| Munții Făgăraș | 3 | ✓ | `Munții │ ·Făgă │ raș` |
 | Iași | 2 | ✓ | `Ia │ și` |
 | Timișoara | 2 | ✓ | `T │ imișoara` |
 | Constanța | 1 | ✓ | `Constanța` |
@@ -348,23 +348,23 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | Art. 5 alin. (2) lit. b) | 7 | ✓ | `Art. │ · │ 5 │ ·alin.·( │ 2 │ )·lit. │ ·b)` |
-| OUG nr. 155/2024 | 11 | ✓ | `OUG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
-| Monitorul Oficial al României, Partea I | 5 | ✓ | `Monitorul │ ·Oficial │ ·al·României │ ,·Partea │ ·I` |
+| OUG nr. 155/2024 | 12 | ✓ | `O │ UG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
+| Monitorul Oficial al României, Partea I | 6 | ✓ | `Mon │ itorul │ ·Oficial │ ·al·României │ ,·Partea │ ·I` |
 | în termen de 30 de zile lucrătoare | 7 | ✓ | `în │ ·termen·de │ · │ 3 │ 0 │ ·de·zile │ ·lucrătoare` |
-| Codul de procedură civilă | 3 | ✓ | `Codul │ ·de·procedură │ ·civilă` |
+| Codul de procedură civilă | 2 | ✓ | `Codul │ ·de·procedură·civilă` |
 | hotărârea definitivă și irevocabilă | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·și │ ·irevoca │ bilă` |
 
 ## Romanian-English mix (tech)
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| Am făcut deploy pe staging. | 6 | ✓ | `Am │ ·făcut │ ·deploy │ ·pe │ ·staging │ .` |
-| fine-tuning-ul modelului | 5 | ✓ | `fine │ -tun │ ing │ -ul │ ·modelului` |
+| Am făcut deploy pe staging. | 7 | ✓ | `Am │ ·făcut │ ·deploy │ ·pe │ ·sta │ ging │ .` |
+| fine-tuning-ul modelului | 6 | ✓ | `fine │ -t │ un │ ing │ -ul │ ·modelului` |
 | un meeting cu stakeholderii | 6 | ✓ | `un │ ·meeting │ ·cu │ ·stake │ hol │ derii` |
 | click pe butonul de login | 4 | ✓ | `click │ ·pe·butonul │ ·de │ ·login` |
-| upload-ul fișierului | 3 | ✓ | `upload │ -ul │ ·fișierului` |
+| upload-ul fișierului | 4 | ✓ | `up │ load │ -ul │ ·fișierului` |
 | am dat push pe branch | 5 | ✓ | `am │ ·dat │ ·push │ ·pe │ ·branch` |
-| release-ul de vineri | 4 | ✓ | `rele │ ase │ -ul·de │ ·vineri` |
+| release-ul de vineri | 4 | ✓ | `rele │ ase │ -ul │ ·de·vineri` |
 
 ## Multi-word expressions (de asemenea, în ceea ce privește)
 
@@ -380,14 +380,14 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | în primul rând | 2 | ✓ | `în │ ·primul·rând` |
 | la nivel național | 3 | ✓ | `la │ ·nivel │ ·național` |
 | în cazul în care | 2 | ✓ | `în │ ·cazul·în·care` |
-| Monitorul Oficial al României | 3 | ✓ | `Monitorul │ ·Oficial │ ·al·României` |
+| Monitorul Oficial al României | 4 | ✓ | `Mon │ itorul │ ·Oficial │ ·al·României` |
 | Uniunea Europeană | 2 | ✓ | `Uniunea │ ·Europeană` |
 | Banca Națională a României | 3 | ✓ | `Banca │ ·Națională │ ·a·României` |
 | Curtea Constituțională | 2 | ✓ | `Curtea │ ·Constituțională` |
 | în termen de 30 de zile | 6 | ✓ | `în │ ·termen·de │ · │ 3 │ 0 │ ·de·zile` |
 | potrivit legii | 2 | ✓ | `potrivit │ ·legii` |
 | s-a dus într-o zi la București | 4 | ✓ | `s-a │ ·dus │ ·într-o·zi │ ·la·București` |
-| De asemenea, s-a stabilit că nu e cazul. | 6 | ✓ | `De·asemenea, │ ·s-a·stabilit │ ·că │ ·nu·e │ ·cazul │ .` |
+| De asemenea, s-a stabilit că nu e cazul. | 5 | ✓ | `De·asemenea, │ ·s-a·stabilit │ ·că·nu·e │ ·cazul │ .` |
 | În ceea ce mă privește, n-am nimic de adăugat. | 8 | ✓ | `În │ ·ceea·ce │ ·mă │ ·privește │ ,·n-am │ ·nimic·de │ ·adăugat │ .` |
 | Cu toate acestea, l-am sunat a doua zi. | 5 | ✓ | `Cu·toate·acestea, │ ·l-am │ ·sunat │ ·a·doua │ ·zi.` |
 
@@ -397,9 +397,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | Banca Națională a României a menținut rata dobânzii. | 8 | ✓ | `Banca │ ·Națională │ ·a·României │ ·a │ ·menținut │ ·rata │ ·dobânzii │ .` |
 | Copiii învață la școală despre istoria țării. | 6 | ✓ | `Copiii │ ·învață │ ·la·școală │ ·despre │ ·istoria │ ·țării.` |
-| Mâine dimineață plecăm spre munte cu trenul de la ora opt. | 11 | ✓ | `M │ âine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de·la·ora │ ·opt │ .` |
-| Legea intră în vigoare la trei zile de la publicare. | 8 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la │ ·trei │ ·zile·de·la │ ·publicare │ .` |
-| Nu știu dacă o să reușim să terminăm proiectul până vineri. | 13 | ✓ | `Nu │ ·știu │ ·dacă │ ·o·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
+| Mâine dimineață plecăm spre munte cu trenul de la ora opt. | 11 | ✓ | `M │ âine │ ·dimineață │ ·ple │ căm │ ·spre │ ·munte │ ·cu·trenul │ ·de·la·ora │ ·opt │ .` |
+| Legea intră în vigoare la trei zile de la publicare. | 7 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la·trei │ ·zile·de·la │ ·publicare │ .` |
+| Nu știu dacă o să reușim să terminăm proiectul până vineri. | 12 | ✓ | `Nu │ ·știu·dacă │ ·o·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | Pe malurile Dunării, diminețile aduc mireasma stufului ud. | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
 
 ## English
@@ -410,7 +410,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | internationalization | 3 | ✓ | `interna │ tion │ alization` |
 | doesn't | 3 | ✓ | `do │ es │ n't` |
 | Tokenization splits text into pieces. | 10 | ✓ | `T │ ok │ eni │ zation │ ·spli │ ts │ ·text │ ·into │ ·pieces │ .` |
-| The quick brown fox jumps over the lazy dog. | 9 | ✓ | `The │ ·quick │ ·brown │ ·fox │ ·jumps │ ·over·the │ ·lazy │ ·dog │ .` |
+| The quick brown fox jumps over the lazy dog. | 11 | ✓ | `The │ ·quick │ ·brown │ ·fox │ ·jum │ ps │ ·over·the │ ·la │ zy │ ·dog │ .` |
 | Romanian uses five letters with diacritics. | 9 | ✓ | `Rom │ anian │ ·uses │ ·five │ ·letters │ ·with │ ·diacri │ tics │ .` |
 
 ## Code
@@ -420,16 +420,16 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | def get_user_name(user_id: int) -> str: | 15 | ✓ | `def │ ·get │ _ │ user │ _name │ ( │ user │ _ │ id │ : │ ·int │ ) │ ·-> │ ·str │ :` |
 | for (let i = 0; i < n; i++) { | 16 | ✓ | `for │ ·( │ let │ ·i │ ·= │ · │ 0 │ ; │ ·i │ ·< │ ·n │ ; │ ·i │ ++ │ ) │ ·{` |
 | SELECT * FROM users WHERE id = 42; | 13 | ✓ | `SE │ LECT │ ·* │ ·FROM │ ·users │ ·W │ HERE │ ·id │ ·= │ · │ 4 │ 2 │ ;` |
-| if err != nil { return err } | 12 | ✓ | `if │ ·er │ r │ ·! │ = │ ·n │ il │ ·{ │ ·return │ ·er │ r │ ·}` |
-| <div class="container"> | 7 | ✓ | `< │ div │ ·class │ =" │ con │ tainer │ ">` |
+| if err != nil { return err } | 13 | ✓ | `if │ ·er │ r │ ·! │ = │ ·n │ il │ ·{ │ ·return │ ·er │ r │ · │ }` |
+| <div class="container"> | 8 | ✓ | `< │ div │ ·class │ =" │ con │ tainer │ " │ >` |
 
 ## Whitespace, symbols, emoji
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | Anexa nr. 2            Tabelul 3 | 8 | ✓ | `Anexa │ ·nr. │ · │ 2 │ ············ │ Tabelul │ · │ 3` |
-| →Indentat↵→pe două rânduri | 7 | ✓ | `→In │ den │ tat │ ↵ │ →pe │ ·două │ ·rânduri` |
+| →Indentat↵→pe două rânduri | 8 | ✓ | `→ │ In │ den │ tat │ ↵ │ →pe │ ·două │ ·rânduri` |
 | Mulțumesc! 😊 | 4 | ✓ | `Mulțumesc │ ! │ ·‹F0›‹9F›‹98› │ ‹8A›` |
-| CO₂ și H₂O | 6 | ✓ | `CO │ ₂ │ ·și │ ·H │ ₂ │ O` |
+| CO₂ și H₂O | 8 | ✓ | `CO │ ‹E2›‹82› │ ‹82› │ ·și │ ·H │ ‹E2›‹82› │ ‹82› │ O` |
 | x² + y² = z² | 8 | ✓ | `x │ ² │ ·+ │ ·y │ ² │ ·= │ ·z │ ²` |
 | „citat” – «ghilimele» | 8 | ✓ | `„ │ citat │ ”·– │ ·« │ gh │ ili │ mele │ »` |

@@ -50,13 +50,13 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 9 | ✓ | `O │ UG │ ·nr │ . │ · │ 155 │ / │ 202 │ 4` |
 | [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 9 | ✓ | `O │ UG │ ·nr │ . │ · │ 155 │ / │ 202 │ 4` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 11 | ✓ | `OUG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
-| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 11 | ✓ | `OUG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
-| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `OUG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 12 | ✓ | `·OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 12 | ✓ | `OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 12 | ✓ | `·OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 12 | ✓ | `OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 12 | ✓ | `O │ UG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 12 | ✓ | `O │ UG │ ·nr. │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [bpe-128k-ro70](../tokenizers/bpe-128k-ro70.md) | 12 | ✓ | `OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [roen-128k](../tokenizers/roen-128k.md) | 12 | ✓ | `OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 12 | ✓ | `·OUG │ ·nr │ . │ · │ 1 │ 5 │ 5 │ / │ 2 │ 0 │ 2 │ 4` |
@@ -80,8 +80,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 5 | ✓ | `Monitorul │ ·Oficial │ ·al·României │ ,·Partea │ ·I` |
-| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 5 | ✓ | `Monitorul │ ·Oficial │ ·al·României │ ,·Partea │ ·I` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 6 | ✓ | `Mon │ itorul │ ·Oficial │ ·al·României │ ,·Partea │ ·I` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 6 | ✓ | `Mon │ itorul │ ·Oficial │ ·al·României │ ,·Partea │ ·I` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 6 | ✓ | `Monitorul │ ·Oficial │ ·al·României │ , │ ·Partea │ ·I` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 7 | ✓ | `·Monitorul │ ·Oficial │ ·al │ ·României │ , │ ·Partea │ ·I` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 7 | ✓ | `Monitorul │ ·Oficial │ ·al │ ·României │ , │ ·Partea │ ·I` |
@@ -116,9 +116,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 7 | ✓ | `în │ ·termen·de │ · │ 3 │ 0 │ ·de·zile │ ·lucrătoare` |
 | [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 7 | ✓ | `în │ ·termen·de │ · │ 3 │ 0 │ ·de·zile │ ·lucrătoare` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 7 | ✓ | `în │ ·termen·de │ · │ 3 │ 0 │ ·de·zile │ ·lucrătoare` |
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 7 | ✓ | `în │ ·termen·de │ · │ 3 │ 0 │ ·de·zile │ ·lucrătoare` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 8 | ✓ | `în │ ·termen │ ·de │ · │ 30 │ ·de │ ·zile │ ·lucrătoare` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 9 | ✓ | `în │ ·termen │ ·de │ · │ 3 │ 0 │ ·de │ ·zile │ ·lucrătoare` |
 | [roen-64k](../tokenizers/roen-64k.md) | 9 | ✓ | `în │ ·termen │ ·de │ · │ 3 │ 0 │ ·de │ ·zile │ ·lucrătoare` |
@@ -152,8 +152,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 3 | ✓ | `Codul │ ·de·procedură │ ·civilă` |
-| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 3 | ✓ | `Codul │ ·de·procedură │ ·civilă` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 2 | ✓ | `Codul │ ·de·procedură·civilă` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 2 | ✓ | `Codul │ ·de·procedură·civilă` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 4 | ✓ | `Codul │ ·de │ ·procedură │ ·civilă` |
 | [roen-64k](../tokenizers/roen-64k.md) | 4 | ✓ | `Codul │ ·de │ ·procedură │ ·civilă` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 4 | ✓ | `·Codul │ ·de │ ·procedură │ ·civilă` |
@@ -203,10 +203,10 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-96k](../tokenizers/roen-96k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |
 | [roen-bpe80m-96k](../tokenizers/roen-bpe80m-96k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoca │ bilă` |
-| [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoca │ bilă` |
-| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |
 | [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·și │ ·irevoca │ bilă` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·și │ ·irevoca │ bilă` |
+| [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoca │ bilă` |
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 8 | ✓ | `·hotărârea │ ·definitiv │ ă │ ·și │ ·i │ rev │ oc │ abilă` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 9 | ✓ | `hot │ ă │ r │ â │ rea │ ·definitivă │ ·şi │ ·irevocabil │ ă` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 9 | ✓ | `hot │ ă │ r │ â │ rea │ ·definitivă │ ·şi │ ·irevocabil │ ă` |

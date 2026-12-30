@@ -8,9 +8,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 8 | ✓ | `Banca │ ·Naţională │ ·a·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
 | [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 8 | ✓ | `Banca │ ·Națională │ ·a·României │ ·a │ ·menținut │ ·rata │ ·dobânzii │ .` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 8 | ✓ | `Banca │ ·Națională │ ·a·României │ ·a │ ·menținut │ ·rata │ ·dobânzii │ .` |
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 8 | ✓ | `Banca │ ·Naţională │ ·a·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 9 | ✓ | `Banca │ ·Națională │ ·a │ ·României │ ·a │ ·menținut │ ·rata │ ·dobânzii │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 9 | ✓ | `Banca │ ·Naţională │ ·a │ ·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 9 | ✓ | `·Banca │ ·Naţională │ ·a │ ·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
@@ -44,9 +44,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 6 | ✓ | `Copiii │ ·învaţă │ ·la·şcoală │ ·despre │ ·istoria │ ·ţării.` |
 | [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 6 | ✓ | `Copiii │ ·învață │ ·la·școală │ ·despre │ ·istoria │ ·țării.` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 6 | ✓ | `Copiii │ ·învață │ ·la·școală │ ·despre │ ·istoria │ ·țării.` |
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 6 | ✓ | `Copiii │ ·învaţă │ ·la·şcoală │ ·despre │ ·istoria │ ·ţării.` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 8 | ✓ | `Copiii │ ·învață │ ·la │ ·școală │ ·despre │ ·istoria │ ·țării │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 8 | ✓ | `Copiii │ ·învaţă │ ·la │ ·şcoală │ ·despre │ ·istoria │ ·ţării │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 8 | ✓ | `·Copiii │ ·învaţă │ ·la │ ·şcoală │ ·despre │ ·istoria │ ·ţării │ .` |
@@ -81,8 +81,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 10 | ✓ | `Mâine │ ·dimineaţă │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de·la·ora │ ·opt │ .` |
-| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 11 | ✓ | `M │ âine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de·la·ora │ ·opt │ .` |
-| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `M │ âine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de·la·ora │ ·opt │ .` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 11 | ✓ | `M │ âine │ ·dimineață │ ·ple │ căm │ ·spre │ ·munte │ ·cu·trenul │ ·de·la·ora │ ·opt │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `M │ âine │ ·dimineață │ ·ple │ căm │ ·spre │ ·munte │ ·cu·trenul │ ·de·la·ora │ ·opt │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 12 | ✓ | `Mâine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de │ ·la │ ·ora │ ·opt │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `Mâine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de │ ·la │ ·ora │ ·opt │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 12 | ✓ | `Mâine │ ·dimineaţă │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de │ ·la │ ·ora │ ·opt │ .` |
@@ -116,9 +116,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 7 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la·trei │ ·zile·de·la │ ·publicare │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 7 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la·trei │ ·zile·de·la │ ·publicare │ .` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 8 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la │ ·trei·zile │ ·de·la │ ·publicare │ .` |
-| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 8 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la │ ·trei │ ·zile·de·la │ ·publicare │ .` |
-| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 8 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la │ ·trei │ ·zile·de·la │ ·publicare │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 11 | ✓ | `Legea │ ·intră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicare │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 11 | ✓ | `Legea │ ·intră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicare │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 11 | ✓ | `·Legea │ ·intră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicare │ .` |
@@ -157,6 +157,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `Nu │ ·știu │ ·dacă │ ·o │ ·să │ ·reușim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 12 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 12 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 12 | ✓ | `Nu │ ·știu·dacă │ ·o·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 12 | ✓ | `Nu │ ·știu·dacă │ ·o·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [bpe-128k-ro70](../tokenizers/bpe-128k-ro70.md) | 12 | ✓ | `Nu │ ·știu │ ·dacă │ ·o │ ·să │ ·reușim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-128k](../tokenizers/roen-128k.md) | 12 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 12 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
@@ -164,8 +166,6 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-64k](../tokenizers/roen-64k.md) | 13 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 13 | ✓ | `·Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ · │ terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 13 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
-| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 13 | ✓ | `Nu │ ·știu │ ·dacă │ ·o·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
-| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 13 | ✓ | `Nu │ ·știu │ ·dacă │ ·o·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 14 | ✓ | `·Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşi │ m │ ·să │ ·termină │ m │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 14 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuş │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 14 | ✓ | `Nu │ ·știu │ ·dacă │ ·o │ ·să │ ·reuș │ im │ ·să │ ·termin │ ăm │ ·proiectul │ ·până │ ·vineri │ .` |
@@ -198,9 +198,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-bpe80m-96k](../tokenizers/roen-bpe80m-96k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
-| [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
 | [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
+| [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 13 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mire │ asma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 13 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mire │ asma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 13 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mire │ asma │ ·stu │ fului │ ·ud │ .` |
