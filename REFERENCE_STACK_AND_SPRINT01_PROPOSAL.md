@@ -50,7 +50,7 @@ Instead of defaulting blindly to an expensive `12/12` full-attention dense Trans
 
 ## 4. G2 (`03`) Data, Normalizer & Tokenizer Co-Design
 
-![Romanian 10-Candidate Tokenizer Fertility Bake-Off](results/tokenizer_bakeoff_g2/tokenizer_bakeoff_g2_chart.svg)
+![Romanian 26-Candidate Tokenizer Fertility Bake-Off](results/tokenizer_bakeoff_g2/tokenizer_bakeoff_g2_chart.svg)
 
 ![Blackwell Vocab Choice (64k-256k)](results/vocab_choice/vocab_choice_chart.svg)
 
