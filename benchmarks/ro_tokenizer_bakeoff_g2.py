@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""G2 Romanian Tokenizer & Linguistic Bake-Off (10 candidates, 4 RO domains, clitics/inflection/cedillas).
+"""G2 Romanian Tokenizer & Linguistic Bake-Off (15 candidates, 4 RO domains, clitics/inflection/cedillas).
 
 Compares Romanian-native BPE tokenizers against European and open-weight multilingual baselines:
   - RO-native BPE bpe-64k-ro70 / bpe-96k-ro70 / bpe-128k-ro70 (Apache-2.0, 70% RO mix)
   - Neurograf-80k (raw tokenizer.json) AND Neurograf-80k (+ NFC/cedilla normalizer patch)
+  - roen RO+EN byte-level BPE: roen-64k / roen-96k / roen-128k (70% RO / 30% EN) and
+    roen-code-math-96k / roen-code-math-128k (60% RO / 25% EN / 10% code / 5% maths), MIT
   - Llama-3.1-128k, Mistral-Tekken-131k, Qwen3-152k, Salamandra-2B-256k, Gemma-2-256k
 
 Evaluates:
@@ -29,6 +31,9 @@ CEDILLA_FROM_COMMA = str.maketrans({"ș": "\u015f", "Ș": "\u015e", "ț": "\u016
 STRIP_DIACRITICS = str.maketrans("ăâîșțĂÂÎȘȚ", "aaistAAIST")
 
 TOK_BASE = "https://huggingface.co/spaces/rai-llm/rai-tokenizer-demo/resolve/main/tokenizers"
+# roen is pinned to a commit so the bake-off stays reproducible when the roen models are retrained.
+ROEN_REV = "a5df55d8ce1514807b656cbb6a8c32ebad2272df"
+ROEN_BASE = f"https://raw.githubusercontent.com/Kamvia/roen/{ROEN_REV}/models"
 
 
 def clean_tokenizer_label(name: str) -> str:
@@ -55,6 +60,11 @@ CANDIDATES: list[TokenizerCandidate] = [
         f"{TOK_BASE}/neurograf-80k/tokenizer.json",
         inject_cedilla_normalizer=True,
     ),
+    TokenizerCandidate("roen-64k", "RO-EN-native", f"{ROEN_BASE}/roen-64k/tokenizer.json"),
+    TokenizerCandidate("roen-96k", "RO-EN-native", f"{ROEN_BASE}/roen-96k/tokenizer.json"),
+    TokenizerCandidate("roen-128k", "RO-EN-native", f"{ROEN_BASE}/roen-128k/tokenizer.json"),
+    TokenizerCandidate("roen-code-math-96k", "RO-EN-native", f"{ROEN_BASE}/roen-code-math-96k/tokenizer.json"),
+    TokenizerCandidate("roen-code-math-128k", "RO-EN-native", f"{ROEN_BASE}/roen-code-math-128k/tokenizer.json"),
     TokenizerCandidate("llama-3.1-128k", "Multilingual", "https://huggingface.co/OpenLLM-Ro/RoLlama3.1-8b-Instruct/resolve/main/tokenizer.json"),
     TokenizerCandidate("mistral-tekken-131k", "Multilingual", "https://huggingface.co/mistralai/Mistral-Nemo-Base-2407/resolve/main/tokenizer.json"),
     TokenizerCandidate("qwen3-152k", "Multilingual", "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/tokenizer.json"),
@@ -282,6 +292,7 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
     fam_colors = {
         "RO-native": "#1d4ed8",
         "RO-native-patched": "#059669",
+        "RO-EN-native": "#7c3aed",
         "Multilingual": "#71717a",
         "EU-35-lang": "#dc2626",
     }
@@ -304,7 +315,7 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
   <text x="20" y="28" font-size="14" font-weight="700" fill="#18181b">#g2 Romanian Tokenizer &amp; Linguistic Bake-Off (4 RO Domains · Lower tok/word is Better)</text>
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - pb}" stroke="#d4d4d8"/>
   {"".join(bars)}
-  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Blue/Green = RO-native BPE · Red = EU-35-lang 256k · Gray = Multilingual baselines</text>
+  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Blue/Green = RO-native BPE · Purple = roen RO+EN BPE · Red = EU-35-lang 256k · Gray = Multilingual baselines</text>
 </svg>
 """
 
@@ -335,7 +346,7 @@ def render_linguistic_breakdown_svg(rows: list[dict[str, Any]]) -> str:
             f'<text x="{210 + bw_i:.1f}" y="{y + 21}" font-size="9.5" fill="#b45309">{r["inflection_tok_per_form"]:.2f}</text>'
         )
         ced = float(r["cedilla_token_inflation_pct"])
-        bw_ced = max(4.0, (abs(ced) / max_ced) * 195.0) if abs(ced) > 0.05 else 4.0
+        bw_ced = max(4.0, (abs(ced) / max_ced) * 165.0) if abs(ced) > 0.05 else 4.0
         col_ced = "#059669" if r["cedilla_exact_id_match_pct"] == 100.0 else ("#dc2626" if ced > 10 else "#71717a")
         lbl_ced = f"{ced:+.1f}% (ID parity {r['cedilla_exact_id_match_pct']:.0f}%)"
         elems.append(
@@ -352,13 +363,14 @@ def render_linguistic_breakdown_svg(rows: list[dict[str, Any]]) -> str:
 
 
 def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
+    n = len(rows)
     lines = [
-        "# Romanian Tokenizer & Linguistic Bake-Off (10 Candidates)",
+        f"# Romanian Tokenizer & Linguistic Bake-Off ({n} Candidates)",
         "",
         "## What Is Tested, Baseline Roles & Engineering Decision",
         "",
-        "- **Task:** Measures how efficiently 10 open tokenizers encode Romanian across **4 balanced domains** (`news_economy`, `legislation_admin`, `forums_romgleza`, `literature_classic`) plus 4 Romanian linguistic stress tests: **legacy cedillas (`ş/ţ → ș/ț`, 16 sentences)**, **30 hyphenated clitics (`și-a`, `într-adevăr`, `spune-mi-o`)**, **48 morphological inflections**, and **20 diacritic minimal pairs (`fată/față`, `rău/rau`)**.",
-        "- **Why these 10 candidates are included:** Compares **RO-native BPEs** (`bpe-64k-ro70`, `bpe-96k-ro70`, `bpe-128k-ro70` — provenance and Apache-2.0 attribution in [THIRD_PARTY.md](../../THIRD_PARTY.md) — plus `neurograf-80k` raw vs patched) against an **EU 35-language reference** (`salamandra-2b-256k`) and **global multilingual references** (`llama-3.1-128k`, `mistral-tekken-131k`, `qwen3-152k`, `gemma-2-256k`) to quantify the exact token-count and linguistic advantage of a Romanian-native vocabulary.",
+        f"- **Task:** Measures how efficiently {n} open tokenizers encode Romanian across **4 balanced domains** (`news_economy`, `legislation_admin`, `forums_romgleza`, `literature_classic`) plus 4 Romanian linguistic stress tests: **legacy cedillas (`ş/ţ → ș/ț`, 16 sentences)**, **30 hyphenated clitics (`și-a`, `într-adevăr`, `spune-mi-o`)**, **48 morphological inflections**, and **20 diacritic minimal pairs (`fată/față`, `rău/rau`)**.",
+        f"- **Why these {n} candidates are included:** Compares **RO-native BPEs** (`bpe-64k-ro70`, `bpe-96k-ro70`, `bpe-128k-ro70` — provenance and Apache-2.0 attribution in [THIRD_PARTY.md](../../THIRD_PARTY.md) — plus `neurograf-80k` raw vs patched) and the **roen RO+EN BPEs** (`roen-64k`, `roen-96k`, `roen-128k`, `roen-code-math-96k`, `roen-code-math-128k`, MIT — provenance in [THIRD_PARTY.md](../../THIRD_PARTY.md)) against an **EU 35-language reference** (`salamandra-2b-256k`) and **global multilingual references** (`llama-3.1-128k`, `mistral-tekken-131k`, `qwen3-152k`, `gemma-2-256k`) to quantify the exact token-count and linguistic advantage of a Romanian-native vocabulary.",
         "- **What this fixes:** **Informs `ADR 0002` (Proposed)** by showing `64k–96k` RO-native BPE (`1.28–1.34 tok/word`, `-40%` to `-43%` fewer tokens than `Llama-3.1`/`Qwen3`) as a strong pretraining candidate, and catches a silent `tokenizer.json` normalizer bug where unpatched `neurograf-80k` suffers `0%` cedilla ID parity (`+89.8%` token inflation on legacy `ş/ţ`) until a deterministic `NFC + ş/ţ → ș/ț` normalizer is added. **Scope note:** uses a small 4-domain sample distinct from `VOCAB_CHOICE_BLACKWELL_REPORT.md` and measures tokenization/linguistic segmentation only — downstream answer quality and group selection of `ADR 0002` remain open.",
         "",
         "![G2 Romanian Tokenizer Bake-Off](tokenizer_bakeoff_g2_chart.svg)",
@@ -373,6 +385,7 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
     role_map = {
         "RO-native": "RO-Native BPE",
         "RO-native-patched": "RO-Native BPE (Patched)",
+        "RO-EN-native": "RO+EN BPE (roen)",
         "EU-35-lang": "EU 35-Lang Reference",
         "Multilingual": "Global Multilingual Ref",
     }
@@ -410,6 +423,7 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
             "",
             "1. **Critical `neurograf-80k` `tokenizer.json` catch (and 0-retraining fix):** Although Neurograf's corpus preprocessing normalized cedillas offline, its shipped `tokenizer.json` has `normalizer: null`. When real user prompts or legacy PDFs contain cedillas (`ş/ţ`), `neurograf-80k (raw)` drops to **`0%` token-ID parity** and suffers severe byte-fallback token inflation. Injecting a 5-step `NFC + Replace(ş→ș, Ş→Ș, ţ→ț, Ţ→Ț)` normalizer directly into `tokenizer.json` (`neurograf-80k (+cedilla fix)`) restores **`100%` ID parity and `0.0%` inflation** with zero vocabulary retraining.",
             "2. **Romanian-native `64k–96k` BPEs dominate multilingual `128k–256k` tokenizers on clitics, inflection, and serving:** `BSC-LT/salamandra-2b` (`256k`, 35 EU languages) fragments Romanian text and clitics significantly more than `bpe-64k-ro70`/`bpe-96k-ro70` or `neurograf-80k` while carrying a 3–4× larger embedding/`lm_head` matrix (see real Blackwell `GB10`/`RTX 5090` throughput measurements in `results/vocab_choice/VOCAB_CHOICE_BLACKWELL_REPORT.md`).",
+            "3. **roen RO+EN BPEs match or beat the RO-only `bpe-*-ro70` at every vocabulary size while also covering English:** `roen-64k` / `roen-96k` / `roen-128k` (70% RO / 30% EN) reach `1.3295` / `1.2699` / `1.2486 tok/word` vs `1.3352` / `1.2784` / `1.2528` for `bpe-64k/96k/128k-ro70`, with equal or fewer tokens on clitics and inflection (`roen-64k` inflection `2.50` vs `2.65`) and `100%` cedilla ID parity out of the box (built-in `NFC + ş/ţ → ș/ț` normalizer). The `roen-code-math-*` variants (60% RO / 25% EN / 10% code / 5% maths) give up `~0.7–0.8%` RO fertility against the same-size `roen-*` in exchange for code and maths coverage, and still beat every multilingual and EU reference.",
             "",
         ]
     )
