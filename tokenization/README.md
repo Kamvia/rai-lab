@@ -50,7 +50,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-bpe80m-96k](tokenizers/roen-bpe80m-96k.md) | BPE-control | `96,000` | 1516 | 0 |
 | [bpe-64k-ro70](tokenizers/bpe-64k-ro70.md) | RO-native | `64,000` | 1532 | 0 |
 | [roen-64k](tokenizers/roen-64k.md) | RO-EN-native | `64,000` | 1534 | 0 |
-| [roen-ent-64k (clitic units)](tokenizers/roen-ent-64k-clitic-units.md) | RO-EN-entity | `64,000` | 1536 | 0 |
+| [roen-ent-64k (clitic units)](tokenizers/roen-ent-64k-clitic-units.md) | RO-EN-entity | `64,000` | 1540 | 0 |
 | [roen-bpe80m-64k](tokenizers/roen-bpe80m-64k.md) | BPE-control | `64,000` | 1572 | 0 |
 | [roen-spm-128k](tokenizers/roen-spm-128k.md) | Unigram-SPM | `128,000` | 1670 | 0 |
 | [roen-uni-128k](tokenizers/roen-uni-128k.md) | Unigram-byte | `128,000` | 1670 | 0 |

@@ -262,7 +262,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 2 | ✓ | `I │ ași` |
 | [roen-64k](../tokenizers/roen-64k.md) | 2 | ✓ | `I │ aşi` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 2 | ✓ | `Ia │ şi` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 2 | ✓ | `Ia │ și` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 2 | ✓ | `I │ ași` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 2 | ✓ | `I │ ași` |
 | [roen-bpe80m-96k](../tokenizers/roen-bpe80m-96k.md) | 2 | ✓ | `Ia │ şi` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `Ia │ şi` |

@@ -246,11 +246,11 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 4 | ✓ | `D │ andu │ ⟦-i-le⟧ │ .` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 4 | ✓ | `D │ andu-i │ -le │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 5 | ✓ | `Dan │ du │ -i │ -le │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
@@ -315,7 +315,6 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 4 | ✓ | `S │ –a │ ·dus │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 4 | ✓ | `S │ –a │ ·dus │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 4 | ✓ | `S │ –a │ ·dus │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 4 | ✓ | `S │ –a │ ·dus │ .` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 4 | ✓ | `S │ –a │ ·dus │ .` |
@@ -329,6 +328,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-64k](../tokenizers/roen-64k.md) | 5 | ✓ | `S │ – │ a │ ·dus │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 5 | ✓ | `·S │ – │ a │ ·dus │ .` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 5 | ✓ | `S │ – │ a │ ·dus │ .` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `⟦^⟧ │ ⟦–⟧ │ ⟦s-a⟧ │ ·dus │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 5 | ✓ | `S │ – │ a │ ·dus │ .` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 5 | ✓ | `·S │ – │ a │ ·dus │ .` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 5 | ✓ | `S │ – │ a │ ·dus │ .` |
@@ -364,7 +364,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 5 | ✓ | `·S │ ‑ │ a │ ·dus │ .` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 5 | ✓ | `S │ ‑ │ a │ ·dus │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 5 | ✓ | `S │ ‑ │ a │ ·dus │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `S │ ‑ │ a │ ·dus │ .` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `⟦^⟧ │ ⟦‑⟧ │ ⟦s-a⟧ │ ·dus │ .` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 5 | ✓ | `·S │ ‑ │ a │ ·dus │ .` |
 | [roen-bpe80m-96k](../tokenizers/roen-bpe80m-96k.md) | 5 | ✓ | `S │ ‑ │ a │ ·dus │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 5 | ✓ | `·S │ ‑ │ a │ ·dus │ .` |
@@ -453,7 +453,6 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
@@ -469,6 +468,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 4 | ✓ | `S │ 'a │ ·dus │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 5 | ✓ | `·S │ ' │ a │ ·dus │ .` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 5 | ✓ | `S │ ' │ a │ ·dus │ .` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `⟦^⟧ │ ⟦'⟧ │ ⟦s-a⟧ │ ·dus │ .` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 5 | ✓ | `·S │ ' │ a │ ·dus │ .` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 5 | ✓ | `S │ ' │ a │ ·dus │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 5 | ✓ | `·S │ ' │ a │ ·dus │ .` |
@@ -486,7 +486,6 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 3 | ✓ | `Într │ 'o │ ·zi.` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 4 | ✓ | `Într │ 'o │ ·zi │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 4 | ✓ | `Într │ 'o │ ·zi │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 4 | ✓ | `Într │ 'o │ ·zi │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 4 | ✓ | `Într │ 'o │ ·zi │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 4 | ✓ | `Într │ 'o │ ·zi │ .` |
@@ -500,6 +499,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-64k](../tokenizers/roen-64k.md) | 5 | ✓ | `Într │ ' │ o │ ·zi │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 5 | ✓ | `·Într │ ' │ o │ ·zi │ .` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 5 | ✓ | `Într │ ' │ o │ ·zi │ .` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `⟦^⟧ │ ⟦'⟧ │ ⟦într-o⟧ │ ·zi │ .` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 5 | ✓ | `·Într │ ' │ o │ ·zi │ .` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 5 | ✓ | `Într │ ' │ o │ ·zi │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 5 | ✓ | `·Într │ ' │ o │ ·zi │ .` |

@@ -1,6 +1,6 @@
 # roen-ent-64k (clitic units)
 
-Family: RO-EN-entity · vocabulary `64,000` · **1536** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
+Family: RO-EN-entity · vocabulary `64,000` · **1540** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 
 Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only part of a character · `⟦..⟧` roen clitic unit · `│` separates tokens. Exact: ✓ decodes back to the same text (after NFC, with ş/ș and ţ/ț as one letter), ✗ something is lost (for example whitespace).
 
@@ -62,7 +62,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | N-am timp acum. | 5 | ✓ | `⟦^⟧ │ ⟦n-am⟧ │ ·timp │ ·acum │ .` |
 | Să-și ia haina. | 5 | ✓ | `⟦^⟧ │ ⟦să-și⟧ │ ·ia │ ·haina │ .` |
 | Spune-mi-o! | 3 | ✓ | `Spune │ ⟦-mi-o⟧ │ !` |
-| Dându-i-le, a plecat. | 8 | ✓ | `D │ ându │ -i │ -le │ , │ ·a │ ·plecat │ .` |
+| Dându-i-le, a plecat. | 7 | ✓ | `D │ ându │ ⟦-i-le⟧ │ , │ ·a │ ·plecat │ .` |
 | Ce-ai făcut? | 4 | ✓ | `⟦^⟧ │ ⟦ce-ai⟧ │ ·făcut │ ?` |
 | Dintr-un oraș mic. | 5 | ✓ | `⟦^⟧ │ ⟦dintr-un⟧ │ ·oraș │ ·mic │ .` |
 | M-aș duce mâine. | 5 | ✓ | `⟦^⟧ │ ⟦m-aș⟧ │ ·duce │ ·mâine │ .` |
@@ -100,7 +100,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Vi-l recomand. | 4 | ✓ | `⟦^⟧ │ ⟦vi-l⟧ │ ·recomand │ .` |
 | Li-l arăt eu. | 5 | ✓ | `⟦^⟧ │ ⟦li-l⟧ │ ·arăt │ ·eu │ .` |
 | Mi-i aduce fratele. | 5 | ✓ | `⟦^⟧ │ ⟦mi-i⟧ │ ·aduce │ ·fratele │ .` |
-| Ți-le dau înapoi. | 6 | ✓ | `Ț │ i │ -le │ ·dau │ ·înapoi │ .` |
+| Ți-le dau înapoi. | 5 | ✓ | `⟦^⟧ │ ⟦ți-le⟧ │ ·dau │ ·înapoi │ .` |
 | Mi l-a dat ieri. | 5 | ✓ | `Mi │ ⟦l-a⟧ │ ·dat │ ·ieri │ .` |
 | Ți l-am trimis. | 5 | ✓ | `Ț │ i │ ⟦l-am⟧ │ ·trimis │ .` |
 | Nu ți le-am dat. | 5 | ✓ | `Nu │ ·ți │ ⟦le-am⟧ │ ·dat │ .` |
@@ -119,7 +119,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | N-ați auzit? | 4 | ✓ | `⟦^⟧ │ ⟦n-ați⟧ │ ·auzit │ ?` |
 | N-aș zice asta. | 5 | ✓ | `⟦^⟧ │ ⟦n-aș⟧ │ ·zice │ ·asta │ .` |
 | N-o cunosc. | 4 | ✓ | `⟦^⟧ │ ⟦n-o⟧ │ ·cunosc │ .` |
-| N-are rost. | 4 | ✓ | `N │ -are │ ·rost │ .` |
+| N-are rost. | 5 | ✓ | `⟦^⟧ │ ⟦n-⟧ │ are │ ·rost │ .` |
 | Nu-i nimic. | 4 | ✓ | `⟦^⟧ │ ⟦nu-i⟧ │ ·nimic │ .` |
 | Nu-l mai văd. | 5 | ✓ | `⟦^⟧ │ ⟦nu-l⟧ │ ·mai │ ·văd │ .` |
 | Nu-mi place. | 4 | ✓ | `⟦^⟧ │ ⟦nu-mi⟧ │ ·place │ .` |
@@ -162,8 +162,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | De-un an. | 4 | ✓ | `⟦^⟧ │ ⟦de-un⟧ │ ·an │ .` |
 | Pe-un drum lung. | 5 | ✓ | `⟦^⟧ │ ⟦pe-un⟧ │ ·drum │ ·lung │ .` |
 | Câte-o dată. | 5 | ✓ | `Câ │ te │ ⟦-o⟧ │ ·dată │ .` |
-| Într-însul. | 4 | ✓ | `Într │ -în │ sul │ .` |
-| La-nceput a fost cuvântul. | 7 | ✓ | `La │ -n │ ceput │ ·a │ ·fost │ ·cuvântul │ .` |
+| Într-însul. | 5 | ✓ | `⟦^⟧ │ ⟦într-⟧ │ în │ sul │ .` |
+| La-nceput a fost cuvântul. | 8 | ✓ | `⟦^⟧ │ ⟦la-⟧ │ n │ ceput │ ·a │ ·fost │ ·cuvântul │ .` |
 
 ## Clitics after the verb: imperative, gerund, infinitive (dă-mi-l, dându-și, a-l)
 
@@ -178,10 +178,10 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Lasă-mă în pace. | 6 | ✓ | `L │ asă │ ⟦-mă⟧ │ ·în │ ·pace │ .` |
 | Fă-o acum. | 4 | ✓ | `Fă │ ⟦-o⟧ │ ·acum │ .` |
 | Spuneți-mi! | 4 | ✓ | `Spune │ ți │ ⟦-mi⟧ │ !` |
-| Dați-mi-le! | 5 | ✓ | `Da │ ți │ -mi │ -le │ !` |
+| Dați-mi-le! | 4 | ✓ | `Da │ ți │ ⟦-mi-le⟧ │ !` |
 | Zi-i ce vrei. | 5 | ✓ | `Zi │ ⟦-i⟧ │ ·ce │ ·vrei │ .` |
 | Las-o baltă. | 5 | ✓ | `Las │ ⟦-o⟧ │ ·bal │ tă │ .` |
-| Ajută-ne! | 5 | ✓ | `A │ j │ ută │ ⟦-ne⟧ │ !` |
+| Ajută-ne! | 4 | ✓ | `Aj │ ută │ ⟦-ne⟧ │ !` |
 | Întoarce-te! | 4 | ✓ | `În │ toarce │ ⟦-te⟧ │ !` |
 | Gândește-te bine. | 5 | ✓ | `G │ ândește │ ⟦-te⟧ │ ·bine │ .` |
 | Spunându-mi asta, a plecat. | 9 | ✓ | `S │ pun │ ându │ ⟦-mi⟧ │ ·asta │ , │ ·a │ ·plecat │ .` |
@@ -194,9 +194,9 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| Dusu-s-a. | 6 | ✓ | `D │ us │ u │ -s │ -a │ .` |
-| Văzutu-l-am. | 6 | ✓ | `Vă │ zut │ u │ -l │ -am │ .` |
-| Fost-a odată ca niciodată. | 7 | ✓ | `F │ ost │ -a │ ·odată │ ·ca │ ·niciodată │ .` |
+| Dusu-s-a. | 5 | ✓ | `D │ us │ u │ ⟦-s-a⟧ │ .` |
+| Văzutu-l-am. | 5 | ✓ | `Vă │ zut │ u │ ⟦-l-am⟧ │ .` |
+| Fost-a odată ca niciodată. | 7 | ✓ | `F │ ost │ ⟦-a⟧ │ ·odată │ ·ca │ ·niciodată │ .` |
 | Inima-mi bate. | 4 | ✓ | `Inima │ ⟦-mi⟧ │ ·bate │ .` |
 | Mama-ți spune. | 4 | ✓ | `Mama │ ⟦-ți⟧ │ ·spune │ .` |
 | Casa-i mare. | 4 | ✓ | `Casa │ ⟦-i⟧ │ ·mare │ .` |
@@ -212,13 +212,13 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | C-am zis eu. | 5 | ✓ | `⟦^⟧ │ ⟦c-am⟧ │ ·zis │ ·eu │ .` |
 | C-o să plouă. | 6 | ✓ | `⟦^⟧ │ ⟦c-o⟧ │ ·să │ ·pl │ ouă │ .` |
 | Că-i frig. | 4 | ✓ | `⟦^⟧ │ ⟦că-i⟧ │ ·frig │ .` |
-| De-aia am venit. | 5 | ✓ | `De │ -aia │ ·am │ ·venit │ .` |
-| D-aia. | 3 | ✓ | `D │ -aia │ .` |
-| De-acum înainte. | 4 | ✓ | `De │ -acum │ ·înainte │ .` |
-| Pe-acolo. | 3 | ✓ | `Pe │ -acolo │ .` |
-| P-aici. | 3 | ✓ | `P │ -aici │ .` |
-| Ca-n povești. | 4 | ✓ | `Ca │ -n │ ·povești │ .` |
-| Pân-acum. | 4 | ✓ | `P │ ân │ -acum │ .` |
+| De-aia am venit. | 6 | ✓ | `⟦^⟧ │ ⟦de-⟧ │ aia │ ·am │ ·venit │ .` |
+| D-aia. | 4 | ✓ | `⟦^⟧ │ ⟦d-⟧ │ aia │ .` |
+| De-acum înainte. | 5 | ✓ | `⟦^⟧ │ ⟦de-⟧ │ acum │ ·înainte │ .` |
+| Pe-acolo. | 4 | ✓ | `⟦^⟧ │ ⟦pe-⟧ │ acolo │ .` |
+| P-aici. | 4 | ✓ | `⟦^⟧ │ ⟦p-⟧ │ aici │ .` |
+| Ca-n povești. | 4 | ✓ | `⟦^⟧ │ ⟦ca-n⟧ │ ·povești │ .` |
+| Pân-acum. | 4 | ✓ | `⟦^⟧ │ ⟦pân-⟧ │ acum │ .` |
 | Mi-e foame. | 4 | ✓ | `⟦^⟧ │ ⟦mi-e⟧ │ ·foame │ .` |
 | Ți-e dor de casă? | 6 | ✓ | `⟦^⟧ │ ⟦ți-e⟧ │ ·dor │ ·de │ ·casă │ ?` |
 | Care-i problema? | 4 | ✓ | `⟦^⟧ │ ⟦care-i⟧ │ ·problema │ ?` |
@@ -241,14 +241,14 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Si-a luat haina. | 6 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦și-a⟧ │ ·luat │ ·haina │ .` |
 | Intr-o zi. | 5 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦într-o⟧ │ ·zi │ .` |
 | Da-mi-l! | 3 | ✓ | `Da │ ⟦-mi-l⟧ │ !` |
-| Dandu-i-le. | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
+| Dandu-i-le. | 4 | ✓ | `D │ andu │ ⟦-i-le⟧ │ .` |
 | Sa-si ia haina. | 6 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦să-și⟧ │ ·ia │ ·haina │ .` |
-| S–a dus. | 4 | ✓ | `S │ –a │ ·dus │ .` |
-| S‑a dus. | 5 | ✓ | `S │ ‑ │ a │ ·dus │ .` |
+| S–a dus. | 5 | ✓ | `⟦^⟧ │ ⟦–⟧ │ ⟦s-a⟧ │ ·dus │ .` |
+| S‑a dus. | 5 | ✓ | `⟦^⟧ │ ⟦‑⟧ │ ⟦s-a⟧ │ ·dus │ .` |
 | S - a dus. | 5 | ✓ | `S │ ·- │ ·a │ ·dus │ .` |
 | Sa dus acasă. | 4 | ✓ | `Sa │ ·dus │ ·acasă │ .` |
-| S'a dus. | 4 | ✓ | `S │ 'a │ ·dus │ .` |
-| Într'o zi. | 4 | ✓ | `Într │ 'o │ ·zi │ .` |
+| S'a dus. | 5 | ✓ | `⟦^⟧ │ ⟦'⟧ │ ⟦s-a⟧ │ ·dus │ .` |
+| Într'o zi. | 5 | ✓ | `⟦^⟧ │ ⟦'⟧ │ ⟦într-o⟧ │ ·zi │ .` |
 
 ## Clitic or not: same letters, different words (ia / i-a, sa / s-a)
 
@@ -291,7 +291,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Nu mi-a spus nimeni că s-a mutat într-un alt oraș. | 11 | ✓ | `Nu │ ⟦mi-a⟧ │ ·spus │ ·nimeni │ ·că │ ⟦s-a⟧ │ ·mutat │ ⟦într-un⟧ │ ·alt │ ·oraș │ .` |
 | Dacă l-aș fi știut, i-aș fi spus să nu se ducă. | 13 | ✓ | `Dacă │ ⟦l-aș⟧ │ ·fi │ ·știut │ , │ ⟦i-aș⟧ │ ·fi │ ·spus │ ·să │ ·nu │ ·se │ ·ducă │ .` |
 | Mi-a zis c-o să mi-l aducă mâine, dar n-a mai venit. | 14 | ✓ | `⟦^⟧ │ ⟦mi-a⟧ │ ·zis │ ⟦c-o⟧ │ ·să │ ⟦mi-l⟧ │ ·aducă │ ·mâine │ , │ ·dar │ ⟦n-a⟧ │ ·mai │ ·venit │ .` |
-| Dându-și seama că n-are timp, s-a grăbit să-i scrie. | 14 | ✓ | `D │ ându │ ⟦-și⟧ │ ·seama │ ·că │ ·n │ -are │ ·timp │ , │ ⟦s-a⟧ │ ·grăbit │ ⟦să-i⟧ │ ·scrie │ .` |
+| Dându-și seama că n-are timp, s-a grăbit să-i scrie. | 14 | ✓ | `D │ ându │ ⟦-și⟧ │ ·seama │ ·că │ ⟦n-⟧ │ are │ ·timp │ , │ ⟦s-a⟧ │ ·grăbit │ ⟦să-i⟧ │ ·scrie │ .` |
 | Spune-mi ce-ai făcut și nu-ți mai face griji. | 10 | ✓ | `Spune │ ⟦-mi⟧ │ ⟦ce-ai⟧ │ ·făcut │ ·și │ ⟦nu-ți⟧ │ ·mai │ ·face │ ·griji │ .` |
 | De-a lungul anilor, și-au construit singuri casa. | 10 | ✓ | `⟦^⟧ │ ⟦de-a⟧ │ ·lungul │ ·anilor │ , │ ⟦și-au⟧ │ ·construit │ ·singuri │ ·casa │ .` |
 | Te-am căutat peste tot, dar n-am reușit să te găsesc. | 13 | ✓ | `⟦^⟧ │ ⟦te-am⟧ │ ·căutat │ ·peste │ ·tot │ , │ ·dar │ ⟦n-am⟧ │ ·reușit │ ·să │ ·te │ ·găsesc │ .` |
@@ -325,7 +325,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Târgu Mureș | 4 | ✓ | `T │ âr │ gu │ ·Mureș` |
 | Dunărea | 3 | ✓ | `D │ ună │ rea` |
 | Munții Făgăraș | 4 | ✓ | `Mun │ ții │ ·Făgă │ raș` |
-| Iași | 2 | ✓ | `Ia │ și` |
+| Iași | 2 | ✓ | `I │ ași` |
 | Timișoara | 3 | ✓ | `T │ imiș │ oara` |
 | Constanța | 2 | ✓ | `Constan │ ța` |
 

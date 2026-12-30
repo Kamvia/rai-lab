@@ -104373,7 +104373,7 @@
    "name": "roen-ent-64k (clitic units)",
    "family": "RO-EN-entity",
    "vocab_size": 64000,
-   "total_tokens": 1536,
+   "total_tokens": 1540,
    "lossy_examples": 0,
    "examples": {
     "common_words": [
@@ -104806,13 +104806,12 @@
      },
      {
       "text": "Dându-i-le, a plecat.",
-      "tokens": 8,
+      "tokens": 7,
       "exact": true,
       "pieces": [
        "D",
        "ându",
-       "-i",
-       "-le",
+       "⟦-i-le⟧",
        ",",
        "·a",
        "·plecat",
@@ -105155,12 +105154,11 @@
      },
      {
       "text": "Ți-le dau înapoi.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Ț",
-       "i",
-       "-le",
+       "⟦^⟧",
+       "⟦ți-le⟧",
        "·dau",
        "·înapoi",
        "."
@@ -105320,11 +105318,12 @@
      },
      {
       "text": "N-are rost.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "N",
-       "-are",
+       "⟦^⟧",
+       "⟦n-⟧",
+       "are",
        "·rost",
        "."
       ]
@@ -105705,22 +105704,24 @@
      },
      {
       "text": "Într-însul.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Într",
-       "-în",
+       "⟦^⟧",
+       "⟦într-⟧",
+       "în",
        "sul",
        "."
       ]
      },
      {
       "text": "La-nceput a fost cuvântul.",
-      "tokens": 7,
+      "tokens": 8,
       "exact": true,
       "pieces": [
-       "La",
-       "-n",
+       "⟦^⟧",
+       "⟦la-⟧",
+       "n",
        "ceput",
        "·a",
        "·fost",
@@ -105836,13 +105837,12 @@
      },
      {
       "text": "Dați-mi-le!",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "Da",
        "ți",
-       "-mi",
-       "-le",
+       "⟦-mi-le⟧",
        "!"
       ]
      },
@@ -105872,11 +105872,10 @@
      },
      {
       "text": "Ajută-ne!",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "A",
-       "j",
+       "Aj",
        "ută",
        "⟦-ne⟧",
        "!"
@@ -105975,27 +105974,25 @@
     "clitics_literary": [
      {
       "text": "Dusu-s-a.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "D",
        "us",
        "u",
-       "-s",
-       "-a",
+       "⟦-s-a⟧",
        "."
       ]
      },
      {
       "text": "Văzutu-l-am.",
-      "tokens": 6,
+      "tokens": 5,
       "exact": true,
       "pieces": [
        "Vă",
        "zut",
        "u",
-       "-l",
-       "-am",
+       "⟦-l-am⟧",
        "."
       ]
      },
@@ -106006,7 +106003,7 @@
       "pieces": [
        "F",
        "ost",
-       "-a",
+       "⟦-a⟧",
        "·odată",
        "·ca",
        "·niciodată",
@@ -106129,11 +106126,12 @@
      },
      {
       "text": "De-aia am venit.",
-      "tokens": 5,
+      "tokens": 6,
       "exact": true,
       "pieces": [
-       "De",
-       "-aia",
+       "⟦^⟧",
+       "⟦de-⟧",
+       "aia",
        "·am",
        "·venit",
        "."
@@ -106141,42 +106139,46 @@
      },
      {
       "text": "D-aia.",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "D",
-       "-aia",
+       "⟦^⟧",
+       "⟦d-⟧",
+       "aia",
        "."
       ]
      },
      {
       "text": "De-acum înainte.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "De",
-       "-acum",
+       "⟦^⟧",
+       "⟦de-⟧",
+       "acum",
        "·înainte",
        "."
       ]
      },
      {
       "text": "Pe-acolo.",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "Pe",
-       "-acolo",
+       "⟦^⟧",
+       "⟦pe-⟧",
+       "acolo",
        "."
       ]
      },
      {
       "text": "P-aici.",
-      "tokens": 3,
+      "tokens": 4,
       "exact": true,
       "pieces": [
-       "P",
-       "-aici",
+       "⟦^⟧",
+       "⟦p-⟧",
+       "aici",
        "."
       ]
      },
@@ -106185,8 +106187,8 @@
       "tokens": 4,
       "exact": true,
       "pieces": [
-       "Ca",
-       "-n",
+       "⟦^⟧",
+       "⟦ca-n⟧",
        "·povești",
        "."
       ]
@@ -106196,9 +106198,9 @@
       "tokens": 4,
       "exact": true,
       "pieces": [
-       "P",
-       "ân",
-       "-acum",
+       "⟦^⟧",
+       "⟦pân-⟧",
+       "acum",
        "."
       ]
      },
@@ -106401,13 +106403,12 @@
      },
      {
       "text": "Dandu-i-le.",
-      "tokens": 5,
+      "tokens": 4,
       "exact": true,
       "pieces": [
        "D",
        "andu",
-       "-i",
-       "-le",
+       "⟦-i-le⟧",
        "."
       ]
      },
@@ -106426,11 +106427,12 @@
      },
      {
       "text": "S–a dus.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "S",
-       "–a",
+       "⟦^⟧",
+       "⟦–⟧",
+       "⟦s-a⟧",
        "·dus",
        "."
       ]
@@ -106440,9 +106442,9 @@
       "tokens": 5,
       "exact": true,
       "pieces": [
-       "S",
-       "‑",
-       "a",
+       "⟦^⟧",
+       "⟦‑⟧",
+       "⟦s-a⟧",
        "·dus",
        "."
       ]
@@ -106472,22 +106474,24 @@
      },
      {
       "text": "S'a dus.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "S",
-       "'a",
+       "⟦^⟧",
+       "⟦'⟧",
+       "⟦s-a⟧",
        "·dus",
        "."
       ]
      },
      {
       "text": "Într'o zi.",
-      "tokens": 4,
+      "tokens": 5,
       "exact": true,
       "pieces": [
-       "Într",
-       "'o",
+       "⟦^⟧",
+       "⟦'⟧",
+       "⟦într-o⟧",
        "·zi",
        "."
       ]
@@ -106852,8 +106856,8 @@
        "⟦-și⟧",
        "·seama",
        "·că",
-       "·n",
-       "-are",
+       "⟦n-⟧",
+       "are",
        "·timp",
        ",",
        "⟦s-a⟧",
@@ -107177,8 +107181,8 @@
       "tokens": 2,
       "exact": true,
       "pieces": [
-       "Ia",
-       "și"
+       "I",
+       "ași"
       ]
      },
      {
