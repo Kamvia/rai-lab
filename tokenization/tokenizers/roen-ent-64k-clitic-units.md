@@ -1,6 +1,6 @@
 # roen-ent-64k (clitic units)
 
-Family: RO-EN-entity · vocabulary `64,000` · **1549** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
+Family: RO-EN-entity · vocabulary `64,000` · **1543** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 
 Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only part of a character · `⟦..⟧` roen clitic unit · `│` separates tokens. Exact: ✓ decodes back to the same text (after NFC, with ş/ș and ţ/ț as one letter), ✗ something is lost (for example whitespace).
 
@@ -212,13 +212,13 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | C-am zis eu. | 5 | ✓ | `⟦^⟧ │ ⟦c-am⟧ │ ·zis │ ·eu │ .` |
 | C-o să plouă. | 6 | ✓ | `⟦^⟧ │ ⟦c-o⟧ │ ·să │ ·pl │ ouă │ .` |
 | Că-i frig. | 4 | ✓ | `⟦^⟧ │ ⟦că-i⟧ │ ·frig │ .` |
-| De-aia am venit. | 6 | ✓ | `⟦^⟧ │ ⟦de-⟧ │ aia │ ·am │ ·venit │ .` |
-| D-aia. | 4 | ✓ | `⟦^⟧ │ ⟦d-⟧ │ aia │ .` |
-| De-acum înainte. | 5 | ✓ | `⟦^⟧ │ ⟦de-⟧ │ acum │ ·înainte │ .` |
-| Pe-acolo. | 4 | ✓ | `⟦^⟧ │ ⟦pe-⟧ │ acolo │ .` |
-| P-aici. | 4 | ✓ | `⟦^⟧ │ ⟦p-⟧ │ aici │ .` |
+| De-aia am venit. | 5 | ✓ | `⟦^⟧ │ ⟦de-aia⟧ │ ·am │ ·venit │ .` |
+| D-aia. | 3 | ✓ | `⟦^⟧ │ ⟦d-aia⟧ │ .` |
+| De-acum înainte. | 4 | ✓ | `⟦^⟧ │ ⟦de-acum⟧ │ ·înainte │ .` |
+| Pe-acolo. | 3 | ✓ | `⟦^⟧ │ ⟦pe-acolo⟧ │ .` |
+| P-aici. | 3 | ✓ | `⟦^⟧ │ ⟦p-aici⟧ │ .` |
 | Ca-n povești. | 4 | ✓ | `⟦^⟧ │ ⟦ca-n⟧ │ ·povești │ .` |
-| Pân-acum. | 4 | ✓ | `⟦^⟧ │ ⟦pân-⟧ │ acum │ .` |
+| Pân-acum. | 3 | ✓ | `⟦^⟧ │ ⟦pân-acum⟧ │ .` |
 | Mi-e foame. | 4 | ✓ | `⟦^⟧ │ ⟦mi-e⟧ │ ·foame │ .` |
 | Ți-e dor de casă? | 6 | ✓ | `⟦^⟧ │ ⟦ți-e⟧ │ ·dor │ ·de │ ·casă │ ?` |
 | Care-i problema? | 4 | ✓ | `⟦^⟧ │ ⟦care-i⟧ │ ·problema │ ?` |

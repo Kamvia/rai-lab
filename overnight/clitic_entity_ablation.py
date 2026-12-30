@@ -152,9 +152,14 @@ def prepare(args: argparse.Namespace) -> None:
     train = _read_jsonl(args.train_jsonl, args.max_train_chars)
     val = _read_jsonl(args.val_jsonl, args.max_val_chars)
     # identical normalized input for both arms; documents with reserved characters are dropped from both
-    dropped = sum(1 for d in train + val if any(c in d for c in RESERVED))
-    train = [clitics.normalize(d) for d in train if not any(c in d for c in RESERVED)]
-    val = [clitics.normalize(d) for d in val if not any(c in d for c in RESERVED)]
+    pua = getattr(clitics, "PUA", None)  # roen code-point units: Private Use Area-A is reserved too
+
+    def reserved(d: str) -> bool:
+        return any(c in d for c in RESERVED) or (pua is not None and pua.search(d) is not None)
+
+    dropped = sum(1 for d in train + val if reserved(d))
+    train = [clitics.normalize(d) for d in train if not reserved(d)]
+    val = [clitics.normalize(d) for d in val if not reserved(d)]
     splits = {
         "train": train,
         "val": val,

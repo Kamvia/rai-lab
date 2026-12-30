@@ -10,7 +10,8 @@ Writes, under --out-dir (default: tokenization/):
 
 Pieces are the tokenizer's own tokens, made readable: · is a space, ↵ a newline, → a tab,
 ‹C8› a byte that is only part of a character (a letter split across tokens), ⟦..⟧ a roen clitic
-unit. With --roen-dir, the roen clitic-entity tokenizer (roen-ent-64k) is included too.
+unit. With --roen-dir, the roen clitic-entity tokenizers (roen-ent-64k, and roen-ent-sb-128k when
+present) are included too.
 
     python3 benchmarks/tokenization_examples.py [--roen-dir ROEN_REPO]
 """
@@ -283,17 +284,21 @@ def _plain_subject(name: str, family: str, tok: Any) -> Subject:
     return Subject(name, family, tok.get_vocab_size(), enc, rt)
 
 
-def _entity_subject(roen_dir: Path) -> Subject:
+def _entity_subject(roen_dir: Path, model: str, label: str, family: str) -> Subject:
     sys.path.insert(0, str(roen_dir.resolve() / "roen_tokenizer"))
     import clitics  # noqa: E402
 
-    etok = clitics.EntityTokenizer.from_dir(roen_dir / "models" / "roen-ent-64k")
+    etok = clitics.EntityTokenizer.from_dir(roen_dir / "models" / model)
+    codepoints = getattr(etok.inv, "codepoints", False)
 
     def enc(text: str) -> list[str]:
         ids = etok.encode(text)
-        return [render_piece(etok.tok.id_to_token(i), True) for i in ids]
+        pieces = [render_piece(etok.tok.id_to_token(i), True) for i in ids]
+        if codepoints:  # units are Private Use Area-A code points: show them as ⟦..⟧
+            pieces = [_visible(etok.inv.decode_codepoints(p)) for p in pieces]
+        return pieces
 
-    return Subject("roen-ent-64k (clitic units)", "RO-EN-entity", etok.get_vocab_size(), enc,
+    return Subject(label, family, etok.get_vocab_size(), enc,
                    lambda text: same_text(etok.decode(etok.encode(text)), text))
 
 
@@ -405,7 +410,10 @@ def main() -> None:
         name = "neurograf-80k" if cand.name.startswith("neurograf") else cand.name
         subjects.append(_plain_subject(name, cand.family, tok))
     if args.roen_dir is not None:
-        subjects.append(_entity_subject(args.roen_dir))
+        subjects.append(_entity_subject(args.roen_dir, "roen-ent-64k", "roen-ent-64k (clitic units)", "RO-EN-entity"))
+        if (args.roen_dir / "models" / "roen-ent-sb-128k").is_dir():
+            subjects.append(_entity_subject(args.roen_dir, "roen-ent-sb-128k", "roen-ent-sb-128k (clitic units + multi-word)",
+                                            "RO-EN-entity-SuperBPE"))
     rows = collect(subjects)
 
     (args.out_dir / "tokenizers").mkdir(parents=True, exist_ok=True)

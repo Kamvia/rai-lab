@@ -9,6 +9,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 9 | ✓ | `Nu │ ·mi-a·spus │ ·nimeni │ ·că │ ·s-a·mutat │ ·într-un │ ·alt │ ·oraş │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 9 | ✓ | `Nu │ ⟦mi-a⟧·spus │ ·nimeni │ ·că │ ⟦s-a⟧·mutat │ ⟦într-un⟧ │ ·alt │ ·oraș │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 11 | ✓ | `Nu │ ⟦mi-a⟧ │ ·spus │ ·nimeni │ ·că │ ⟦s-a⟧ │ ·mutat │ ⟦într-un⟧ │ ·alt │ ·oraș │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 14 | ✓ | `Nu │ ·mi │ -a │ ·spus │ ·nimeni │ ·că │ ·s │ -a │ ·mutat │ ·într │ -un │ ·alt │ ·oraș │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 14 | ✓ | `Nu │ ·mi │ -a │ ·spus │ ·nimeni │ ·că │ ·s │ -a │ ·mutat │ ·într │ -un │ ·alt │ ·oraş │ .` |
@@ -43,6 +44,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 10 | ✓ | `Dacă │ ·l │ -aş·fi │ ·ştiut │ ,·i │ -aş·fi │ ·spus │ ·să·nu·se │ ·ducă │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `Dacă │ ⟦l-aș⟧ │ ·fi │ ·știut │ , │ ⟦i-aș⟧ │ ·fi │ ·spus │ ·să·nu·se │ ·ducă │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 13 | ✓ | `Dacă │ ⟦l-aș⟧ │ ·fi │ ·știut │ , │ ⟦i-aș⟧ │ ·fi │ ·spus │ ·să │ ·nu │ ·se │ ·ducă │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 15 | ✓ | `Dacă │ ·l │ -aș │ ·fi │ ·știut │ , │ ·i │ -aș │ ·fi │ ·spus │ ·să │ ·nu │ ·se │ ·ducă │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 15 | ✓ | `Dacă │ ·l │ -aş │ ·fi │ ·ştiut │ , │ ·i │ -aş │ ·fi │ ·spus │ ·să │ ·nu │ ·se │ ·ducă │ .` |
@@ -76,6 +78,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `⟦^⟧ │ ⟦mi-a⟧·zis │ ⟦c-o⟧ │ ·să │ ⟦mi-l⟧ │ ·aducă │ ·mâine │ ,·dar │ ⟦n-a⟧·mai │ ·venit │ .` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 12 | ✓ | `Mi-a │ ·zis │ ·c │ -o │ ·să │ ·mi-l │ ·aducă │ ·mâine │ ,·dar │ ·n-a·mai │ ·venit │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 14 | ✓ | `⟦^⟧ │ ⟦mi-a⟧ │ ·zis │ ⟦c-o⟧ │ ·să │ ⟦mi-l⟧ │ ·aducă │ ·mâine │ , │ ·dar │ ⟦n-a⟧ │ ·mai │ ·venit │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 17 | ✓ | `Mi │ -a │ ·zis │ ·c │ -o │ ·să │ ·mi │ -l │ ·aducă │ ·mâine │ , │ ·dar │ ·n │ -a │ ·mai │ ·venit │ .` |
@@ -111,6 +114,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 11 | ✓ | `D │ ându-şi │ ·seama │ ·că │ ·n-are │ ·timp │ ,·s-a │ ·grăbit │ ·să-i │ ·scrie │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `D │ ându-și │ ·seama │ ·că │ ⟦n-⟧are │ ·timp │ ,⟦s-a⟧ │ ·grăbit │ ⟦să-i⟧ │ ·scrie │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 14 | ✓ | `D │ ându │ -și │ ·seama │ ·că │ ⟦n-⟧ │ are │ ·timp │ , │ ⟦s-a⟧ │ ·grăbit │ ⟦să-i⟧ │ ·scrie │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 16 | ✓ | `D │ ându │ -și │ ·seama │ ·că │ ·n │ -are │ ·timp │ , │ ·s │ -a │ ·grăbit │ ·să │ -i │ ·scrie │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 16 | ✓ | `D │ ându │ -şi │ ·seama │ ·că │ ·n │ -are │ ·timp │ , │ ·s │ -a │ ·grăbit │ ·să │ -i │ ·scrie │ .` |
@@ -145,6 +149,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 10 | ✓ | `Spune │ -mi │ ⟦ce-ai⟧ │ ·făcut │ ·și │ ⟦nu-ți⟧ │ ·mai │ ·face │ ·griji │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 10 | ✓ | `Spune │ -mi │ ⟦ce-ai⟧ │ ·făcut │ ·și │ ⟦nu-ți⟧ │ ·mai │ ·face │ ·griji │ .` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 11 | ✓ | `Spune │ -mi │ ·ce │ -ai │ ·făcut │ ·şi·nu │ -ţi │ ·mai │ ·face │ ·griji │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 12 | ✓ | `Spune │ -mi │ ·ce │ -ai │ ·făcut │ ·și │ ·nu │ -ți │ ·mai │ ·face │ ·griji │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 12 | ✓ | `Spune │ -mi │ ·ce │ -ai │ ·făcut │ ·şi │ ·nu │ -ţi │ ·mai │ ·face │ ·griji │ .` |
@@ -179,6 +184,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 7 | ✓ | `De-a·lungul │ ·anilor │ ,·şi │ -au │ ·construit │ ·singuri │ ·casa.` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 8 | ✓ | `⟦^⟧ │ ⟦de-a⟧·lungul·anilor │ , │ ⟦și-au⟧ │ ·construit │ ·singuri │ ·casa │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 10 | ✓ | `⟦^⟧ │ ⟦de-a⟧ │ ·lungul │ ·anilor │ , │ ⟦și-au⟧ │ ·construit │ ·singuri │ ·casa │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 11 | ✓ | `De │ -a │ ·lungul │ ·anilor │ , │ ·și │ -au │ ·construit │ ·singuri │ ·casa │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 11 | ✓ | `De │ -a │ ·lungul │ ·anilor │ , │ ·şi │ -au │ ·construit │ ·singuri │ ·casa │ .` |
@@ -213,6 +219,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 10 | ✓ | `Te │ -am │ ·căutat │ ·peste·tot │ ,·dar │ ·n-am │ ·reuşit │ ·să·te │ ·găsesc │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 10 | ✓ | `⟦^⟧ │ ⟦te-am⟧ │ ·căutat │ ·peste·tot │ ,·dar │ ⟦n-am⟧ │ ·reușit │ ·să·te │ ·găsesc │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 13 | ✓ | `⟦^⟧ │ ⟦te-am⟧ │ ·căutat │ ·peste │ ·tot │ , │ ·dar │ ⟦n-am⟧ │ ·reușit │ ·să │ ·te │ ·găsesc │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 14 | ✓ | `Te │ -am │ ·căutat │ ·peste │ ·tot │ , │ ·dar │ ·n │ -am │ ·reușit │ ·să │ ·te │ ·găsesc │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 14 | ✓ | `Te │ -am │ ·căutat │ ·peste │ ·tot │ , │ ·dar │ ·n │ -am │ ·reuşit │ ·să │ ·te │ ·găsesc │ .` |
@@ -247,6 +254,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 11 | ✓ | `Ia │ -l │ ·de·mână │ ·şi │ ·du │ -l │ ·acasă │ ,·că │ ·s-a·făcut │ ·târziu │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `Ia │ -l │ ·de·mână │ ·și │ ·du │ -l │ ·acasă │ ,·că │ ⟦s-a⟧·făcut │ ·târziu │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 14 | ✓ | `Ia │ -l │ ·de │ ·mână │ ·și │ ·du │ -l │ ·acasă │ , │ ·că │ ⟦s-a⟧ │ ·făcut │ ·târziu │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 15 | ✓ | `Ia │ -l │ ·de │ ·mână │ ·și │ ·du │ -l │ ·acasă │ , │ ·că │ ·s │ -a │ ·făcut │ ·târziu │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 15 | ✓ | `Ia │ -l │ ·de │ ·mână │ ·şi │ ·du │ -l │ ·acasă │ , │ ·că │ ·s │ -a │ ·făcut │ ·târziu │ .` |
@@ -281,6 +289,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 10 | ✓ | `Nu·ştiu │ ·dacă │ ·mi-ar │ ·plăcea │ ·să·mă │ ·mut │ ·într-o │ ·ţară │ ·străină │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 11 | ✓ | `Nu │ ·știu │ ·dacă │ ⟦mi-ar⟧ │ ·plăcea │ ·să·mă │ ·mut │ ⟦într-o⟧ │ ·țară │ ·străină │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 12 | ✓ | `Nu │ ·știu │ ·dacă │ ⟦mi-ar⟧ │ ·plăcea │ ·să │ ·mă │ ·mut │ ⟦într-o⟧ │ ·țară │ ·străină │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 14 | ✓ | `Nu │ ·știu │ ·dacă │ ·mi │ -ar │ ·plăcea │ ·să │ ·mă │ ·mut │ ·într │ -o │ ·țară │ ·străină │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 14 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·mi │ -ar │ ·plăcea │ ·să │ ·mă │ ·mut │ ·într │ -o │ ·ţară │ ·străină │ .` |
@@ -315,6 +324,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 12 | ✓ | `Ţi │ -am·spus │ ·de·o │ ·mie │ ·de·ori │ : │ ·nu-l │ ·mai │ ·lăsa │ ·să-şi·facă │ ·de·cap │ .` |
+| [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 13 | ✓ | `⟦^⟧ │ ⟦ți-am⟧ │ ·spus │ ·de·o │ ·mie │ ·de·ori │ : │ ⟦nu-l⟧ │ ·mai │ ·lăsa │ ⟦să-și⟧·facă │ ·de·cap │ .` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 17 | ✓ | `⟦^⟧ │ ⟦ți-am⟧ │ ·spus │ ·de │ ·o │ ·mie │ ·de │ ·ori │ : │ ⟦nu-l⟧ │ ·mai │ ·lăsa │ ⟦să-și⟧ │ ·facă │ ·de │ ·cap │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 19 | ✓ | `Ți │ -am │ ·spus │ ·de │ ·o │ ·mie │ ·de │ ·ori │ : │ ·nu │ -l │ ·mai │ ·lăsa │ ·să │ -și │ ·facă │ ·de │ ·cap │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 19 | ✓ | `Ţi │ -am │ ·spus │ ·de │ ·o │ ·mie │ ·de │ ·ori │ : │ ·nu │ -l │ ·mai │ ·lăsa │ ·să │ -şi │ ·facă │ ·de │ ·cap │ .` |
