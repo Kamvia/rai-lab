@@ -1,6 +1,6 @@
 # roen-ent-64k (clitic units)
 
-Family: RO-EN-entity · vocabulary `64,000` · **1540** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
+Family: RO-EN-entity · vocabulary `64,000` · **1549** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 
 Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only part of a character · `⟦..⟧` roen clitic unit · `│` separates tokens. Exact: ✓ decodes back to the same text (after NFC, with ş/ș and ţ/ț as one letter), ✗ something is lost (for example whitespace).
 
@@ -31,7 +31,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | neconstituționalitatea | 5 | ✓ | `ne │ con │ stitu │ țion │ alitatea` |
 | responsabilitatea | 2 | ✓ | `responsa │ bilitatea` |
 | internaționalizare | 4 | ✓ | `in │ terna │ țion │ alizare` |
-| antiinflaționist | 5 | ✓ | `anti │ in │ fla │ țion │ ist` |
+| antiinflaționist | 5 | ✓ | `anti │ inf │ la │ țion │ ist` |
 | binecuvântare | 4 | ✓ | `bine │ cu │ vân │ tare` |
 | nemaipomenit | 5 | ✓ | `ne │ ma │ ip │ omen │ it` |
 | dezinformare | 3 | ✓ | `dez │ in │ formare` |
@@ -61,8 +61,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Într-o zi de vară. | 6 | ✓ | `⟦^⟧ │ ⟦într-o⟧ │ ·zi │ ·de │ ·vară │ .` |
 | N-am timp acum. | 5 | ✓ | `⟦^⟧ │ ⟦n-am⟧ │ ·timp │ ·acum │ .` |
 | Să-și ia haina. | 5 | ✓ | `⟦^⟧ │ ⟦să-și⟧ │ ·ia │ ·haina │ .` |
-| Spune-mi-o! | 3 | ✓ | `Spune │ ⟦-mi-o⟧ │ !` |
-| Dându-i-le, a plecat. | 7 | ✓ | `D │ ându │ ⟦-i-le⟧ │ , │ ·a │ ·plecat │ .` |
+| Spune-mi-o! | 4 | ✓ | `Spune │ -mi │ -o │ !` |
+| Dându-i-le, a plecat. | 8 | ✓ | `D │ ându │ -i │ -le │ , │ ·a │ ·plecat │ .` |
 | Ce-ai făcut? | 4 | ✓ | `⟦^⟧ │ ⟦ce-ai⟧ │ ·făcut │ ?` |
 | Dintr-un oraș mic. | 5 | ✓ | `⟦^⟧ │ ⟦dintr-un⟧ │ ·oraș │ ·mic │ .` |
 | M-aș duce mâine. | 5 | ✓ | `⟦^⟧ │ ⟦m-aș⟧ │ ·duce │ ·mâine │ .` |
@@ -140,7 +140,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Să-mi spui tot. | 5 | ✓ | `⟦^⟧ │ ⟦să-mi⟧ │ ·spui │ ·tot │ .` |
 | Să-ți fie de bine. | 6 | ✓ | `⟦^⟧ │ ⟦să-ți⟧ │ ·fie │ ·de │ ·bine │ .` |
 | Să-i spunem. | 4 | ✓ | `⟦^⟧ │ ⟦să-i⟧ │ ·spunem │ .` |
-| Să-l chemăm. | 5 | ✓ | `⟦^⟧ │ ⟦să-l⟧ │ ·che │ măm │ .` |
+| Să-l chemăm. | 6 | ✓ | `⟦^⟧ │ ⟦să-l⟧ │ ·che │ mă │ m │ .` |
 | Să-și facă temele. | 5 | ✓ | `⟦^⟧ │ ⟦să-și⟧ │ ·facă │ ·temele │ .` |
 | O să-l sun. | 4 | ✓ | `O │ ⟦să-l⟧ │ ·sun │ .` |
 | Am să-ți scriu. | 4 | ✓ | `Am │ ⟦să-ți⟧ │ ·scriu │ .` |
@@ -161,7 +161,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | De-a dreptul. | 4 | ✓ | `⟦^⟧ │ ⟦de-a⟧ │ ·dreptul │ .` |
 | De-un an. | 4 | ✓ | `⟦^⟧ │ ⟦de-un⟧ │ ·an │ .` |
 | Pe-un drum lung. | 5 | ✓ | `⟦^⟧ │ ⟦pe-un⟧ │ ·drum │ ·lung │ .` |
-| Câte-o dată. | 5 | ✓ | `Câ │ te │ ⟦-o⟧ │ ·dată │ .` |
+| Câte-o dată. | 5 | ✓ | `Câ │ te │ -o │ ·dată │ .` |
 | Într-însul. | 5 | ✓ | `⟦^⟧ │ ⟦într-⟧ │ în │ sul │ .` |
 | La-nceput a fost cuvântul. | 8 | ✓ | `⟦^⟧ │ ⟦la-⟧ │ n │ ceput │ ·a │ ·fost │ ·cuvântul │ .` |
 
@@ -169,24 +169,24 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| Spune-mi adevărul! | 4 | ✓ | `Spune │ ⟦-mi⟧ │ ·adevărul │ !` |
-| Dă-mi-l! | 3 | ✓ | `Dă │ ⟦-mi-l⟧ │ !` |
-| Adu-mi-o aici. | 5 | ✓ | `A │ du │ ⟦-mi-o⟧ │ ·aici │ .` |
-| Du-te acasă! | 4 | ✓ | `Du │ ⟦-te⟧ │ ·acasă │ !` |
-| Uită-te la mine. | 6 | ✓ | `U │ ită │ ⟦-te⟧ │ ·la │ ·mine │ .` |
-| Ia-l cu tine. | 5 | ✓ | `Ia │ ⟦-l⟧ │ ·cu │ ·tine │ .` |
-| Lasă-mă în pace. | 6 | ✓ | `L │ asă │ ⟦-mă⟧ │ ·în │ ·pace │ .` |
-| Fă-o acum. | 4 | ✓ | `Fă │ ⟦-o⟧ │ ·acum │ .` |
-| Spuneți-mi! | 4 | ✓ | `Spune │ ți │ ⟦-mi⟧ │ !` |
-| Dați-mi-le! | 4 | ✓ | `Da │ ți │ ⟦-mi-le⟧ │ !` |
-| Zi-i ce vrei. | 5 | ✓ | `Zi │ ⟦-i⟧ │ ·ce │ ·vrei │ .` |
-| Las-o baltă. | 5 | ✓ | `Las │ ⟦-o⟧ │ ·bal │ tă │ .` |
-| Ajută-ne! | 4 | ✓ | `Aj │ ută │ ⟦-ne⟧ │ !` |
-| Întoarce-te! | 4 | ✓ | `În │ toarce │ ⟦-te⟧ │ !` |
-| Gândește-te bine. | 5 | ✓ | `G │ ândește │ ⟦-te⟧ │ ·bine │ .` |
-| Spunându-mi asta, a plecat. | 9 | ✓ | `S │ pun │ ându │ ⟦-mi⟧ │ ·asta │ , │ ·a │ ·plecat │ .` |
-| Făcându-se seară. | 5 | ✓ | `Fă │ cându │ ⟦-se⟧ │ ·seară │ .` |
-| Dându-și seama de greșeală. | 7 | ✓ | `D │ ându │ ⟦-și⟧ │ ·seama │ ·de │ ·greșeală │ .` |
+| Spune-mi adevărul! | 4 | ✓ | `Spune │ -mi │ ·adevărul │ !` |
+| Dă-mi-l! | 4 | ✓ | `Dă │ -mi │ -l │ !` |
+| Adu-mi-o aici. | 6 | ✓ | `A │ du │ -mi │ -o │ ·aici │ .` |
+| Du-te acasă! | 4 | ✓ | `Du │ -te │ ·acasă │ !` |
+| Uită-te la mine. | 6 | ✓ | `U │ ită │ -te │ ·la │ ·mine │ .` |
+| Ia-l cu tine. | 5 | ✓ | `Ia │ -l │ ·cu │ ·tine │ .` |
+| Lasă-mă în pace. | 6 | ✓ | `L │ asă │ -mă │ ·în │ ·pace │ .` |
+| Fă-o acum. | 4 | ✓ | `Fă │ -o │ ·acum │ .` |
+| Spuneți-mi! | 4 | ✓ | `Spune │ ți │ -mi │ !` |
+| Dați-mi-le! | 5 | ✓ | `Da │ ți │ -mi │ -le │ !` |
+| Zi-i ce vrei. | 5 | ✓ | `Zi │ -i │ ·ce │ ·vrei │ .` |
+| Las-o baltă. | 5 | ✓ | `Las │ -o │ ·bal │ tă │ .` |
+| Ajută-ne! | 4 | ✓ | `Aj │ ută │ -ne │ !` |
+| Întoarce-te! | 4 | ✓ | `În │ toarce │ -te │ !` |
+| Gândește-te bine. | 5 | ✓ | `G │ ândește │ -te │ ·bine │ .` |
+| Spunându-mi asta, a plecat. | 9 | ✓ | `S │ pun │ ându │ -mi │ ·asta │ , │ ·a │ ·plecat │ .` |
+| Făcându-se seară. | 5 | ✓ | `Fă │ cându │ -se │ ·seară │ .` |
+| Dându-și seama de greșeală. | 7 | ✓ | `D │ ându │ -și │ ·seama │ ·de │ ·greșeală │ .` |
 | Fără a-l întreba. | 4 | ✓ | `Fără │ ⟦a-l⟧ │ ·întreba │ .` |
 | Înainte de a-și da seama. | 6 | ✓ | `Înainte │ ·de │ ⟦a-și⟧ │ ·da │ ·seama │ .` |
 
@@ -194,16 +194,16 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Text | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
-| Dusu-s-a. | 5 | ✓ | `D │ us │ u │ ⟦-s-a⟧ │ .` |
-| Văzutu-l-am. | 5 | ✓ | `Vă │ zut │ u │ ⟦-l-am⟧ │ .` |
-| Fost-a odată ca niciodată. | 7 | ✓ | `F │ ost │ ⟦-a⟧ │ ·odată │ ·ca │ ·niciodată │ .` |
-| Inima-mi bate. | 4 | ✓ | `Inima │ ⟦-mi⟧ │ ·bate │ .` |
-| Mama-ți spune. | 4 | ✓ | `Mama │ ⟦-ți⟧ │ ·spune │ .` |
-| Casa-i mare. | 4 | ✓ | `Casa │ ⟦-i⟧ │ ·mare │ .` |
-| Uite-l! | 3 | ✓ | `Uite │ ⟦-l⟧ │ !` |
-| Iată-l! | 3 | ✓ | `Iată │ ⟦-l⟧ │ !` |
-| Iat-o! | 4 | ✓ | `I │ at │ ⟦-o⟧ │ !` |
-| Adu-ți aminte. | 5 | ✓ | `A │ du │ ⟦-ți⟧ │ ·aminte │ .` |
+| Dusu-s-a. | 6 | ✓ | `D │ us │ u │ -s │ -a │ .` |
+| Văzutu-l-am. | 6 | ✓ | `Vă │ zut │ u │ -l │ -am │ .` |
+| Fost-a odată ca niciodată. | 7 | ✓ | `F │ ost │ -a │ ·odată │ ·ca │ ·niciodată │ .` |
+| Inima-mi bate. | 4 | ✓ | `Inima │ -mi │ ·bate │ .` |
+| Mama-ți spune. | 4 | ✓ | `Mama │ -ți │ ·spune │ .` |
+| Casa-i mare. | 4 | ✓ | `Casa │ -i │ ·mare │ .` |
+| Uite-l! | 3 | ✓ | `Uite │ -l │ !` |
+| Iată-l! | 3 | ✓ | `Iată │ -l │ !` |
+| Iat-o! | 4 | ✓ | `I │ at │ -o │ !` |
+| Adu-ți aminte. | 5 | ✓ | `A │ du │ -ți │ ·aminte │ .` |
 
 ## Clitics: colloquial elision (c-am, de-aia, mi-e, care-i)
 
@@ -240,8 +240,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Sa-mi spui. | 5 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦să-mi⟧ │ ·spui │ .` |
 | Si-a luat haina. | 6 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦și-a⟧ │ ·luat │ ·haina │ .` |
 | Intr-o zi. | 5 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦într-o⟧ │ ·zi │ .` |
-| Da-mi-l! | 3 | ✓ | `Da │ ⟦-mi-l⟧ │ !` |
-| Dandu-i-le. | 4 | ✓ | `D │ andu │ ⟦-i-le⟧ │ .` |
+| Da-mi-l! | 4 | ✓ | `Da │ -mi │ -l │ !` |
+| Dandu-i-le. | 5 | ✓ | `D │ andu │ -i │ -le │ .` |
 | Sa-si ia haina. | 6 | ✓ | `⟦^⟧ │ ⟦~⟧ │ ⟦să-și⟧ │ ·ia │ ·haina │ .` |
 | S–a dus. | 5 | ✓ | `⟦^⟧ │ ⟦–⟧ │ ⟦s-a⟧ │ ·dus │ .` |
 | S‑a dus. | 5 | ✓ | `⟦^⟧ │ ⟦‑⟧ │ ⟦s-a⟧ │ ·dus │ .` |
@@ -271,7 +271,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | nord-est | 3 | ✓ | `n │ ord │ -est` |
 | Cluj-Napoca | 3 | ✓ | `C │ luj │ -Napoca` |
 | a II-a oară | 4 | ✓ | `a │ ·II │ -a │ ·oară` |
-| prim-ministru | 3 | ✓ | `pri │ m │ -ministru` |
+| prim-ministru | 2 | ✓ | `prim │ -ministru` |
 | după-amiază | 3 | ✓ | `după │ -am │ iază` |
 | bună-dimineața | 6 | ✓ | `b │ ună │ - │ dim │ inea │ ța` |
 | floarea-soarelui | 5 | ✓ | `flo │ area │ -s │ oare │ lui` |
@@ -291,11 +291,11 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | Nu mi-a spus nimeni că s-a mutat într-un alt oraș. | 11 | ✓ | `Nu │ ⟦mi-a⟧ │ ·spus │ ·nimeni │ ·că │ ⟦s-a⟧ │ ·mutat │ ⟦într-un⟧ │ ·alt │ ·oraș │ .` |
 | Dacă l-aș fi știut, i-aș fi spus să nu se ducă. | 13 | ✓ | `Dacă │ ⟦l-aș⟧ │ ·fi │ ·știut │ , │ ⟦i-aș⟧ │ ·fi │ ·spus │ ·să │ ·nu │ ·se │ ·ducă │ .` |
 | Mi-a zis c-o să mi-l aducă mâine, dar n-a mai venit. | 14 | ✓ | `⟦^⟧ │ ⟦mi-a⟧ │ ·zis │ ⟦c-o⟧ │ ·să │ ⟦mi-l⟧ │ ·aducă │ ·mâine │ , │ ·dar │ ⟦n-a⟧ │ ·mai │ ·venit │ .` |
-| Dându-și seama că n-are timp, s-a grăbit să-i scrie. | 14 | ✓ | `D │ ându │ ⟦-și⟧ │ ·seama │ ·că │ ⟦n-⟧ │ are │ ·timp │ , │ ⟦s-a⟧ │ ·grăbit │ ⟦să-i⟧ │ ·scrie │ .` |
-| Spune-mi ce-ai făcut și nu-ți mai face griji. | 10 | ✓ | `Spune │ ⟦-mi⟧ │ ⟦ce-ai⟧ │ ·făcut │ ·și │ ⟦nu-ți⟧ │ ·mai │ ·face │ ·griji │ .` |
+| Dându-și seama că n-are timp, s-a grăbit să-i scrie. | 14 | ✓ | `D │ ându │ -și │ ·seama │ ·că │ ⟦n-⟧ │ are │ ·timp │ , │ ⟦s-a⟧ │ ·grăbit │ ⟦să-i⟧ │ ·scrie │ .` |
+| Spune-mi ce-ai făcut și nu-ți mai face griji. | 10 | ✓ | `Spune │ -mi │ ⟦ce-ai⟧ │ ·făcut │ ·și │ ⟦nu-ți⟧ │ ·mai │ ·face │ ·griji │ .` |
 | De-a lungul anilor, și-au construit singuri casa. | 10 | ✓ | `⟦^⟧ │ ⟦de-a⟧ │ ·lungul │ ·anilor │ , │ ⟦și-au⟧ │ ·construit │ ·singuri │ ·casa │ .` |
 | Te-am căutat peste tot, dar n-am reușit să te găsesc. | 13 | ✓ | `⟦^⟧ │ ⟦te-am⟧ │ ·căutat │ ·peste │ ·tot │ , │ ·dar │ ⟦n-am⟧ │ ·reușit │ ·să │ ·te │ ·găsesc │ .` |
-| Ia-l de mână și du-l acasă, că s-a făcut târziu. | 14 | ✓ | `Ia │ ⟦-l⟧ │ ·de │ ·mână │ ·și │ ·du │ ⟦-l⟧ │ ·acasă │ , │ ·că │ ⟦s-a⟧ │ ·făcut │ ·târziu │ .` |
+| Ia-l de mână și du-l acasă, că s-a făcut târziu. | 14 | ✓ | `Ia │ -l │ ·de │ ·mână │ ·și │ ·du │ -l │ ·acasă │ , │ ·că │ ⟦s-a⟧ │ ·făcut │ ·târziu │ .` |
 | Nu știu dacă mi-ar plăcea să mă mut într-o țară străină. | 12 | ✓ | `Nu │ ·știu │ ·dacă │ ⟦mi-ar⟧ │ ·plăcea │ ·să │ ·mă │ ·mut │ ⟦într-o⟧ │ ·țară │ ·străină │ .` |
 | Ți-am spus de o mie de ori: nu-l mai lăsa să-și facă de cap. | 17 | ✓ | `⟦^⟧ │ ⟦ți-am⟧ │ ·spus │ ·de │ ·o │ ·mie │ ·de │ ·ori │ : │ ⟦nu-l⟧ │ ·mai │ ·lăsa │ ⟦să-și⟧ │ ·facă │ ·de │ ·cap │ .` |
 

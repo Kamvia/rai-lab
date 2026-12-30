@@ -162,7 +162,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 5 | ✓ | `anti │ inf │ la │ țion │ ist` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 5 | ✓ | `·anti │ in │ fla │ ţ │ ionist` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 5 | ✓ | `anti │ inf │ la │ ţion │ ist` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `anti │ in │ fla │ țion │ ist` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `anti │ inf │ la │ țion │ ist` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 5 | ✓ | `anti │ in │ fl │ aţion │ ist` |
 | [roen-bpe80m-96k](../tokenizers/roen-bpe80m-96k.md) | 5 | ✓ | `anti │ inf │ la │ ţion │ ist` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 5 | ✓ | `anti │ infl │ a │ țion │ ist` |

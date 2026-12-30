@@ -363,7 +363,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 4 | ✓ | `Câte │ -o │ ·dată │ .` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 5 | ✓ | `Cât │ e │ -o │ ·dată │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 5 | ✓ | `Câ │ te │ -o │ ·dată │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `Câ │ te │ ⟦-o⟧ │ ·dată │ .` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `Câ │ te │ -o │ ·dată │ .` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 5 | ✓ | `Cât │ e │ -o │ ·dată │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 5 | ✓ | `·Câte │ - │ o │ ·dată │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 6 | ✓ | `·Cât │ e │ - │ o │ ·dată │ .` |

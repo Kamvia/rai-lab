@@ -319,7 +319,6 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 4 | ✓ | `Să │ -l │ ·chemăm │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 5 | ✓ | `Să │ -l │ ·chem │ ăm │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 5 | ✓ | `Să │ -l │ ·chem │ ăm │ .` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `⟦^⟧ │ ⟦să-l⟧ │ ·che │ măm │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 5 | ✓ | `Să │ -l │ ·che │ măm │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 5 | ✓ | `Să │ -l │ ·chem │ ăm │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 5 | ✓ | `Să │ -l │ ·chem │ ăm │ .` |
@@ -330,6 +329,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 5 | ✓ | `Să │ -l │ ·che │ măm │ .` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 6 | ✓ | `Să │ -l │ ·chem │ ă │ m │ .` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 6 | ✓ | `Să │ -l │ ·che │ mă │ m │ .` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 6 | ✓ | `⟦^⟧ │ ⟦să-l⟧ │ ·che │ mă │ m │ .` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 6 | ✓ | `Să │ -l │ ·chem │ ă │ m │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 6 | ✓ | `·Să │ - │ l │ ·chemă │ m │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 6 | ✓ | `S │ ă │ -l │ ·chem │ ăm │ .` |

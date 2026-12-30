@@ -114,6 +114,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-64k](../tokenizers/roen-64k.md) | 2 | ✓ | `prim │ -ministru` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 2 | ✓ | `prim │ -ministru` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 2 | ✓ | `prim │ -ministru` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 2 | ✓ | `prim │ -ministru` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 2 | ✓ | `prim │ -ministru` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 2 | ✓ | `prim │ -ministru` |
 | [roen-96k](../tokenizers/roen-96k.md) | 2 | ✓ | `prim │ -ministru` |
@@ -127,7 +128,6 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `prim │ -ministru` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 2 | ✓ | `prim │ -ministru` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 3 | ✓ | `·prim │ - │ ministru` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 3 | ✓ | `pri │ m │ -ministru` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 3 | ✓ | `·prim │ - │ ministru` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 3 | ✓ | `·prim │ - │ ministru` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 3 | ✓ | `prim │ -minist │ ru` |
