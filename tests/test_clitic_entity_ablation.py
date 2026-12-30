@@ -31,7 +31,14 @@ class TestCliticEntityAblation(unittest.TestCase):
         agg = aggregate([_run("control", 1, 1.0), _run("control", 2, 1.2), _run("entity", 1, 0.99), _run("entity", 2, 1.19)])
         self.assertEqual(agg["control"]["val"]["mean"], 1.1)
         self.assertGreater(agg["control"]["val"]["stdev"], 0)
-        self.assertLess(agg["delta_pct"]["val_clitic"], 0)
+        self.assertEqual(agg["baseline"], "control")
+        self.assertLess(agg["delta_pct"]["entity"]["val_clitic"], 0)
+
+    def test_aggregate_many_arms_against_first(self) -> None:
+        runs = [_run("control", 1, 1.0), _run("multiword", 1, 0.98), _run("entity_multiword", 1, 0.97)]
+        agg = aggregate(runs, ["control", "multiword", "entity_multiword"])
+        self.assertEqual(set(agg["delta_pct"]), {"multiword", "entity_multiword"})
+        self.assertLess(agg["delta_pct"]["entity_multiword"]["val"], agg["delta_pct"]["multiword"]["val"])
 
     def test_read_jsonl_skips_bad_rows(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
