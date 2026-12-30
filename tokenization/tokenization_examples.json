@@ -25308,6 +25308,4609 @@
    }
   },
   {
+   "name": "roen-sb-128k",
+   "family": "SuperBPE",
+   "vocab_size": 128000,
+   "total_tokens": 538,
+   "lossy_examples": 0,
+   "examples": {
+    "common_words": [
+     {
+      "text": "și",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "şi"
+      ]
+     },
+     {
+      "text": "pentru",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "pentru"
+      ]
+     },
+     {
+      "text": "România",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "România"
+      ]
+     },
+     {
+      "text": "București",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "Bucureşti"
+      ]
+     },
+     {
+      "text": "guvernul",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "guvern",
+       "ul"
+      ]
+     },
+     {
+      "text": "oamenii",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "oamenii"
+      ]
+     },
+     {
+      "text": "frumoasă",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "frum",
+       "oasă"
+      ]
+     },
+     {
+      "text": "întotdeauna",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "înt",
+       "otdeauna"
+      ]
+     },
+     {
+      "text": "calculator",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "calcul",
+       "ator"
+      ]
+     },
+     {
+      "text": "dezvoltare",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "dezvol",
+       "tare"
+      ]
+     },
+     {
+      "text": "învățământ",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "învăţă",
+       "mânt"
+      ]
+     },
+     {
+      "text": "sănătate",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "să",
+       "n",
+       "ătate"
+      ]
+     },
+     {
+      "text": "mulțumesc",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "mulţumesc"
+      ]
+     },
+     {
+      "text": "țară",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "ţară"
+      ]
+     }
+    ],
+    "long_words": [
+     {
+      "text": "constituționalitate",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "constitu",
+       "ţionalitate"
+      ]
+     },
+     {
+      "text": "neconstituționalitatea",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "ne",
+       "constitu",
+       "ţional",
+       "itatea"
+      ]
+     },
+     {
+      "text": "responsabilitatea",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "respons",
+       "abilitatea"
+      ]
+     },
+     {
+      "text": "internaționalizare",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "intern",
+       "aţion",
+       "alizare"
+      ]
+     },
+     {
+      "text": "antiinflaționist",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "anti",
+       "inf",
+       "la",
+       "ţionist"
+      ]
+     },
+     {
+      "text": "binecuvântare",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "bine",
+       "cuv",
+       "ântare"
+      ]
+     },
+     {
+      "text": "nemaipomenit",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "ne",
+       "ma",
+       "ip",
+       "omen",
+       "it"
+      ]
+     },
+     {
+      "text": "dezinformare",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "de",
+       "zin",
+       "formare"
+      ]
+     },
+     {
+      "text": "autodeterminare",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "aut",
+       "ode",
+       "termin",
+       "are"
+      ]
+     },
+     {
+      "text": "electroalimentare",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "electro",
+       "alimentare"
+      ]
+     }
+    ],
+    "inflection": [
+     {
+      "text": "casă casa casei caselor",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "c",
+       "asă",
+       "·casa",
+       "·casei",
+       "·caselor"
+      ]
+     },
+     {
+      "text": "copil copilul copilului copiilor",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "copil",
+       "·copilul",
+       "·copilului",
+       "·copiilor"
+      ]
+     },
+     {
+      "text": "frumos frumoasă frumoși frumoaselor",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "frumos",
+       "·frumoasă",
+       "·frumoşi",
+       "·frum",
+       "oaselor"
+      ]
+     },
+     {
+      "text": "lucrez lucrăm lucraserăm lucrând",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "luc",
+       "rez",
+       "·lucrăm",
+       "·luc",
+       "ras",
+       "erăm",
+       "·lucrând"
+      ]
+     },
+     {
+      "text": "știu știm știuserăm știind",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "ştiu",
+       "·ştim",
+       "·şti",
+       "us",
+       "erăm",
+       "·ştiind"
+      ]
+     },
+     {
+      "text": "hotărăsc hotărâm hotărâserăm hotărând",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "hot",
+       "ără",
+       "sc",
+       "·hotărâ",
+       "m",
+       "·hotărâ",
+       "s",
+       "erăm",
+       "·hotăr",
+       "ând"
+      ]
+     },
+     {
+      "text": "țară țara țării țărilor",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "ţară",
+       "·ţara",
+       "·ţării",
+       "·ţărilor"
+      ]
+     },
+     {
+      "text": "pădure pădurea pădurii pădurilor",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "pă",
+       "dure",
+       "·pădurea",
+       "·pădurii",
+       "·pădurilor"
+      ]
+     }
+    ],
+    "clitics": [
+     {
+      "text": "S-a dus acasă.",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "S-a",
+       "·dus",
+       "·acasă."
+      ]
+     },
+     {
+      "text": "L-am văzut ieri.",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "L-am",
+       "·văzut",
+       "·ieri",
+       "."
+      ]
+     },
+     {
+      "text": "Nu mi-a spus nimic.",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Nu",
+       "·mi-a·spus",
+       "·nimic."
+      ]
+     },
+     {
+      "text": "Într-o zi de vară.",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Într-o",
+       "·zi·de",
+       "·vară",
+       "."
+      ]
+     },
+     {
+      "text": "N-am timp acum.",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "N-am",
+       "·timp",
+       "·acum."
+      ]
+     },
+     {
+      "text": "Să-și ia haina.",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "Să",
+       "-şi",
+       "·ia",
+       "·haina",
+       "."
+      ]
+     },
+     {
+      "text": "Spune-mi-o!",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Spune",
+       "-mi",
+       "-o",
+       "!"
+      ]
+     },
+     {
+      "text": "Dându-i-le, a plecat.",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "D",
+       "ându-i",
+       "-le",
+       ",·a",
+       "·plecat",
+       "."
+      ]
+     },
+     {
+      "text": "Ce-ai făcut?",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Ce",
+       "-ai",
+       "·făcut",
+       "?"
+      ]
+     },
+     {
+      "text": "Dintr-un oraș mic.",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Dintr",
+       "-un",
+       "·oraş",
+       "·mic."
+      ]
+     },
+     {
+      "text": "M-aș duce mâine.",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "M",
+       "-aş",
+       "·duce",
+       "·mâine",
+       "."
+      ]
+     },
+     {
+      "text": "I-am dat cartea.",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "I",
+       "-am",
+       "·dat",
+       "·cartea",
+       "."
+      ]
+     }
+    ],
+    "diacritics": [
+     {
+      "text": "Știința și țara",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Ştiinţa",
+       "·şi",
+       "·ţara"
+      ]
+     },
+     {
+      "text": "Ştiinţa şi ţara",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Ştiinţa",
+       "·şi",
+       "·ţara"
+      ]
+     },
+     {
+      "text": "Stiinta si tara",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Sti",
+       "inta",
+       "·si",
+       "·tara"
+      ]
+     },
+     {
+      "text": "ȘTIINȚA ȘI ȚARA",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Ş",
+       "TII",
+       "N",
+       "ŢA",
+       "·ŞI",
+       "·Ţ",
+       "ARA"
+      ]
+     },
+     {
+      "text": "fată față",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "f",
+       "ată",
+       "·faţă"
+      ]
+     },
+     {
+      "text": "pește peste",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "peşte",
+       "·peste"
+      ]
+     },
+     {
+      "text": "mână mana",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "mână",
+       "·mana"
+      ]
+     },
+     {
+      "text": "rău rau",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "rău",
+       "·rau"
+      ]
+     },
+     {
+      "text": "Țepeș",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Ţ",
+       "e",
+       "peş"
+      ]
+     },
+     {
+      "text": "Ţepeş",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Ţ",
+       "e",
+       "peş"
+      ]
+     }
+    ],
+    "names_places": [
+     {
+      "text": "Ștefan cel Mare",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "Ştefan",
+       "·cel·Mare"
+      ]
+     },
+     {
+      "text": "Mihai Eminescu",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "Mihai",
+       "·Eminescu"
+      ]
+     },
+     {
+      "text": "Cluj-Napoca",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "Cluj",
+       "-Napoca"
+      ]
+     },
+     {
+      "text": "Bistrița-Năsăud",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "B",
+       "ist",
+       "riţa",
+       "-Năsăud"
+      ]
+     },
+     {
+      "text": "Târgu Mureș",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Târ",
+       "gu",
+       "·Mureş"
+      ]
+     },
+     {
+      "text": "Dunărea",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "Dunărea"
+      ]
+     },
+     {
+      "text": "Munții Făgăraș",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Mun",
+       "ţii",
+       "·Făgăraş"
+      ]
+     },
+     {
+      "text": "Iași",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "Iaşi"
+      ]
+     },
+     {
+      "text": "Timișoara",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "Timişoara"
+      ]
+     },
+     {
+      "text": "Constanța",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "Constanţa"
+      ]
+     }
+    ],
+    "numbers_dates": [
+     {
+      "text": "12.345,67 lei",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "1",
+       "2",
+       ".",
+       "3",
+       "4",
+       "5",
+       ",",
+       "6",
+       "7",
+       "·lei"
+      ]
+     },
+     {
+      "text": "1 decembrie 1918",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "1",
+       "·decembrie",
+       "·",
+       "1",
+       "9",
+       "1",
+       "8"
+      ]
+     },
+     {
+      "text": "ora 07:42",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "ora",
+       "·",
+       "0",
+       "7",
+       ":",
+       "4",
+       "2"
+      ]
+     },
+     {
+      "text": "3,5%",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "3",
+       ",",
+       "5",
+       "%"
+      ]
+     },
+     {
+      "text": "2026-12-30",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "2",
+       "0",
+       "2",
+       "6",
+       "-",
+       "1",
+       "2",
+       "-",
+       "3",
+       "0"
+      ]
+     },
+     {
+      "text": "1.000.000",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "1",
+       ".",
+       "0",
+       "0",
+       "0",
+       ".",
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "text": "a XX-a",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "a",
+       "·XX",
+       "-a"
+      ]
+     },
+     {
+      "text": "Anul 2026",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Anul",
+       "·",
+       "2",
+       "0",
+       "2",
+       "6"
+      ]
+     },
+     {
+      "text": "tel. 0721 000 000",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "tel",
+       ".",
+       "·",
+       "0",
+       "7",
+       "2",
+       "1",
+       "·",
+       "0",
+       "0",
+       "0",
+       "·",
+       "0",
+       "0",
+       "0"
+      ]
+     }
+    ],
+    "legal_admin": [
+     {
+      "text": "Art. 5 alin. (2) lit. b)",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Art.",
+       "·",
+       "5",
+       "·alin.·(",
+       "2",
+       ")",
+       "·lit.",
+       "·b)"
+      ]
+     },
+     {
+      "text": "OUG nr. 155/2024",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "OUG",
+       "·nr.",
+       "·",
+       "1",
+       "5",
+       "5",
+       "/",
+       "2",
+       "0",
+       "2",
+       "4"
+      ]
+     },
+     {
+      "text": "Monitorul Oficial al României, Partea I",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Monitorul",
+       "·Oficial",
+       "·al·României",
+       ",",
+       "·Partea",
+       "·I"
+      ]
+     },
+     {
+      "text": "în termen de 30 de zile lucrătoare",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "în",
+       "·termen·de",
+       "·",
+       "3",
+       "0",
+       "·de·zile",
+       "·lucrătoare"
+      ]
+     },
+     {
+      "text": "Codul de procedură civilă",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Codul",
+       "·de",
+       "·procedură",
+       "·civilă"
+      ]
+     },
+     {
+      "text": "hotărârea definitivă și irevocabilă",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "hot",
+       "ărâ",
+       "rea",
+       "·definitivă",
+       "·şi",
+       "·irevoc",
+       "abilă"
+      ]
+     }
+    ],
+    "romgleza_tech": [
+     {
+      "text": "Am făcut deploy pe staging.",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Am",
+       "·făcut",
+       "·deploy",
+       "·pe",
+       "·staging",
+       "."
+      ]
+     },
+     {
+      "text": "fine-tuning-ul modelului",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "fine",
+       "-t",
+       "un",
+       "ing",
+       "-ul",
+       "·modelului"
+      ]
+     },
+     {
+      "text": "un meeting cu stakeholderii",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "un",
+       "·meeting",
+       "·cu",
+       "·stake",
+       "hol",
+       "derii"
+      ]
+     },
+     {
+      "text": "click pe butonul de login",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "click",
+       "·pe·butonul",
+       "·de",
+       "·login"
+      ]
+     },
+     {
+      "text": "upload-ul fișierului",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "up",
+       "load",
+       "-ul",
+       "·fişierului"
+      ]
+     },
+     {
+      "text": "am dat push pe branch",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "am",
+       "·dat",
+       "·push",
+       "·pe",
+       "·branch"
+      ]
+     },
+     {
+      "text": "release-ul de vineri",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "rele",
+       "ase",
+       "-ul·de",
+       "·vineri"
+      ]
+     }
+    ],
+    "sentences_ro": [
+     {
+      "text": "Banca Națională a României a menținut rata dobânzii.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Banca",
+       "·Naţională",
+       "·a·României",
+       "·a",
+       "·menţinut",
+       "·rata",
+       "·dobânzii",
+       "."
+      ]
+     },
+     {
+      "text": "Copiii învață la școală despre istoria țării.",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Copiii",
+       "·învaţă",
+       "·la·şcoală",
+       "·despre",
+       "·istoria",
+       "·ţării."
+      ]
+     },
+     {
+      "text": "Mâine dimineață plecăm spre munte cu trenul de la ora opt.",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "Mâine",
+       "·dimineaţă",
+       "·plecăm",
+       "·spre",
+       "·munte",
+       "·cu",
+       "·trenul",
+       "·de·la·ora",
+       "·opt",
+       "."
+      ]
+     },
+     {
+      "text": "Legea intră în vigoare la trei zile de la publicare.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Legea",
+       "·intră",
+       "·în·vigoare",
+       "·la",
+       "·trei·zile",
+       "·de·la",
+       "·publicare",
+       "."
+      ]
+     },
+     {
+      "text": "Nu știu dacă o să reușim să terminăm proiectul până vineri.",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "Nu·ştiu",
+       "·dacă",
+       "·o·să",
+       "·reuşim",
+       "·să",
+       "·terminăm",
+       "·proiectul",
+       "·până",
+       "·vineri",
+       "."
+      ]
+     },
+     {
+      "text": "Pe malurile Dunării, diminețile aduc mireasma stufului ud.",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "Pe",
+       "·malurile",
+       "·Dunării",
+       ",",
+       "·dimineţile",
+       "·aduc",
+       "·mireasma",
+       "·stuf",
+       "ului",
+       "·ud",
+       "."
+      ]
+     }
+    ],
+    "english": [
+     {
+      "text": "the",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "the"
+      ]
+     },
+     {
+      "text": "internationalization",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "intern",
+       "ation",
+       "alization"
+      ]
+     },
+     {
+      "text": "doesn't",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "does",
+       "n't"
+      ]
+     },
+     {
+      "text": "Tokenization splits text into pieces.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "T",
+       "oken",
+       "ization",
+       "·splits",
+       "·text",
+       "·into",
+       "·pieces",
+       "."
+      ]
+     },
+     {
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "The",
+       "·quick",
+       "·brown",
+       "·fox",
+       "·jumps",
+       "·over·the",
+       "·lazy",
+       "·dog",
+       "."
+      ]
+     },
+     {
+      "text": "Romanian uses five letters with diacritics.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Romanian",
+       "·uses",
+       "·five",
+       "·letters",
+       "·with",
+       "·diacri",
+       "tics",
+       "."
+      ]
+     }
+    ],
+    "code": [
+     {
+      "text": "def get_user_name(user_id: int) -> str:",
+      "tokens": 14,
+      "exact": true,
+      "pieces": [
+       "def",
+       "·get",
+       "_",
+       "user",
+       "_name",
+       "(",
+       "user",
+       "_id",
+       ":",
+       "·int",
+       ")",
+       "·->",
+       "·str",
+       ":"
+      ]
+     },
+     {
+      "text": "for (let i = 0; i < n; i++) {",
+      "tokens": 16,
+      "exact": true,
+      "pieces": [
+       "for",
+       "·(",
+       "let",
+       "·i",
+       "·=",
+       "·",
+       "0",
+       ";",
+       "·i",
+       "·<",
+       "·n",
+       ";",
+       "·i",
+       "++",
+       ")",
+       "·{"
+      ]
+     },
+     {
+      "text": "SELECT * FROM users WHERE id = 42;",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "SELECT",
+       "·*",
+       "·FROM",
+       "·users",
+       "·W",
+       "HERE",
+       "·id",
+       "·=",
+       "·",
+       "4",
+       "2",
+       ";"
+      ]
+     },
+     {
+      "text": "if err != nil { return err }",
+      "tokens": 13,
+      "exact": true,
+      "pieces": [
+       "if",
+       "·er",
+       "r",
+       "·!",
+       "=",
+       "·n",
+       "il",
+       "·{",
+       "·return",
+       "·er",
+       "r",
+       "·",
+       "}"
+      ]
+     },
+     {
+      "text": "<div class=\"container\">",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "<",
+       "div",
+       "·class",
+       "=\"",
+       "con",
+       "tainer",
+       "\">"
+      ]
+     }
+    ],
+    "layout_symbols": [
+     {
+      "text": "Anexa nr. 2            Tabelul 3",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Anexa",
+       "·nr.",
+       "·",
+       "2",
+       "············",
+       "Tabelul",
+       "·",
+       "3"
+      ]
+     },
+     {
+      "text": "\tIndentat\n\tpe două rânduri",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "→",
+       "In",
+       "dent",
+       "at",
+       "↵",
+       "→pe",
+       "·două",
+       "·rânduri"
+      ]
+     },
+     {
+      "text": "Mulțumesc! 😊",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Mulţumesc",
+       "!",
+       "·‹F0›‹9F›‹98›",
+       "‹8A›"
+      ]
+     },
+     {
+      "text": "CO₂ și H₂O",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "CO",
+       "₂",
+       "·şi",
+       "·H",
+       "₂",
+       "O"
+      ]
+     },
+     {
+      "text": "x² + y² = z²",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "x",
+       "²",
+       "·+",
+       "·y",
+       "²",
+       "·=",
+       "·z",
+       "²"
+      ]
+     },
+     {
+      "text": "„citat” – «ghilimele»",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "„",
+       "citat",
+       "”·–",
+       "·«",
+       "ghil",
+       "imele",
+       "»"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "roen-en-sb-200k",
+   "family": "SuperBPE-EN",
+   "vocab_size": 199999,
+   "total_tokens": 820,
+   "lossy_examples": 0,
+   "examples": {
+    "common_words": [
+     {
+      "text": "și",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "și"
+      ]
+     },
+     {
+      "text": "pentru",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "pent",
+       "ru"
+      ]
+     },
+     {
+      "text": "România",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Rom",
+       "â",
+       "nia"
+      ]
+     },
+     {
+      "text": "București",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Buc",
+       "ure",
+       "ști"
+      ]
+     },
+     {
+      "text": "guvernul",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "gu",
+       "vern",
+       "ul"
+      ]
+     },
+     {
+      "text": "oamenii",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "o",
+       "amen",
+       "ii"
+      ]
+     },
+     {
+      "text": "frumoasă",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "f",
+       "rum",
+       "o",
+       "as",
+       "ă"
+      ]
+     },
+     {
+      "text": "întotdeauna",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "î",
+       "nt",
+       "ot",
+       "de",
+       "auna"
+      ]
+     },
+     {
+      "text": "calculator",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "calculator"
+      ]
+     },
+     {
+      "text": "dezvoltare",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "dez",
+       "volt",
+       "are"
+      ]
+     },
+     {
+      "text": "învățământ",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "î",
+       "nv",
+       "ă",
+       "ț",
+       "ă",
+       "m",
+       "ânt"
+      ]
+     },
+     {
+      "text": "sănătate",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "s",
+       "ăn",
+       "ăt",
+       "ate"
+      ]
+     },
+     {
+      "text": "mulțumesc",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "mul",
+       "ț",
+       "um",
+       "esc"
+      ]
+     },
+     {
+      "text": "țară",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "ț",
+       "ar",
+       "ă"
+      ]
+     }
+    ],
+    "long_words": [
+     {
+      "text": "constituționalitate",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "constitu",
+       "ț",
+       "ional",
+       "itate"
+      ]
+     },
+     {
+      "text": "neconstituționalitatea",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "ne",
+       "constitu",
+       "ț",
+       "ional",
+       "itatea"
+      ]
+     },
+     {
+      "text": "responsabilitatea",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "respons",
+       "abilit",
+       "atea"
+      ]
+     },
+     {
+      "text": "internaționalizare",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "intern",
+       "a",
+       "ț",
+       "ional",
+       "iz",
+       "are"
+      ]
+     },
+     {
+      "text": "antiinflaționist",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "anti",
+       "infl",
+       "a",
+       "ț",
+       "ion",
+       "ist"
+      ]
+     },
+     {
+      "text": "binecuvântare",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "bine",
+       "c",
+       "uv",
+       "ânt",
+       "are"
+      ]
+     },
+     {
+      "text": "nemaipomenit",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "n",
+       "ema",
+       "ip",
+       "omen",
+       "it"
+      ]
+     },
+     {
+      "text": "dezinformare",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "de",
+       "zin",
+       "form",
+       "are"
+      ]
+     },
+     {
+      "text": "autodeterminare",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "aut",
+       "od",
+       "eterm",
+       "in",
+       "are"
+      ]
+     },
+     {
+      "text": "electroalimentare",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "electro",
+       "al",
+       "iment",
+       "are"
+      ]
+     }
+    ],
+    "inflection": [
+     {
+      "text": "casă casa casei caselor",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "cas",
+       "ă",
+       "·casa",
+       "·case",
+       "i",
+       "·cas",
+       "elor"
+      ]
+     },
+     {
+      "text": "copil copilul copilului copiilor",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "cop",
+       "il",
+       "·cop",
+       "il",
+       "ul",
+       "·cop",
+       "il",
+       "ului",
+       "·cop",
+       "i",
+       "ilor"
+      ]
+     },
+     {
+      "text": "frumos frumoasă frumoși frumoaselor",
+      "tokens": 14,
+      "exact": true,
+      "pieces": [
+       "f",
+       "rum",
+       "os",
+       "·fr",
+       "umo",
+       "as",
+       "ă",
+       "·fr",
+       "umo",
+       "și",
+       "·fr",
+       "umo",
+       "asel",
+       "or"
+      ]
+     },
+     {
+      "text": "lucrez lucrăm lucraserăm lucrând",
+      "tokens": 16,
+      "exact": true,
+      "pieces": [
+       "lu",
+       "cre",
+       "z",
+       "·luc",
+       "r",
+       "ă",
+       "m",
+       "·luc",
+       "ras",
+       "er",
+       "ă",
+       "m",
+       "·luc",
+       "r",
+       "â",
+       "nd"
+      ]
+     },
+     {
+      "text": "știu știm știuserăm știind",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "ști",
+       "u",
+       "·",
+       "ș",
+       "tim",
+       "·",
+       "ș",
+       "t",
+       "ius",
+       "er",
+       "ă",
+       "m",
+       "·",
+       "ști",
+       "ind"
+      ]
+     },
+     {
+      "text": "hotărăsc hotărâm hotărâserăm hotărând",
+      "tokens": 18,
+      "exact": true,
+      "pieces": [
+       "hot",
+       "ăr",
+       "ă",
+       "sc",
+       "·hot",
+       "ăr",
+       "â",
+       "m",
+       "·hot",
+       "ăr",
+       "â",
+       "ser",
+       "ă",
+       "m",
+       "·hot",
+       "ăr",
+       "â",
+       "nd"
+      ]
+     },
+     {
+      "text": "țară țara țării țărilor",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "ț",
+       "ar",
+       "ă",
+       "·",
+       "ț",
+       "ara",
+       "·",
+       "ț",
+       "ă",
+       "rii",
+       "·",
+       "ț",
+       "ă",
+       "ril",
+       "or"
+      ]
+     },
+     {
+      "text": "pădure pădurea pădurii pădurilor",
+      "tokens": 16,
+      "exact": true,
+      "pieces": [
+       "p",
+       "ă",
+       "d",
+       "ure",
+       "·p",
+       "ă",
+       "d",
+       "urea",
+       "·p",
+       "ă",
+       "dur",
+       "ii",
+       "·p",
+       "ă",
+       "dur",
+       "ilor"
+      ]
+     }
+    ],
+    "clitics": [
+     {
+      "text": "S-a dus acasă.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "S",
+       "-a",
+       "·d",
+       "us",
+       "·ac",
+       "as",
+       "ă",
+       "."
+      ]
+     },
+     {
+      "text": "L-am văzut ieri.",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "L",
+       "-am",
+       "·v",
+       "ă",
+       "z",
+       "ut",
+       "·",
+       "ieri",
+       "."
+      ]
+     },
+     {
+      "text": "Nu mi-a spus nimic.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Nu",
+       "·mi",
+       "-a",
+       "·sp",
+       "us",
+       "·nim",
+       "ic",
+       "."
+      ]
+     },
+     {
+      "text": "Într-o zi de vară.",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "Î",
+       "nt",
+       "r",
+       "-o",
+       "·zi",
+       "·de",
+       "·var",
+       "ă",
+       "."
+      ]
+     },
+     {
+      "text": "N-am timp acum.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "N",
+       "-am",
+       "·tim",
+       "p",
+       "·ac",
+       "um",
+       "."
+      ]
+     },
+     {
+      "text": "Să-și ia haina.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "S",
+       "ă",
+       "-",
+       "și",
+       "·ia",
+       "·h",
+       "aina",
+       "."
+      ]
+     },
+     {
+      "text": "Spune-mi-o!",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "Sp",
+       "une",
+       "-mi",
+       "-o",
+       "!"
+      ]
+     },
+     {
+      "text": "Dându-i-le, a plecat.",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "D",
+       "â",
+       "nd",
+       "u",
+       "-i",
+       "-le",
+       ",·a",
+       "·ple",
+       "cat",
+       "."
+      ]
+     },
+     {
+      "text": "Ce-ai făcut?",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Ce",
+       "-",
+       "ai",
+       "·f",
+       "ă",
+       "cut",
+       "?"
+      ]
+     },
+     {
+      "text": "Dintr-un oraș mic.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "D",
+       "intr",
+       "-un",
+       "·ora",
+       "ș",
+       "·mic",
+       "."
+      ]
+     },
+     {
+      "text": "M-aș duce mâine.",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "M",
+       "-a",
+       "ș",
+       "·du",
+       "ce",
+       "·m",
+       "â",
+       "ine",
+       "."
+      ]
+     },
+     {
+      "text": "I-am dat cartea.",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "I",
+       "-am",
+       "·dat",
+       "·cart",
+       "ea",
+       "."
+      ]
+     }
+    ],
+    "diacritics": [
+     {
+      "text": "Știința și țara",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹98›",
+       "ti",
+       "in",
+       "ța",
+       "·și",
+       "·",
+       "ț",
+       "ara"
+      ]
+     },
+     {
+      "text": "Ştiinţa şi ţara",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "Ş",
+       "ti",
+       "in",
+       "ţ",
+       "a",
+       "·ş",
+       "i",
+       "·‹C5›",
+       "‹A3›",
+       "ara"
+      ]
+     },
+     {
+      "text": "Stiinta si tara",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "St",
+       "i",
+       "inta",
+       "·si",
+       "·t",
+       "ara"
+      ]
+     },
+     {
+      "text": "ȘTIINȚA ȘI ȚARA",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹98›",
+       "TI",
+       "IN",
+       "‹C8›",
+       "‹9A›",
+       "A",
+       "·Ș",
+       "I",
+       "·‹C8›",
+       "‹9A›",
+       "ARA"
+      ]
+     },
+     {
+      "text": "fată față",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "fat",
+       "ă",
+       "·fa",
+       "ț",
+       "ă"
+      ]
+     },
+     {
+      "text": "pește peste",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "pe",
+       "ș",
+       "te",
+       "·pest",
+       "e"
+      ]
+     },
+     {
+      "text": "mână mana",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "m",
+       "ân",
+       "ă",
+       "·mana"
+      ]
+     },
+     {
+      "text": "rău rau",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "r",
+       "ău",
+       "·ra",
+       "u"
+      ]
+     },
+     {
+      "text": "Țepeș",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹9A›",
+       "e",
+       "pe",
+       "ș"
+      ]
+     },
+     {
+      "text": "Ţepeş",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "‹C5›",
+       "‹A2›",
+       "e",
+       "pe",
+       "ş"
+      ]
+     }
+    ],
+    "names_places": [
+     {
+      "text": "Ștefan cel Mare",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹98›",
+       "tefan",
+       "·cel",
+       "·Mare"
+      ]
+     },
+     {
+      "text": "Mihai Eminescu",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Mih",
+       "ai",
+       "·Em",
+       "inescu"
+      ]
+     },
+     {
+      "text": "Cluj-Napoca",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "C",
+       "lu",
+       "j",
+       "-N",
+       "ap",
+       "oca"
+      ]
+     },
+     {
+      "text": "Bistrița-Năsăud",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "B",
+       "ist",
+       "ri",
+       "ța",
+       "-N",
+       "ă",
+       "s",
+       "ă",
+       "ud"
+      ]
+     },
+     {
+      "text": "Târgu Mureș",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "T",
+       "âr",
+       "gu",
+       "·Mure",
+       "ș"
+      ]
+     },
+     {
+      "text": "Dunărea",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "Dun",
+       "ărea"
+      ]
+     },
+     {
+      "text": "Munții Făgăraș",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "Mun",
+       "ț",
+       "ii",
+       "·F",
+       "ă",
+       "g",
+       "ă",
+       "ra",
+       "ș"
+      ]
+     },
+     {
+      "text": "Iași",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "Ia",
+       "și"
+      ]
+     },
+     {
+      "text": "Timișoara",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Tim",
+       "iș",
+       "oara"
+      ]
+     },
+     {
+      "text": "Constanța",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Con",
+       "stan",
+       "ța"
+      ]
+     }
+    ],
+    "numbers_dates": [
+     {
+      "text": "12.345,67 lei",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "12",
+       ".",
+       "345",
+       ",",
+       "67",
+       "·lei"
+      ]
+     },
+     {
+      "text": "1 decembrie 1918",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "1",
+       "·dece",
+       "mb",
+       "rie",
+       "·",
+       "191",
+       "8"
+      ]
+     },
+     {
+      "text": "ora 07:42",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "ora",
+       "·",
+       "07",
+       ":",
+       "42"
+      ]
+     },
+     {
+      "text": "3,5%",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "3",
+       ",",
+       "5",
+       "%"
+      ]
+     },
+     {
+      "text": "2026-12-30",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "202",
+       "6",
+       "-",
+       "12",
+       "-",
+       "30"
+      ]
+     },
+     {
+      "text": "1.000.000",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "1",
+       ".",
+       "000",
+       ".",
+       "000"
+      ]
+     },
+     {
+      "text": "a XX-a",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "a",
+       "·XX",
+       "-a"
+      ]
+     },
+     {
+      "text": "Anul 2026",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "An",
+       "ul",
+       "·",
+       "202",
+       "6"
+      ]
+     },
+     {
+      "text": "tel. 0721 000 000",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "tel",
+       ".",
+       "·",
+       "072",
+       "1",
+       "·",
+       "000",
+       "·",
+       "000"
+      ]
+     }
+    ],
+    "legal_admin": [
+     {
+      "text": "Art. 5 alin. (2) lit. b)",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "Art",
+       ".",
+       "·",
+       "5",
+       "·al",
+       "in",
+       ".·(",
+       "2",
+       ")",
+       "·lit",
+       ".",
+       "·b)"
+      ]
+     },
+     {
+      "text": "OUG nr. 155/2024",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "O",
+       "UG",
+       "·nr",
+       ".",
+       "·",
+       "155",
+       "/",
+       "202",
+       "4"
+      ]
+     },
+     {
+      "text": "Monitorul Oficial al României, Partea I",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "Monitor",
+       "ul",
+       "·Of",
+       "icial",
+       "·al",
+       "·României",
+       ",·Part",
+       "ea",
+       "·I"
+      ]
+     },
+     {
+      "text": "în termen de 30 de zile lucrătoare",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "î",
+       "n",
+       "·term",
+       "en",
+       "·de",
+       "·",
+       "30",
+       "·de",
+       "·z",
+       "ile",
+       "·luc",
+       "r",
+       "ă",
+       "to",
+       "are"
+      ]
+     },
+     {
+      "text": "Codul de procedură civilă",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Cod",
+       "ul",
+       "·de",
+       "·proced",
+       "ur",
+       "ă",
+       "·civil",
+       "ă"
+      ]
+     },
+     {
+      "text": "hotărârea definitivă și irevocabilă",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "hot",
+       "ăr",
+       "â",
+       "rea",
+       "·definit",
+       "iv",
+       "ă",
+       "·și",
+       "·ire",
+       "voc",
+       "abil",
+       "ă"
+      ]
+     }
+    ],
+    "romgleza_tech": [
+     {
+      "text": "Am făcut deploy pe staging.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Am",
+       "·f",
+       "ă",
+       "cut",
+       "·deploy",
+       "·pe",
+       "·staging",
+       "."
+      ]
+     },
+     {
+      "text": "fine-tuning-ul modelului",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "fine",
+       "-tuning",
+       "-ul",
+       "·model",
+       "ului"
+      ]
+     },
+     {
+      "text": "un meeting cu stakeholderii",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "un",
+       "·meeting",
+       "·cu",
+       "·stakeholder",
+       "ii"
+      ]
+     },
+     {
+      "text": "click pe butonul de login",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "click",
+       "·pe",
+       "·but",
+       "on",
+       "ul",
+       "·de",
+       "·login"
+      ]
+     },
+     {
+      "text": "upload-ul fișierului",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "upload",
+       "-ul",
+       "·fi",
+       "ș",
+       "ier",
+       "ului"
+      ]
+     },
+     {
+      "text": "am dat push pe branch",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "am",
+       "·dat",
+       "·push",
+       "·pe",
+       "·branch"
+      ]
+     },
+     {
+      "text": "release-ul de vineri",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "release",
+       "-ul",
+       "·de",
+       "·v",
+       "iner",
+       "i"
+      ]
+     }
+    ],
+    "sentences_ro": [
+     {
+      "text": "Banca Națională a României a menținut rata dobânzii.",
+      "tokens": 20,
+      "exact": true,
+      "pieces": [
+       "B",
+       "anca",
+       "·Na",
+       "ț",
+       "ional",
+       "ă",
+       "·a",
+       "·României",
+       "·a",
+       "·men",
+       "ț",
+       "in",
+       "ut",
+       "·r",
+       "ata",
+       "·dob",
+       "ân",
+       "z",
+       "ii",
+       "."
+      ]
+     },
+     {
+      "text": "Copiii învață la școală despre istoria țării.",
+      "tokens": 20,
+      "exact": true,
+      "pieces": [
+       "Cop",
+       "iii",
+       "·în",
+       "va",
+       "ț",
+       "ă",
+       "·la",
+       "·",
+       "ș",
+       "coal",
+       "ă",
+       "·des",
+       "pre",
+       "·ist",
+       "oria",
+       "·",
+       "ț",
+       "ă",
+       "rii",
+       "."
+      ]
+     },
+     {
+      "text": "Mâine dimineață plecăm spre munte cu trenul de la ora opt.",
+      "tokens": 22,
+      "exact": true,
+      "pieces": [
+       "M",
+       "â",
+       "ine",
+       "·dim",
+       "inea",
+       "ț",
+       "ă",
+       "·ple",
+       "c",
+       "ă",
+       "m",
+       "·sp",
+       "re",
+       "·m",
+       "unte",
+       "·cu",
+       "·tren",
+       "ul",
+       "·de·la",
+       "·ora",
+       "·opt",
+       "."
+      ]
+     },
+     {
+      "text": "Legea intră în vigoare la trei zile de la publicare.",
+      "tokens": 17,
+      "exact": true,
+      "pieces": [
+       "Le",
+       "gea",
+       "·intr",
+       "ă",
+       "·în",
+       "·vig",
+       "o",
+       "are",
+       "·la",
+       "·tre",
+       "i",
+       "·z",
+       "ile",
+       "·de·la",
+       "·public",
+       "are",
+       "."
+      ]
+     },
+     {
+      "text": "Nu știu dacă o să reușim să terminăm proiectul până vineri.",
+      "tokens": 29,
+      "exact": true,
+      "pieces": [
+       "Nu",
+       "·",
+       "ști",
+       "u",
+       "·d",
+       "ac",
+       "ă",
+       "·o",
+       "·s",
+       "ă",
+       "·re",
+       "u",
+       "ș",
+       "im",
+       "·s",
+       "ă",
+       "·termin",
+       "ă",
+       "m",
+       "·pro",
+       "i",
+       "ect",
+       "ul",
+       "·p",
+       "ân",
+       "ă",
+       "·v",
+       "iner",
+       "i."
+      ]
+     },
+     {
+      "text": "Pe malurile Dunării, diminețile aduc mireasma stufului ud.",
+      "tokens": 22,
+      "exact": true,
+      "pieces": [
+       "Pe",
+       "·mal",
+       "ur",
+       "ile",
+       "·Dun",
+       "ă",
+       "rii",
+       ",",
+       "·dim",
+       "ine",
+       "ț",
+       "ile",
+       "·ad",
+       "uc",
+       "·mire",
+       "asma",
+       "·st",
+       "u",
+       "ful",
+       "ui",
+       "·ud",
+       "."
+      ]
+     }
+    ],
+    "english": [
+     {
+      "text": "the",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "the"
+      ]
+     },
+     {
+      "text": "internationalization",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "international",
+       "ization"
+      ]
+     },
+     {
+      "text": "doesn't",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "doesn't"
+      ]
+     },
+     {
+      "text": "Tokenization splits text into pieces.",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Token",
+       "ization",
+       "·splits",
+       "·text",
+       "·into",
+       "·pieces."
+      ]
+     },
+     {
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "The",
+       "·quick",
+       "·brown",
+       "·fox",
+       "·jumps",
+       "·over·the",
+       "·lazy",
+       "·dog",
+       "."
+      ]
+     },
+     {
+      "text": "Romanian uses five letters with diacritics.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Romanian",
+       "·uses",
+       "·five",
+       "·letters",
+       "·with",
+       "·diacritics",
+       "."
+      ]
+     }
+    ],
+    "code": [
+     {
+      "text": "def get_user_name(user_id: int) -> str:",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "def·get",
+       "_user",
+       "_name",
+       "(user",
+       "_id:",
+       "·int",
+       ")·->",
+       "·str",
+       ":"
+      ]
+     },
+     {
+      "text": "for (let i = 0; i < n; i++) {",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "for·(",
+       "let",
+       "·i·=",
+       "·",
+       "0",
+       ";·i·<",
+       "·n",
+       ";·i",
+       "++)",
+       "·{"
+      ]
+     },
+     {
+      "text": "SELECT * FROM users WHERE id = 42;",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "SELECT",
+       "·*",
+       "·FROM",
+       "·users",
+       "·WHERE",
+       "·id",
+       "·=",
+       "·",
+       "42",
+       ";"
+      ]
+     },
+     {
+      "text": "if err != nil { return err }",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "if",
+       "·err",
+       "·!=",
+       "·nil",
+       "·{",
+       "·return",
+       "·err",
+       "·}"
+      ]
+     },
+     {
+      "text": "<div class=\"container\">",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "<div",
+       "·class=\"",
+       "container",
+       "\">"
+      ]
+     }
+    ],
+    "layout_symbols": [
+     {
+      "text": "Anexa nr. 2            Tabelul 3",
+      "tokens": 13,
+      "exact": true,
+      "pieces": [
+       "A",
+       "nex",
+       "a",
+       "·nr",
+       ".",
+       "·",
+       "2",
+       "············",
+       "T",
+       "abel",
+       "ul",
+       "·",
+       "3"
+      ]
+     },
+     {
+      "text": "\tIndentat\n\tpe două rânduri",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "→",
+       "Indent",
+       "at",
+       "↵",
+       "→",
+       "pe",
+       "·dou",
+       "ă",
+       "·r",
+       "â",
+       "nd",
+       "uri"
+      ]
+     },
+     {
+      "text": "Mulțumesc! 😊",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Mul",
+       "ț",
+       "um",
+       "esc",
+       "!",
+       "·😊"
+      ]
+     },
+     {
+      "text": "CO₂ și H₂O",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "CO",
+       "₂",
+       "·și",
+       "·H",
+       "₂",
+       "O"
+      ]
+     },
+     {
+      "text": "x² + y² = z²",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "x",
+       "²",
+       "·+·y",
+       "²",
+       "·=",
+       "·z",
+       "²"
+      ]
+     },
+     {
+      "text": "„citat” – «ghilimele»",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "„",
+       "c",
+       "itat",
+       "”·–",
+       "·«",
+       "gh",
+       "il",
+       "ime",
+       "le",
+       "»"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "superbpe-olmo2-200k",
+   "family": "SuperBPE-EN",
+   "vocab_size": 200005,
+   "total_tokens": 851,
+   "lossy_examples": 0,
+   "examples": {
+    "common_words": [
+     {
+      "text": "și",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "și"
+      ]
+     },
+     {
+      "text": "pentru",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "pent",
+       "ru"
+      ]
+     },
+     {
+      "text": "România",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Rom",
+       "â",
+       "nia"
+      ]
+     },
+     {
+      "text": "București",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Buc",
+       "ure",
+       "ș",
+       "ti"
+      ]
+     },
+     {
+      "text": "guvernul",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "gu",
+       "vern",
+       "ul"
+      ]
+     },
+     {
+      "text": "oamenii",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "o",
+       "amen",
+       "ii"
+      ]
+     },
+     {
+      "text": "frumoasă",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "f",
+       "rum",
+       "o",
+       "as",
+       "ă"
+      ]
+     },
+     {
+      "text": "întotdeauna",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "î",
+       "nt",
+       "ot",
+       "dea",
+       "una"
+      ]
+     },
+     {
+      "text": "calculator",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "calculator"
+      ]
+     },
+     {
+      "text": "dezvoltare",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "dez",
+       "volt",
+       "are"
+      ]
+     },
+     {
+      "text": "învățământ",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "î",
+       "nv",
+       "ă",
+       "ț",
+       "ă",
+       "mâ",
+       "nt"
+      ]
+     },
+     {
+      "text": "sănătate",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "s",
+       "ăn",
+       "ă",
+       "t",
+       "ate"
+      ]
+     },
+     {
+      "text": "mulțumesc",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "mul",
+       "ț",
+       "umes",
+       "c"
+      ]
+     },
+     {
+      "text": "țară",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "ț",
+       "ar",
+       "ă"
+      ]
+     }
+    ],
+    "long_words": [
+     {
+      "text": "constituționalitate",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "constitu",
+       "ț",
+       "ional",
+       "itate"
+      ]
+     },
+     {
+      "text": "neconstituționalitatea",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "ne",
+       "constitu",
+       "ț",
+       "ional",
+       "itate",
+       "a"
+      ]
+     },
+     {
+      "text": "responsabilitatea",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "respons",
+       "ab",
+       "ilitate",
+       "a"
+      ]
+     },
+     {
+      "text": "internaționalizare",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "intern",
+       "a",
+       "ț",
+       "ional",
+       "iz",
+       "are"
+      ]
+     },
+     {
+      "text": "antiinflaționist",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "anti",
+       "infl",
+       "a",
+       "ț",
+       "ion",
+       "ist"
+      ]
+     },
+     {
+      "text": "binecuvântare",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "bine",
+       "c",
+       "uv",
+       "â",
+       "nt",
+       "are"
+      ]
+     },
+     {
+      "text": "nemaipomenit",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "n",
+       "ema",
+       "ip",
+       "omen",
+       "it"
+      ]
+     },
+     {
+      "text": "dezinformare",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "de",
+       "zin",
+       "form",
+       "are"
+      ]
+     },
+     {
+      "text": "autodeterminare",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "aut",
+       "od",
+       "eterm",
+       "in",
+       "are"
+      ]
+     },
+     {
+      "text": "electroalimentare",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "electro",
+       "al",
+       "iment",
+       "are"
+      ]
+     }
+    ],
+    "inflection": [
+     {
+      "text": "casă casa casei caselor",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "cas",
+       "ă",
+       "·casa",
+       "·case",
+       "i",
+       "·cas",
+       "elor"
+      ]
+     },
+     {
+      "text": "copil copilul copilului copiilor",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "cop",
+       "il",
+       "·cop",
+       "il",
+       "ul",
+       "·cop",
+       "il",
+       "ului",
+       "·cop",
+       "i",
+       "ilor"
+      ]
+     },
+     {
+      "text": "frumos frumoasă frumoși frumoaselor",
+      "tokens": 14,
+      "exact": true,
+      "pieces": [
+       "f",
+       "rum",
+       "os",
+       "·fr",
+       "umo",
+       "as",
+       "ă",
+       "·fr",
+       "umo",
+       "și",
+       "·fr",
+       "umo",
+       "asel",
+       "or"
+      ]
+     },
+     {
+      "text": "lucrez lucrăm lucraserăm lucrând",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "luc",
+       "rez",
+       "·luc",
+       "r",
+       "ă",
+       "m",
+       "·luc",
+       "r",
+       "aser",
+       "ă",
+       "m",
+       "·luc",
+       "r",
+       "â",
+       "nd"
+      ]
+     },
+     {
+      "text": "știu știm știuserăm știind",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "ș",
+       "ti",
+       "u",
+       "·",
+       "ș",
+       "tim",
+       "·",
+       "ș",
+       "t",
+       "iuser",
+       "ă",
+       "m·",
+       "ș",
+       "ti",
+       "ind"
+      ]
+     },
+     {
+      "text": "hotărăsc hotărâm hotărâserăm hotărând",
+      "tokens": 21,
+      "exact": true,
+      "pieces": [
+       "hot",
+       "ă",
+       "r",
+       "ă",
+       "sc",
+       "·hot",
+       "ă",
+       "r",
+       "âm",
+       "·hot",
+       "ă",
+       "r",
+       "â",
+       "ser",
+       "ă",
+       "m",
+       "·hot",
+       "ă",
+       "r",
+       "â",
+       "nd"
+      ]
+     },
+     {
+      "text": "țară țara țării țărilor",
+      "tokens": 15,
+      "exact": true,
+      "pieces": [
+       "ț",
+       "ar",
+       "ă",
+       "·",
+       "ț",
+       "ara",
+       "·",
+       "ț",
+       "ă",
+       "rii",
+       "·",
+       "ț",
+       "ă",
+       "ril",
+       "or"
+      ]
+     },
+     {
+      "text": "pădure pădurea pădurii pădurilor",
+      "tokens": 16,
+      "exact": true,
+      "pieces": [
+       "p",
+       "ă",
+       "d",
+       "ure",
+       "·p",
+       "ă",
+       "d",
+       "urea",
+       "·p",
+       "ă",
+       "dur",
+       "ii",
+       "·p",
+       "ă",
+       "dur",
+       "ilor"
+      ]
+     }
+    ],
+    "clitics": [
+     {
+      "text": "S-a dus acasă.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "S",
+       "-a",
+       "·dus",
+       "·ac",
+       "as",
+       "ă",
+       "."
+      ]
+     },
+     {
+      "text": "L-am văzut ieri.",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "L",
+       "-",
+       "am",
+       "·v",
+       "ă",
+       "z",
+       "ut",
+       "·i",
+       "eri",
+       "."
+      ]
+     },
+     {
+      "text": "Nu mi-a spus nimic.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Nu",
+       "·mi",
+       "-a",
+       "·sp",
+       "us",
+       "·n",
+       "imic",
+       "."
+      ]
+     },
+     {
+      "text": "Într-o zi de vară.",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "Î",
+       "nt",
+       "r",
+       "-",
+       "o",
+       "·zi",
+       "·de",
+       "·var",
+       "ă",
+       "."
+      ]
+     },
+     {
+      "text": "N-am timp acum.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "N",
+       "-",
+       "am",
+       "·tim",
+       "p",
+       "·ac",
+       "um",
+       "."
+      ]
+     },
+     {
+      "text": "Să-și ia haina.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "S",
+       "ă",
+       "-",
+       "și",
+       "·ia",
+       "·ha",
+       "ina",
+       "."
+      ]
+     },
+     {
+      "text": "Spune-mi-o!",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Sp",
+       "une",
+       "-",
+       "mi",
+       "-",
+       "o",
+       "!"
+      ]
+     },
+     {
+      "text": "Dându-i-le, a plecat.",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "D",
+       "â",
+       "nd",
+       "u",
+       "-",
+       "i-",
+       "le",
+       ",·a",
+       "·ple",
+       "cat",
+       "."
+      ]
+     },
+     {
+      "text": "Ce-ai făcut?",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Ce",
+       "-",
+       "ai",
+       "·f",
+       "ă",
+       "cut",
+       "?"
+      ]
+     },
+     {
+      "text": "Dintr-un oraș mic.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "D",
+       "intr",
+       "-",
+       "un",
+       "·ora",
+       "ș",
+       "·mic",
+       "."
+      ]
+     },
+     {
+      "text": "M-aș duce mâine.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "M",
+       "-a",
+       "ș",
+       "·du",
+       "ce",
+       "·mâ",
+       "ine",
+       "."
+      ]
+     },
+     {
+      "text": "I-am dat cartea.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "I",
+       "-",
+       "am",
+       "·dat",
+       "·cart",
+       "ea",
+       "."
+      ]
+     }
+    ],
+    "diacritics": [
+     {
+      "text": "Știința și țara",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹98›",
+       "ti",
+       "in",
+       "ț",
+       "a",
+       "·și",
+       "·",
+       "ț",
+       "ara"
+      ]
+     },
+     {
+      "text": "Ştiinţa şi ţara",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "‹C5›",
+       "‹9E›",
+       "ti",
+       "in",
+       "ţ",
+       "a",
+       "·ş",
+       "i",
+       "·‹C5›",
+       "‹A3›",
+       "ara"
+      ]
+     },
+     {
+      "text": "Stiinta si tara",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "St",
+       "i",
+       "inta",
+       "·si",
+       "·tara"
+      ]
+     },
+     {
+      "text": "ȘTIINȚA ȘI ȚARA",
+      "tokens": 14,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹98›",
+       "TI",
+       "IN",
+       "‹C8›",
+       "‹9A›",
+       "A·",
+       "‹C8›",
+       "‹98›",
+       "I",
+       "·",
+       "‹C8›",
+       "‹9A›",
+       "ARA"
+      ]
+     },
+     {
+      "text": "fată față",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "fat",
+       "ă",
+       "·fa",
+       "ț",
+       "ă"
+      ]
+     },
+     {
+      "text": "pește peste",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "pe",
+       "ș",
+       "te",
+       "·pest",
+       "e"
+      ]
+     },
+     {
+      "text": "mână mana",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "m",
+       "ân",
+       "ă",
+       "·mana"
+      ]
+     },
+     {
+      "text": "rău rau",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "r",
+       "ă",
+       "u",
+       "·ra",
+       "u"
+      ]
+     },
+     {
+      "text": "Țepeș",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹9A›",
+       "e",
+       "pe",
+       "ș"
+      ]
+     },
+     {
+      "text": "Ţepeş",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "‹C5›",
+       "‹A2›",
+       "e",
+       "pe",
+       "ş"
+      ]
+     }
+    ],
+    "names_places": [
+     {
+      "text": "Ștefan cel Mare",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "‹C8›",
+       "‹98›",
+       "te",
+       "fan",
+       "·cel",
+       "·Mare"
+      ]
+     },
+     {
+      "text": "Mihai Eminescu",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "Mih",
+       "ai",
+       "·Em",
+       "ines",
+       "cu"
+      ]
+     },
+     {
+      "text": "Cluj-Napoca",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "Cl",
+       "uj",
+       "-",
+       "Nap",
+       "oca"
+      ]
+     },
+     {
+      "text": "Bistrița-Năsăud",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "B",
+       "ist",
+       "ri",
+       "ț",
+       "a-",
+       "N",
+       "ă",
+       "s",
+       "ă",
+       "ud"
+      ]
+     },
+     {
+      "text": "Târgu Mureș",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "T",
+       "âr",
+       "gu",
+       "·M",
+       "ure",
+       "ș"
+      ]
+     },
+     {
+      "text": "Dunărea",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "Dun",
+       "ă",
+       "rea"
+      ]
+     },
+     {
+      "text": "Munții Făgăraș",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "Mun",
+       "ț",
+       "ii",
+       "·F",
+       "ă",
+       "g",
+       "ă",
+       "ra",
+       "ș"
+      ]
+     },
+     {
+      "text": "Iași",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "Ia",
+       "și"
+      ]
+     },
+     {
+      "text": "Timișoara",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "Tim",
+       "i",
+       "ș",
+       "o",
+       "ara"
+      ]
+     },
+     {
+      "text": "Constanța",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "Con",
+       "stan",
+       "ț",
+       "a"
+      ]
+     }
+    ],
+    "numbers_dates": [
+     {
+      "text": "12.345,67 lei",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "12",
+       ".",
+       "345",
+       ",",
+       "67",
+       "·lei"
+      ]
+     },
+     {
+      "text": "1 decembrie 1918",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "1",
+       "·dece",
+       "mb",
+       "rie",
+       "·",
+       "1",
+       "918"
+      ]
+     },
+     {
+      "text": "ora 07:42",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "ora",
+       "·",
+       "07",
+       ":",
+       "42"
+      ]
+     },
+     {
+      "text": "3,5%",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "3",
+       ",",
+       "5",
+       "%"
+      ]
+     },
+     {
+      "text": "2026-12-30",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "2",
+       "026",
+       "-",
+       "12",
+       "-",
+       "30"
+      ]
+     },
+     {
+      "text": "1.000.000",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "1",
+       ".",
+       "000",
+       ".",
+       "000"
+      ]
+     },
+     {
+      "text": "a XX-a",
+      "tokens": 3,
+      "exact": true,
+      "pieces": [
+       "a",
+       "·XX",
+       "-a"
+      ]
+     },
+     {
+      "text": "Anul 2026",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "An",
+       "ul",
+       "·",
+       "2",
+       "026"
+      ]
+     },
+     {
+      "text": "tel. 0721 000 000",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "tel",
+       ".·",
+       "0",
+       "721",
+       "·",
+       "000",
+       "·",
+       "000"
+      ]
+     }
+    ],
+    "legal_admin": [
+     {
+      "text": "Art. 5 alin. (2) lit. b)",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "Art",
+       ".·",
+       "5",
+       "·al",
+       "in",
+       ".·(",
+       "2",
+       ")",
+       "·lit",
+       ".",
+       "·b)"
+      ]
+     },
+     {
+      "text": "OUG nr. 155/2024",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "OUG",
+       "·nr",
+       ".·",
+       "155",
+       "/",
+       "2",
+       "024"
+      ]
+     },
+     {
+      "text": "Monitorul Oficial al României, Partea I",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "Monitor",
+       "ul",
+       "·Of",
+       "icial",
+       "·al",
+       "·Rom",
+       "â",
+       "nie",
+       "i,",
+       "·Part",
+       "ea",
+       "·I"
+      ]
+     },
+     {
+      "text": "în termen de 30 de zile lucrătoare",
+      "tokens": 13,
+      "exact": true,
+      "pieces": [
+       "în",
+       "·term",
+       "en",
+       "·de·",
+       "30",
+       "·de",
+       "·z",
+       "ile",
+       "·luc",
+       "r",
+       "ă",
+       "to",
+       "are"
+      ]
+     },
+     {
+      "text": "Codul de procedură civilă",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Cod",
+       "ul",
+       "·de",
+       "·proced",
+       "ur",
+       "ă",
+       "·civil",
+       "ă"
+      ]
+     },
+     {
+      "text": "hotărârea definitivă și irevocabilă",
+      "tokens": 13,
+      "exact": true,
+      "pieces": [
+       "hot",
+       "ă",
+       "r",
+       "â",
+       "rea",
+       "·definit",
+       "iv",
+       "ă",
+       "·și",
+       "·ire",
+       "voc",
+       "abil",
+       "ă"
+      ]
+     }
+    ],
+    "romgleza_tech": [
+     {
+      "text": "Am făcut deploy pe staging.",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "Am",
+       "·f",
+       "ă",
+       "cut",
+       "·deploy",
+       "·pe",
+       "·staging",
+       "."
+      ]
+     },
+     {
+      "text": "fine-tuning-ul modelului",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "fine",
+       "-",
+       "tuning",
+       "-",
+       "ul",
+       "·model",
+       "ului"
+      ]
+     },
+     {
+      "text": "un meeting cu stakeholderii",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "un",
+       "·meeting",
+       "·cu",
+       "·stakeholder",
+       "ii"
+      ]
+     },
+     {
+      "text": "click pe butonul de login",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "click",
+       "·pe",
+       "·but",
+       "on",
+       "ul",
+       "·de",
+       "·login"
+      ]
+     },
+     {
+      "text": "upload-ul fișierului",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "upload",
+       "-",
+       "ul",
+       "·fi",
+       "ș",
+       "ier",
+       "ului"
+      ]
+     },
+     {
+      "text": "am dat push pe branch",
+      "tokens": 5,
+      "exact": true,
+      "pieces": [
+       "am",
+       "·dat",
+       "·push",
+       "·pe",
+       "·branch"
+      ]
+     },
+     {
+      "text": "release-ul de vineri",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "release",
+       "-",
+       "ul",
+       "·de",
+       "·v",
+       "iner",
+       "i"
+      ]
+     }
+    ],
+    "sentences_ro": [
+     {
+      "text": "Banca Națională a României a menținut rata dobânzii.",
+      "tokens": 22,
+      "exact": true,
+      "pieces": [
+       "B",
+       "anca",
+       "·Na",
+       "ț",
+       "ional",
+       "ă",
+       "·a",
+       "·Rom",
+       "â",
+       "nie",
+       "i",
+       "·a",
+       "·men",
+       "ț",
+       "in",
+       "ut",
+       "·rata",
+       "·dob",
+       "ân",
+       "z",
+       "ii",
+       "."
+      ]
+     },
+     {
+      "text": "Copiii învață la școală despre istoria țării.",
+      "tokens": 20,
+      "exact": true,
+      "pieces": [
+       "Cop",
+       "iii",
+       "·în",
+       "va",
+       "ț",
+       "ă",
+       "·la",
+       "·",
+       "ș",
+       "coal",
+       "ă",
+       "·des",
+       "pre",
+       "·ist",
+       "oria",
+       "·",
+       "ț",
+       "ă",
+       "rii",
+       "."
+      ]
+     },
+     {
+      "text": "Mâine dimineață plecăm spre munte cu trenul de la ora opt.",
+      "tokens": 23,
+      "exact": true,
+      "pieces": [
+       "M",
+       "â",
+       "ine",
+       "·dim",
+       "inea",
+       "ț",
+       "ă",
+       "·ple",
+       "c",
+       "ă",
+       "m",
+       "·sp",
+       "re",
+       "·m",
+       "unt",
+       "e",
+       "·cu",
+       "·tren",
+       "ul",
+       "·de·la",
+       "·ora",
+       "·opt",
+       "."
+      ]
+     },
+     {
+      "text": "Legea intră în vigoare la trei zile de la publicare.",
+      "tokens": 18,
+      "exact": true,
+      "pieces": [
+       "Le",
+       "ge",
+       "a",
+       "·intr",
+       "ă",
+       "·în",
+       "·vig",
+       "o",
+       "are",
+       "·la",
+       "·tre",
+       "i",
+       "·z",
+       "ile",
+       "·de·la",
+       "·public",
+       "are",
+       "."
+      ]
+     },
+     {
+      "text": "Nu știu dacă o să reușim să terminăm proiectul până vineri.",
+      "tokens": 26,
+      "exact": true,
+      "pieces": [
+       "Nu",
+       "·",
+       "ș",
+       "ti",
+       "u",
+       "·dac",
+       "ă",
+       "·o",
+       "·să",
+       "·re",
+       "u",
+       "ș",
+       "im",
+       "·să",
+       "·termin",
+       "ă",
+       "m",
+       "·pro",
+       "iect",
+       "ul",
+       "·p",
+       "ân",
+       "ă",
+       "·v",
+       "iner",
+       "i."
+      ]
+     },
+     {
+      "text": "Pe malurile Dunării, diminețile aduc mireasma stufului ud.",
+      "tokens": 21,
+      "exact": true,
+      "pieces": [
+       "Pe",
+       "·mal",
+       "ur",
+       "ile",
+       "·Dun",
+       "ă",
+       "rii",
+       ",",
+       "·dim",
+       "ine",
+       "ț",
+       "ile",
+       "·ad",
+       "uc",
+       "·mire",
+       "asma",
+       "·stu",
+       "ful",
+       "ui",
+       "·ud",
+       "."
+      ]
+     }
+    ],
+    "english": [
+     {
+      "text": "the",
+      "tokens": 1,
+      "exact": true,
+      "pieces": [
+       "the"
+      ]
+     },
+     {
+      "text": "internationalization",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "international",
+       "ization"
+      ]
+     },
+     {
+      "text": "doesn't",
+      "tokens": 2,
+      "exact": true,
+      "pieces": [
+       "doesn",
+       "'t"
+      ]
+     },
+     {
+      "text": "Tokenization splits text into pieces.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Token",
+       "ization",
+       "·splits",
+       "·text",
+       "·into",
+       "·pieces",
+       "."
+      ]
+     },
+     {
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "The",
+       "·quick",
+       "·brown",
+       "·fox",
+       "·jumps",
+       "·over·the",
+       "·lazy",
+       "·dog",
+       "."
+      ]
+     },
+     {
+      "text": "Romanian uses five letters with diacritics.",
+      "tokens": 7,
+      "exact": true,
+      "pieces": [
+       "Romanian",
+       "·uses",
+       "·five",
+       "·letters",
+       "·with",
+       "·diacritics",
+       "."
+      ]
+     }
+    ],
+    "code": [
+     {
+      "text": "def get_user_name(user_id: int) -> str:",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "def",
+       "·get_",
+       "user",
+       "_name",
+       "(",
+       "user",
+       "_id",
+       ":",
+       "·int",
+       ")·->",
+       "·str",
+       ":"
+      ]
+     },
+     {
+      "text": "for (let i = 0; i < n; i++) {",
+      "tokens": 11,
+      "exact": true,
+      "pieces": [
+       "for",
+       "·(",
+       "let",
+       "·i·=·",
+       "0",
+       ";·i",
+       "·<",
+       "·n",
+       ";·i",
+       "++)",
+       "·{"
+      ]
+     },
+     {
+      "text": "SELECT * FROM users WHERE id = 42;",
+      "tokens": 9,
+      "exact": true,
+      "pieces": [
+       "SELECT",
+       "·*",
+       "·FROM",
+       "·users",
+       "·WHERE",
+       "·id",
+       "·=·",
+       "42",
+       ";"
+      ]
+     },
+     {
+      "text": "if err != nil { return err }",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "if",
+       "·err",
+       "·!=",
+       "·nil",
+       "·{",
+       "·return",
+       "·err",
+       "·}"
+      ]
+     },
+     {
+      "text": "<div class=\"container\">",
+      "tokens": 4,
+      "exact": true,
+      "pieces": [
+       "<",
+       "div·class=\"",
+       "container",
+       "\">"
+      ]
+     }
+    ],
+    "layout_symbols": [
+     {
+      "text": "Anexa nr. 2            Tabelul 3",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "A",
+       "nex",
+       "a",
+       "·nr",
+       ".·",
+       "2",
+       "············",
+       "T",
+       "abel",
+       "ul",
+       "·",
+       "3"
+      ]
+     },
+     {
+      "text": "\tIndentat\n\tpe două rânduri",
+      "tokens": 12,
+      "exact": true,
+      "pieces": [
+       "→",
+       "Indent",
+       "at",
+       "↵",
+       "→",
+       "pe",
+       "·dou",
+       "ă",
+       "·r",
+       "â",
+       "nd",
+       "uri"
+      ]
+     },
+     {
+      "text": "Mulțumesc! 😊",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "Mul",
+       "ț",
+       "umes",
+       "c",
+       "!",
+       "·😊"
+      ]
+     },
+     {
+      "text": "CO₂ și H₂O",
+      "tokens": 6,
+      "exact": true,
+      "pieces": [
+       "CO",
+       "₂",
+       "·și",
+       "·H",
+       "₂",
+       "O"
+      ]
+     },
+     {
+      "text": "x² + y² = z²",
+      "tokens": 8,
+      "exact": true,
+      "pieces": [
+       "x",
+       "²",
+       "·+",
+       "·y",
+       "²",
+       "·=",
+       "·z",
+       "²"
+      ]
+     },
+     {
+      "text": "„citat” – «ghilimele»",
+      "tokens": 10,
+      "exact": true,
+      "pieces": [
+       "„",
+       "cit",
+       "at",
+       "”·–",
+       "·«",
+       "gh",
+       "il",
+       "ime",
+       "le",
+       "»"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "name": "xlm-r-250k",
    "family": "Unigram-multilingual",
    "vocab_size": 250002,

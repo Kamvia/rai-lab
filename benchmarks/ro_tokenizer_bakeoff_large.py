@@ -87,6 +87,12 @@ FAMILY_COLORS: dict[str, str] = {
     "RO-EN-native": "#7c3aed",
     "Multilingual": "#71717a",
     "EU-35-lang": "#dc2626",
+    "BPE-control": "#a78bfa",
+    "Unigram-SPM": "#ea580c",
+    "Unigram-byte": "#ca8a04",
+    "Unigram-multilingual": "#be185d",
+    "SuperBPE": "#0891b2",
+    "SuperBPE-EN": "#67e8f9",
 }
 
 
@@ -117,7 +123,7 @@ def render_svg(rows: list[dict[str, Any]]) -> str:
   <text x="20" y="28" font-size="14" font-weight="700" fill="#18181b">Large Held-Out Bake-Off: Romanian (11.1M chars) and English (10M chars) tok/word, lower is better</text>
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - pb}" stroke="#d4d4d8"/>
   {"".join(elems)}
-  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Top bar = Romanian (Purple = roen, Blue = RO-native, Red = EU, Gray = Multilingual) · Bottom bar = English</text>
+  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Top bar = Romanian (Purple = roen, Cyan = SuperBPE, Orange/Yellow = Unigram, Blue = RO-native, Gray = other) · Bottom = English</text>
 </svg>
 """
 
@@ -183,6 +189,11 @@ def render_markdown(rows: list[dict[str, Any]], stats: dict[str, dict[str, int]]
             "7. **Lossy references:** `xlm-r-250k` and `umt5-256k` fail exact round-trip on every checked document "
             "(their normalizers collapse whitespace and apply NFKC), so dropped whitespace costs them no tokens and their "
             "counts are flattered, mostly on `legal`.",
+            "8. **SuperBPE:** `roen-sb-128k` uses `1.4105` Romanian tokens per word, `-11.2%` against `roen-128k` and "
+            "`-13.1%` against rai's frozen `bpe-96k-ro70`, and `1.111` on English (`-14.9%` against `roen-128k`). On English "
+            "the published `superbpe-olmo2-200k` (`0.941`) is `2.6%` ahead of `roen-en-sb-200k` (`0.967`); both fragment "
+            "Romanian (`2.29–2.31 tok/word`). Token count alone does not show whether models learn better from cross-word "
+            "tokens; that needs the proxy LM comparison in bits per byte.",
             "",
         ]
     )

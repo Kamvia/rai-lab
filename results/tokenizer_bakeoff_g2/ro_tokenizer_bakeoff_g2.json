@@ -12,6 +12,47 @@
   "minimal_pairs_count": 20,
   "results": [
     {
+      "name": "roen-sb-128k",
+      "family": "SuperBPE",
+      "vocab_size": 128000,
+      "normalizer": "Sequence",
+      "overall_tok_per_word": 1.1236,
+      "overall_bytes_per_tok": 6.198,
+      "words_per_1000_tok": 890.0,
+      "strip_diacritics_inflation_pct": 0.25,
+      "cedilla_exact_id_match_pct": 100.0,
+      "cedilla_token_inflation_pct": 0.0,
+      "clitics_tok_per_form": 2.3,
+      "clitics_le2_tok_pct": 70.0,
+      "clitics_ctx_tok_per_form": 1.67,
+      "inflection_tok_per_form": 2.21,
+      "inflection_stem_consistency_pct": 75.0,
+      "inflection_ctx_tok_per_form": 1.31,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 1.092,
+          "bytes_per_tok": 7.039,
+          "strip_diac_inflation_pct": -0.56
+        },
+        "legislation_admin": {
+          "tok_per_word": 1.0785,
+          "bytes_per_tok": 6.257,
+          "strip_diac_inflation_pct": 0.49
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.2616,
+          "bytes_per_tok": 5.124,
+          "strip_diac_inflation_pct": -0.46
+        },
+        "literature_classic": {
+          "tok_per_word": 1.0674,
+          "bytes_per_tok": 6.574,
+          "strip_diac_inflation_pct": 1.58
+        }
+      }
+    },
+    {
       "name": "roen-128k",
       "family": "RO-EN-native",
       "vocab_size": 128000,
@@ -996,6 +1037,47 @@
       }
     },
     {
+      "name": "superbpe-olmo2-200k",
+      "family": "SuperBPE-EN",
+      "vocab_size": 200005,
+      "normalizer": "none",
+      "overall_tok_per_word": 2.2088,
+      "overall_bytes_per_tok": 3.153,
+      "words_per_1000_tok": 452.7,
+      "strip_diacritics_inflation_pct": -13.63,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": 3.25,
+      "clitics_tok_per_form": 4.13,
+      "clitics_le2_tok_pct": 13.3,
+      "clitics_ctx_tok_per_form": 4.2,
+      "inflection_tok_per_form": 4.21,
+      "inflection_stem_consistency_pct": 91.7,
+      "inflection_ctx_tok_per_form": 4.33,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 2.2515,
+          "bytes_per_tok": 3.414,
+          "strip_diac_inflation_pct": -10.9
+        },
+        "legislation_admin": {
+          "tok_per_word": 2.0471,
+          "bytes_per_tok": 3.297,
+          "strip_diac_inflation_pct": -13.55
+        },
+        "forums_romgleza": {
+          "tok_per_word": 1.9942,
+          "bytes_per_tok": 3.242,
+          "strip_diac_inflation_pct": -10.79
+        },
+        "literature_classic": {
+          "tok_per_word": 2.5506,
+          "bytes_per_tok": 2.751,
+          "strip_diac_inflation_pct": -18.06
+        }
+      }
+    },
+    {
       "name": "llama-3.1-128k",
       "family": "Multilingual",
       "vocab_size": 128256,
@@ -1028,6 +1110,47 @@
           "tok_per_word": 1.9767,
           "bytes_per_tok": 3.271,
           "strip_diac_inflation_pct": -7.35
+        },
+        "literature_classic": {
+          "tok_per_word": 2.5562,
+          "bytes_per_tok": 2.745,
+          "strip_diac_inflation_pct": -16.7
+        }
+      }
+    },
+    {
+      "name": "roen-en-sb-200k",
+      "family": "SuperBPE-EN",
+      "vocab_size": 199999,
+      "normalizer": "none",
+      "overall_tok_per_word": 2.2401,
+      "overall_bytes_per_tok": 3.109,
+      "words_per_1000_tok": 446.4,
+      "strip_diacritics_inflation_pct": -11.79,
+      "cedilla_exact_id_match_pct": 0.0,
+      "cedilla_token_inflation_pct": 3.33,
+      "clitics_tok_per_form": 3.67,
+      "clitics_le2_tok_pct": 33.3,
+      "clitics_ctx_tok_per_form": 3.7,
+      "inflection_tok_per_form": 4.0,
+      "inflection_stem_consistency_pct": 91.7,
+      "inflection_ctx_tok_per_form": 4.12,
+      "minimal_pair_distinct_pct": 100.0,
+      "by_domain": {
+        "news_economy": {
+          "tok_per_word": 2.2761,
+          "bytes_per_tok": 3.377,
+          "strip_diac_inflation_pct": -8.89
+        },
+        "legislation_admin": {
+          "tok_per_word": 2.0838,
+          "bytes_per_tok": 3.239,
+          "strip_diac_inflation_pct": -10.8
+        },
+        "forums_romgleza": {
+          "tok_per_word": 2.0523,
+          "bytes_per_tok": 3.15,
+          "strip_diac_inflation_pct": -9.63
         },
         "literature_classic": {
           "tok_per_word": 2.5562,

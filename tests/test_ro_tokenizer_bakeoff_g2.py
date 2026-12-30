@@ -27,7 +27,7 @@ LEGACY_CEDILLAS = set("\u015f\u015e\u0163\u0162")
 
 class TestG2TokenizerBakeoff(unittest.TestCase):
     def test_candidates_and_linguistic_suites(self) -> None:
-        self.assertEqual(len(CANDIDATES), 26)
+        self.assertEqual(len(CANDIDATES), 29)
         self.assertEqual(len(DOMAIN_CORPUS), 4)
         for dom, paras in DOMAIN_CORPUS.items():
             self.assertGreaterEqual(len(paras), 6, f"Domain {dom} too small")

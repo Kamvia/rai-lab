@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""G2 Romanian Tokenizer & Linguistic Bake-Off (26 candidates, 4 RO domains, clitics/inflection/cedillas).
+"""G2 Romanian Tokenizer & Linguistic Bake-Off (29 candidates, 4 RO domains, clitics/inflection/cedillas).
 
 Compares Romanian-native BPE tokenizers against European and open-weight multilingual baselines:
   - RO-native BPE bpe-64k-ro70 / bpe-96k-ro70 / bpe-128k-ro70 (Apache-2.0, 70% RO mix)
@@ -9,6 +9,10 @@ Compares Romanian-native BPE tokenizers against European and open-weight multili
   - Unigram: roen-spm-64k/96k/128k (SentencePiece Unigram), roen-uni-64k/96k/128k (byte-level Unigram) and
     their same-data BPE controls roen-bpe80m-64k/96k/128k (80M-character slice of the roen mix), plus the
     published multilingual SentencePiece Unigram tokenizers XLM-R-250k and umT5-256k
+  - SuperBPE (cross-word tokens): roen-sb-128k (RO+EN, 112k stage 1 + 16k cross-word merges),
+    roen-en-sb-200k (English) and the published superbpe-olmo2-200k (English, UW OLMo2-8B-SuperBPE-t180k)
+  - bpe-96k-ro70 is rai's frozen (provisional) tokenizer, byte-identical to tokenizer/frozen/bpe-96k-ro70
+    in the rai repository (tokenizer.json sha256 ff8c655d...)
   - Llama-3.1-128k, Mistral-Tekken-131k, Qwen3-152k, Salamandra-2B-256k, Gemma-2-256k
 
 Evaluates:
@@ -38,9 +42,9 @@ STRIP_DIACRITICS = str.maketrans("ăâîșțĂÂÎȘȚ", "aaistAAIST")
 
 TOK_BASE = "https://huggingface.co/spaces/rai-llm/rai-tokenizer-demo/resolve/main/tokenizers"
 # roen is pinned to a commit so the bake-off stays reproducible when the roen models are retrained.
-ROEN_REV = "83ec52b71665191addd3863985641947c9d71914"
+ROEN_REV = "fe703e89d41a5a731a62076075a3826f573c50dc"
 ROEN_BASE = f"https://raw.githubusercontent.com/Kamvia/roen/{ROEN_REV}/models"
-ROEN_UNIGRAM_REV = "83ec52b71665191addd3863985641947c9d71914"
+ROEN_UNIGRAM_REV = "fe703e89d41a5a731a62076075a3826f573c50dc"
 ROEN_UNIGRAM_BASE = f"https://raw.githubusercontent.com/Kamvia/roen/{ROEN_UNIGRAM_REV}/models"
 
 
@@ -78,6 +82,9 @@ CANDIDATES: list[TokenizerCandidate] = [
         for kind, family in (("spm", "Unigram-SPM"), ("uni", "Unigram-byte"), ("bpe80m", "BPE-control"))
         for size in (64, 96, 128)
     ],
+    TokenizerCandidate("roen-sb-128k", "SuperBPE", f"{ROEN_BASE}/roen-sb-128k/tokenizer.json"),
+    TokenizerCandidate("roen-en-sb-200k", "SuperBPE-EN", f"{ROEN_BASE}/en-sb-200k/tokenizer.json"),
+    TokenizerCandidate("superbpe-olmo2-200k", "SuperBPE-EN", "https://huggingface.co/UW/OLMo2-8B-SuperBPE-t180k/resolve/main/tokenizer.json"),
     TokenizerCandidate("xlm-r-250k", "Unigram-multilingual", "https://huggingface.co/FacebookAI/xlm-roberta-base/resolve/main/tokenizer.json"),
     TokenizerCandidate("umt5-256k", "Unigram-multilingual", "https://huggingface.co/google/umt5-base/resolve/main/tokenizer.json"),
     TokenizerCandidate("llama-3.1-128k", "Multilingual", "https://huggingface.co/OpenLLM-Ro/RoLlama3.1-8b-Instruct/resolve/main/tokenizer.json"),
@@ -325,6 +332,8 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
         "Unigram-byte": "#ca8a04",
         "BPE-control": "#a78bfa",
         "Unigram-multilingual": "#be185d",
+        "SuperBPE": "#0891b2",
+        "SuperBPE-EN": "#67e8f9",
         "Multilingual": "#71717a",
         "EU-35-lang": "#dc2626",
     }
@@ -348,7 +357,7 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - pb}" stroke="#d4d4d8"/>
   {"".join(bars)}
   <text x="{w - 20}" y="{h - 28}" text-anchor="end" font-size="10.5" fill="#52525b">Blue/Green = RO-native BPE · Purple = roen BPE (light: 80M control) · Orange/Yellow = roen Unigram (SPM/byte)</text>
-  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Pink = multilingual Unigram · Red = EU-35-lang 256k · Gray = Multilingual baselines</text>
+  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Pink = multilingual Unigram · Cyan = SuperBPE (light: English) · Red = EU-35-lang 256k · Gray = Multilingual</text>
 </svg>
 """
 
@@ -425,6 +434,8 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
         "Unigram-byte": "RO+EN Byte-level Unigram (80M)",
         "BPE-control": "RO+EN BPE Control (80M)",
         "Unigram-multilingual": "Multilingual Unigram Ref",
+        "SuperBPE": "RO+EN SuperBPE (roen)",
+        "SuperBPE-EN": "English SuperBPE Ref",
         "EU-35-lang": "EU 35-Lang Reference",
         "Multilingual": "Global Multilingual Ref",
     }
@@ -467,6 +478,8 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
             "4. **Larger held-out check:** on the 11.1M-character curated Romanian set plus a 10M-character English sample, the `roen-*` vs `bpe-*-ro70` Romanian gap shrinks to a tie (only `roen-code-math-96k/128k` stay ahead, by about `0.3%`), while `roen-*` keeps a `1.8–2.9%` English advantage; see [RO_TOKENIZER_BAKEOFF_LARGE_REPORT.md](RO_TOKENIZER_BAKEOFF_LARGE_REPORT.md).",
             "5. **Unigram vs BPE on identical data (`80M`-character slice of the roen mix, same normalizer and special tokens):** SentencePiece Unigram (`roen-spm-*`) uses `+2.3%` / `+3.7%` / `+3.9%` more tokens per word than the same-data BPE control (`roen-bpe80m-*`) at `64k` / `96k` / `128k`, and byte-level Unigram (`roen-uni-*`) `+13%` to `+17%` more. Measured in a sentence, SentencePiece Unigram ties BPE on inflection at `128k` (`1.27` vs `1.27`) and trails it at `96k`/`64k` (`1.42`/`1.46` vs `1.31`/`1.38`), and is clearly worse on clitics (`3.40–3.47` vs `2.17–2.30`), because it splits the hyphen of `s-a`, `și-a` off by script. The published multilingual Unigram tokenizers (`xlm-r-250k`, `umt5-256k`) sit with the other `256k` multilingual references.",
             "6. **Bare-form probe caveat:** clitics and inflection measured on the bare form favour tokenizers that prepend a word marker (SentencePiece): bare `roen-spm-128k` inflection reads `1.27` while byte-level BPE reads `2.1–2.3`, but in a sentence BPE also reaches `1.27–1.29`. Compare the in-sentence columns.",
+            "7. **SuperBPE (cross-word tokens):** `roen-sb-128k` (a `112k` roen stage 1 plus `16k` cross-word merges) reaches `1.1236 tok/word`, `-10.0%` against `roen-128k` at the same vocabulary size, and the lowest in-sentence clitic cost (`1.67` vs `2.10`), because frequent clusters and phrases (`S-a`, `L-am`, ` într-o zi`, ` la Bucureşti`) become single tokens. The English SuperBPE references (`roen-en-sb-200k`, `superbpe-olmo2-200k`) fragment Romanian like `Llama-3.1`. Fewer tokens is not by itself a better model: SuperBPE still needs the proxy LM comparison in bits per byte.",
+            "8. **rai's frozen tokenizer:** `bpe-96k-ro70` is byte-identical to rai's frozen (provisional) `tokenizer/frozen/bpe-96k-ro70` (`tokenizer.json` sha256 `ff8c655d…`).",
             "",
         ]
     )

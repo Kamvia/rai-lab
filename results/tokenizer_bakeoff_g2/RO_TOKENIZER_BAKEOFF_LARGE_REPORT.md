@@ -1,4 +1,4 @@
-# Large Held-Out Romanian + English Tokenizer Bake-Off (25 Candidates)
+# Large Held-Out Romanian + English Tokenizer Bake-Off (28 Candidates)
 
 - **Romanian:** curated held-out set, `3,126` documents, `11,107,095` characters (`wiki`, `books`, `legal`).
 - **English:** `10,021,481` characters of a held-out educational web sample.
@@ -11,6 +11,7 @@
 
 | Tokenizer | Vocab | RO `tok/word` ↓ | wiki | books | legal | EN `tok/word` ↓ | Lossy docs |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| `roen-sb-128k` | `128,000` | **1.4105** | 1.481 | 1.177 | 1.465 | **1.1114** | 0 |
 | `roen-code-math-128k` | `128,000` | **1.5839** | 1.651 | 1.384 | 1.620 | **1.3093** | 0 |
 | `bpe-128k-ro70` | `128,000` | **1.5885** | 1.652 | 1.389 | 1.631 | **1.3302** | 0 |
 | `roen-128k` | `128,000` | **1.5888** | 1.646 | 1.383 | 1.644 | **1.3059** | 0 |
@@ -34,6 +35,8 @@
 | `neurograf-80k` | `80,192` | **1.9524** | 1.672 | 1.457 | 2.716 | **1.6416** | 0 |
 | `gemma-2-256k` | `256,000` | **2.0682** | 2.057 | 1.908 | 2.195 | **1.3079** | 0 |
 | `mistral-tekken-131k` | `131,072` | **2.1525** | 2.122 | 1.988 | 2.312 | **1.3259** | 0 |
+| `superbpe-olmo2-200k` | `200,005` | **2.2898** | 2.213 | 2.240 | 2.439 | **0.9414** | 0 |
+| `roen-en-sb-200k` | `199,999` | **2.3060** | 2.217 | 2.246 | 2.481 | **0.9670** | 0 |
 | `llama-3.1-128k` | `128,256` | **2.3367** | 2.281 | 2.232 | 2.492 | **1.2879** | 0 |
 | `qwen3-152k` | `151,669` | **2.4065** | 2.384 | 2.239 | 2.555 | **1.3195** | 0 |
 
@@ -41,6 +44,7 @@
 
 | Tokenizer | wiki ↑ | books ↑ | legal ↑ | en ↑ |
 |---|---:|---:|---:|---:|
+| `roen-sb-128k` | 4.399 | 4.858 | 5.440 | 5.444 |
 | `roen-code-math-128k` | 3.946 | 4.134 | 4.917 | 4.621 |
 | `bpe-128k-ro70` | 3.945 | 4.119 | 4.886 | 4.548 |
 | `roen-128k` | 3.957 | 4.135 | 4.848 | 4.633 |
@@ -64,6 +68,8 @@
 | `neurograf-80k` | 3.897 | 3.925 | 2.934 | 3.686 |
 | `gemma-2-256k` | 3.167 | 2.998 | 3.630 | 4.626 |
 | `mistral-tekken-131k` | 3.071 | 2.877 | 3.447 | 4.563 |
+| `superbpe-olmo2-200k` | 2.944 | 2.553 | 3.266 | 6.427 |
+| `roen-en-sb-200k` | 2.939 | 2.547 | 3.211 | 6.257 |
 | `llama-3.1-128k` | 2.856 | 2.562 | 3.197 | 4.698 |
 | `qwen3-152k` | 2.733 | 2.554 | 3.118 | 4.585 |
 
@@ -76,3 +82,4 @@
 5. **Small-sample correction:** the `0.3–0.7%` Romanian lead of `roen-*` over `bpe-*-ro70` in the G2 bake-off does not hold on this set; only the `roen-code-math-*` lead at `96k` and `128k` remains.
 6. **Unigram vs BPE on identical data:** against the same-data BPE control (`roen-bpe80m-*`, `80M` characters), SentencePiece Unigram (`roen-spm-*`) uses `+5.6%` / `+6.2%` / `+6.3%` more Romanian tokens per word at `64k` / `96k` / `128k` (`+3.3%` to `+3.7%` on English), and byte-level Unigram (`roen-uni-*`) `+14.7%` / `+15.6%` / `+17.1%`. Training BPE on `80M` instead of `560M` characters costs only `0.7%` at `128k` (`1.6005` vs `1.5888`), so the slice does not explain the Unigram gap.
 7. **Lossy references:** `xlm-r-250k` and `umt5-256k` fail exact round-trip on every checked document (their normalizers collapse whitespace and apply NFKC), so dropped whitespace costs them no tokens and their counts are flattered, mostly on `legal`.
+8. **SuperBPE:** `roen-sb-128k` uses `1.4105` Romanian tokens per word, `-11.2%` against `roen-128k` and `-13.1%` against rai's frozen `bpe-96k-ro70`, and `1.111` on English (`-14.9%` against `roen-128k`). On English the published `superbpe-olmo2-200k` (`0.941`) is `2.6%` ahead of `roen-en-sb-200k` (`0.967`); both fragment Romanian (`2.29–2.31 tok/word`). Token count alone does not show whether models learn better from cross-word tokens; that needs the proxy LM comparison in bits per byte.

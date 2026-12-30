@@ -91,6 +91,8 @@ EXAMPLES: dict[str, list[str]] = {
     ],
 }
 
+NOTES: dict[str, str] = {"bpe-96k-ro70": "rai's frozen tokenizer"}
+
 CATEGORY_TITLES: dict[str, str] = {
     "common_words": "Common Romanian words",
     "long_words": "Long and derived words",
@@ -250,7 +252,8 @@ LEGEND = ("Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte t
 
 def render_tokenizer_page(row: dict[str, Any]) -> str:
     label = clean_tokenizer_label(row["name"])
-    lines = [f"# {label}", "", f"Family: {row['family']} · vocabulary `{row['vocab_size']:,}` · "
+    note = f" ({NOTES[row['name']]})" if row["name"] in NOTES else ""
+    lines = [f"# {label}{note}", "", f"Family: {row['family']} · vocabulary `{row['vocab_size']:,}` · "
              f"**{row['total_tokens']}** tokens over all examples, {row['lossy_examples']} not decoded back exactly. "
              "[All tokenizers](../README.md)", "", LEGEND, ""]
     for cat, entries in row["examples"].items():
@@ -299,7 +302,8 @@ def render_index(rows: list[dict[str, Any]]) -> str:
     lines += ["", "## By tokenizer (total tokens over all examples, fewest first)", "",
               "| Tokenizer | Family | Vocab | Total tokens | Not exact |", "|---|---|---:|---:|---:|"]
     for r in sorted(rows, key=lambda r: (r["total_tokens"], r["vocab_size"])):
-        lines.append(f"| [{clean_tokenizer_label(r['name'])}](tokenizers/{slug(r['name'])}.md) | {r['family']} "
+        note = f" ({NOTES[r['name']]})" if r["name"] in NOTES else ""
+        lines.append(f"| [{clean_tokenizer_label(r['name'])}](tokenizers/{slug(r['name'])}.md){note} | {r['family']} "
                      f"| `{r['vocab_size']:,}` | {r['total_tokens']} | {r['lossy_examples']} |")
     lines.append("")
     return "\n".join(lines)

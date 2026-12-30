@@ -8,6 +8,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 8 | ✓ | `Banca │ ·Naţională │ ·a·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 9 | ✓ | `Banca │ ·Națională │ ·a │ ·României │ ·a │ ·menținut │ ·rata │ ·dobânzii │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 9 | ✓ | `Banca │ ·Naţională │ ·a │ ·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 9 | ✓ | `·Banca │ ·Naţională │ ·a │ ·României │ ·a │ ·menţinut │ ·rata │ ·dobânzii │ .` |
@@ -32,6 +33,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 14 | ✓ | `·Banca │ ·Național │ ă │ ·a │ ·României │ ·a │ ·men │ ți │ nut │ ·rata │ ·dob │ ân │ zii │ .` |
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 14 | ✓ | `Ban │ ca │ ·Na │ țională │ ·a │ ·României │ ·a │ ·men │ ținut │ ·rata │ ·dob │ ân │ zii │ .` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 15 | ✓ | `B │ anca │ ·Na │ țională │ ·a │ ·Român │ iei │ ·a │ ·men │ ținut │ ·rata │ ·dob │ ân │ zii │ .` |
+| [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 20 | ✓ | `B │ anca │ ·Na │ ț │ ional │ ă │ ·a │ ·României │ ·a │ ·men │ ț │ in │ ut │ ·r │ ata │ ·dob │ ân │ z │ ii │ .` |
+| [superbpe-olmo2-200k](../tokenizers/superbpe-olmo2-200k.md) | 22 | ✓ | `B │ anca │ ·Na │ ț │ ional │ ă │ ·a │ ·Rom │ â │ nie │ i │ ·a │ ·men │ ț │ in │ ut │ ·rata │ ·dob │ ân │ z │ ii │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 23 | ✓ | `Ban │ ca │ ·Na │ ț │ ional │ ă │ ·a │ ·Rom │ â │ nie │ i │ ·a │ ·men │ ț │ in │ ut │ ·r │ ata │ ·dob │ ân │ z │ ii │ .` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 23 | ✓ | `Ban │ ca │ ·Na │ ț │ ional │ ă │ ·a │ ·Rom │ â │ nie │ i │ ·a │ ·men │ ț │ in │ ut │ ·r │ ata │ ·dob │ ân │ z │ ii │ .` |
 
@@ -39,6 +42,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 6 | ✓ | `Copiii │ ·învaţă │ ·la·şcoală │ ·despre │ ·istoria │ ·ţării.` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 8 | ✓ | `Copiii │ ·învață │ ·la │ ·școală │ ·despre │ ·istoria │ ·țării │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 8 | ✓ | `Copiii │ ·învaţă │ ·la │ ·şcoală │ ·despre │ ·istoria │ ·ţării │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 8 | ✓ | `·Copiii │ ·învaţă │ ·la │ ·şcoală │ ·despre │ ·istoria │ ·ţării │ .` |
@@ -63,6 +67,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 12 | ✓ | `·Copii │ i │ ·în │ va │ ță │ ·la │ ·școală │ ·despre │ ·istoria │ ·țări │ i │ .` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 15 | ✓ | `Cop │ iii │ ·în │ va │ ță │ ·la │ ·ș │ coal │ ă │ ·despre │ ·ist │ oria │ ·ță │ rii │ .` |
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 15 | ✓ | `Cop │ iii │ ·în │ va │ ță │ ·la │ ·ș │ coal │ ă │ ·despre │ ·ist │ oria │ ·ț │ ării │ .` |
+| [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 20 | ✓ | `Cop │ iii │ ·în │ va │ ț │ ă │ ·la │ · │ ș │ coal │ ă │ ·des │ pre │ ·ist │ oria │ · │ ț │ ă │ rii │ .` |
+| [superbpe-olmo2-200k](../tokenizers/superbpe-olmo2-200k.md) | 20 | ✓ | `Cop │ iii │ ·în │ va │ ț │ ă │ ·la │ · │ ș │ coal │ ă │ ·des │ pre │ ·ist │ oria │ · │ ț │ ă │ rii │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 21 | ✓ | `Cop │ iii │ ·în │ va │ ț │ ă │ ·la │ · │ ș │ coal │ ă │ ·despre │ · │ istor │ ia │ · │ ț │ ă │ ri │ i │ .` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 21 | ✓ | `Cop │ iii │ ·în │ va │ ț │ ă │ ·la │ · │ ș │ coal │ ă │ ·despre │ · │ istor │ ia │ · │ ț │ ă │ ri │ i │ .` |
 
@@ -70,6 +76,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 10 | ✓ | `Mâine │ ·dimineaţă │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de·la·ora │ ·opt │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 12 | ✓ | `Mâine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de │ ·la │ ·ora │ ·opt │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `Mâine │ ·dimineață │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de │ ·la │ ·ora │ ·opt │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 12 | ✓ | `Mâine │ ·dimineaţă │ ·plecăm │ ·spre │ ·munte │ ·cu │ ·trenul │ ·de │ ·la │ ·ora │ ·opt │ .` |
@@ -96,11 +103,14 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 20 | ✓ | `M │ â │ ine │ ·dimin │ ea │ ță │ ·ple │ c │ ăm │ ·spre │ ·m │ unte │ ·cu │ ·tren │ ul │ ·de │ ·la │ ·ora │ ·opt │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 21 | ✓ | `M │ â │ ine │ ·dim │ inea │ ț │ ă │ ·ple │ c │ ăm │ ·spre │ ·m │ unte │ ·cu │ ·tren │ ul │ ·de │ ·la │ ·ora │ ·opt │ .` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 21 | ✓ | `M │ â │ ine │ ·dim │ inea │ ț │ ă │ ·ple │ c │ ăm │ ·spre │ ·m │ unte │ ·cu │ ·tren │ ul │ ·de │ ·la │ ·ora │ ·opt │ .` |
+| [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 22 | ✓ | `M │ â │ ine │ ·dim │ inea │ ț │ ă │ ·ple │ c │ ă │ m │ ·sp │ re │ ·m │ unte │ ·cu │ ·tren │ ul │ ·de·la │ ·ora │ ·opt │ .` |
+| [superbpe-olmo2-200k](../tokenizers/superbpe-olmo2-200k.md) | 23 | ✓ | `M │ â │ ine │ ·dim │ inea │ ț │ ă │ ·ple │ c │ ă │ m │ ·sp │ re │ ·m │ unt │ e │ ·cu │ ·tren │ ul │ ·de·la │ ·ora │ ·opt │ .` |
 
 ## Legea intră în vigoare la trei zile de la publicare.
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 8 | ✓ | `Legea │ ·intră │ ·în·vigoare │ ·la │ ·trei·zile │ ·de·la │ ·publicare │ .` |
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 11 | ✓ | `Legea │ ·intră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicare │ .` |
 | [roen-64k](../tokenizers/roen-64k.md) | 11 | ✓ | `Legea │ ·intră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicare │ .` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 11 | ✓ | `·Legea │ ·intră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicare │ .` |
@@ -125,6 +135,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 13 | ✓ | `·Legea │ ·in │ tră │ ·în │ ·vigoare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publicar │ e │ .` |
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 15 | ✓ | `Leg │ ea │ ·intr │ ă │ ·în │ ·vig │ oare │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·publica │ re │ .` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 16 | ✓ | `Le │ gea │ ·intr │ ă │ ·în │ ·v │ igo │ are │ ·la │ ·trei │ ·zile │ ·de │ ·la │ ·public │ are │ .` |
+| [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 17 | ✓ | `Le │ gea │ ·intr │ ă │ ·în │ ·vig │ o │ are │ ·la │ ·tre │ i │ ·z │ ile │ ·de·la │ ·public │ are │ .` |
+| [superbpe-olmo2-200k](../tokenizers/superbpe-olmo2-200k.md) | 18 | ✓ | `Le │ ge │ a │ ·intr │ ă │ ·în │ ·vig │ o │ are │ ·la │ ·tre │ i │ ·z │ ile │ ·de·la │ ·public │ are │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 19 | ✓ | `Le │ ge │ a │ ·intr │ ă │ ·în │ ·v │ igo │ are │ ·la │ ·tre │ i │ ·z │ ile │ ·de │ ·la │ ·public │ are │ .` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 19 | ✓ | `Le │ ge │ a │ ·intr │ ă │ ·în │ ·v │ igo │ are │ ·la │ ·tre │ i │ ·z │ ile │ ·de │ ·la │ ·public │ are │ .` |
 
@@ -132,6 +144,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 
 | Tokenizer | Tokens | Exact | Pieces |
 |---|---:|:-:|---|
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 10 | ✓ | `Nu·ştiu │ ·dacă │ ·o·să │ ·reuşim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 12 | ✓ | `Nu │ ·știu │ ·dacă │ ·o │ ·să │ ·reușim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `Nu │ ·știu │ ·dacă │ ·o │ ·să │ ·reușim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
 | [roen-96k](../tokenizers/roen-96k.md) | 12 | ✓ | `Nu │ ·ştiu │ ·dacă │ ·o │ ·să │ ·reuşim │ ·să │ ·terminăm │ ·proiectul │ ·până │ ·vineri │ .` |
@@ -158,6 +171,8 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 18 | ✓ | `Nu │ ·ști │ u │ ·dacă │ ·o │ ·să │ ·reu │ ș │ im │ ·să │ ·termin │ ăm │ ·proiect │ ul │ ·până │ ·v │ ineri │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 26 | ✓ | `Nu │ · │ ș │ ti │ u │ ·dac │ ă │ ·o │ ·să │ ·re │ u │ ș │ im │ ·să │ ·termin │ ăm │ ·pro │ iect │ ul │ ·p │ ân │ ă │ ·v │ iner │ i │ .` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 26 | ✓ | `Nu │ · │ ș │ ti │ u │ ·dac │ ă │ ·o │ ·să │ ·re │ u │ ș │ im │ ·să │ ·termin │ ăm │ ·pro │ iect │ ul │ ·p │ ân │ ă │ ·v │ iner │ i │ .` |
+| [superbpe-olmo2-200k](../tokenizers/superbpe-olmo2-200k.md) | 26 | ✓ | `Nu │ · │ ș │ ti │ u │ ·dac │ ă │ ·o │ ·să │ ·re │ u │ ș │ im │ ·să │ ·termin │ ă │ m │ ·pro │ iect │ ul │ ·p │ ân │ ă │ ·v │ iner │ i.` |
+| [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 29 | ✓ | `Nu │ · │ ști │ u │ ·d │ ac │ ă │ ·o │ ·s │ ă │ ·re │ u │ ș │ im │ ·s │ ă │ ·termin │ ă │ m │ ·pro │ i │ ect │ ul │ ·p │ ân │ ă │ ·v │ iner │ i.` |
 
 ## Pe malurile Dunării, diminețile aduc mireasma stufului ud.
 
@@ -168,6 +183,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-128k](../tokenizers/roen-128k.md) | 11 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimineţile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 11 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimineţile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 11 | ✓ | `·Pe │ ·malurile │ ·Dunării │ , │ ·dimineţile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
+| [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 11 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimineţile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mireasma │ ·stu │ fului │ ·ud │ .` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ țile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 12 | ✓ | `Pe │ ·malurile │ ·Dunării │ , │ ·dimine │ ţile │ ·aduc │ ·mireasma │ ·stuf │ ului │ ·ud │ .` |
@@ -187,5 +203,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 19 | ✓ | `·Pe │ ·mal │ urile │ ·Dun │ ării │ , │ ·di │ mine │ ți │ le │ ·aduc │ ·mire │ as │ ma │ ·stu │ f │ ului │ ·ud │ .` |
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 19 | ✓ | `Pe │ ·mal │ urile │ ·Dun │ ării │ , │ ·dim │ ine │ ț │ ile │ ·a │ duc │ ·mire │ asma │ ·stu │ ful │ ui │ ·ud │ .` |
 | [umt5-256k](../tokenizers/umt5-256k.md) | 19 | ✓ | `·Pe │ ·mal │ urile │ ·Dun │ ării │ , │ ·di │ mine │ ți │ le │ ·aduc │ ·mire │ as │ ma │ · │ stuf │ ului │ ·ud │ .` |
+| [superbpe-olmo2-200k](../tokenizers/superbpe-olmo2-200k.md) | 21 | ✓ | `Pe │ ·mal │ ur │ ile │ ·Dun │ ă │ rii │ , │ ·dim │ ine │ ț │ ile │ ·ad │ uc │ ·mire │ asma │ ·stu │ ful │ ui │ ·ud │ .` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 22 | ✓ | `Pe │ ·mal │ urile │ ·Dun │ ă │ ri │ i │ , │ ·dim │ ine │ ț │ ile │ ·ad │ uc │ ·m │ ire │ asma │ ·stu │ ful │ ui │ ·ud │ .` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 22 | ✓ | `Pe │ ·mal │ urile │ ·Dun │ ă │ ri │ i │ , │ ·dim │ ine │ ț │ ile │ ·ad │ uc │ ·m │ ire │ asma │ ·stu │ ful │ ui │ ·ud │ .` |
+| [roen-en-sb-200k](../tokenizers/roen-en-sb-200k.md) | 22 | ✓ | `Pe │ ·mal │ ur │ ile │ ·Dun │ ă │ rii │ , │ ·dim │ ine │ ț │ ile │ ·ad │ uc │ ·mire │ asma │ ·st │ u │ ful │ ui │ ·ud │ .` |

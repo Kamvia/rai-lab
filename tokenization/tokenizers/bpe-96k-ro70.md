@@ -1,4 +1,4 @@
-# bpe-96k-ro70
+# bpe-96k-ro70 (rai's frozen tokenizer)
 
 Family: RO-native · vocabulary `96,000` · **587** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 

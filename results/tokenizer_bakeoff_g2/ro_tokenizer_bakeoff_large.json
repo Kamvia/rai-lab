@@ -24,6 +24,33 @@
   },
   "results": [
     {
+      "name": "roen-sb-128k",
+      "label": "roen-sb-128k",
+      "family": "SuperBPE",
+      "vocab_size": 128000,
+      "tokens": {
+        "wiki": 1141414,
+        "books": 413719,
+        "legal": 749208,
+        "en": 1840992
+      },
+      "ro_tok_per_word": 1.4105,
+      "tokens_per_word": {
+        "wiki": 1.4809,
+        "books": 1.1774,
+        "legal": 1.4646,
+        "en": 1.1114
+      },
+      "chars_per_token": {
+        "wiki": 4.399,
+        "books": 4.858,
+        "legal": 5.44,
+        "en": 5.444
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
       "name": "roen-code-math-128k",
       "label": "roen-code-math-128k",
       "family": "RO-EN-native",
@@ -640,6 +667,60 @@
         "books": 2.877,
         "legal": 3.447,
         "en": 4.563
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "superbpe-olmo2-200k",
+      "label": "superbpe-olmo2-200k",
+      "family": "SuperBPE-EN",
+      "vocab_size": 200005,
+      "tokens": {
+        "wiki": 1705745,
+        "books": 787211,
+        "legal": 1247853,
+        "en": 1559314
+      },
+      "ro_tok_per_word": 2.2898,
+      "tokens_per_word": {
+        "wiki": 2.213,
+        "books": 2.2403,
+        "legal": 2.4394,
+        "en": 0.9414
+      },
+      "chars_per_token": {
+        "wiki": 2.944,
+        "books": 2.553,
+        "legal": 3.266,
+        "en": 6.427
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-en-sb-200k",
+      "label": "roen-en-sb-200k",
+      "family": "SuperBPE-EN",
+      "vocab_size": 199999,
+      "tokens": {
+        "wiki": 1708824,
+        "books": 789173,
+        "legal": 1269354,
+        "en": 1601744
+      },
+      "ro_tok_per_word": 2.306,
+      "tokens_per_word": {
+        "wiki": 2.217,
+        "books": 2.2459,
+        "legal": 2.4814,
+        "en": 0.967
+      },
+      "chars_per_token": {
+        "wiki": 2.939,
+        "books": 2.547,
+        "legal": 3.211,
+        "en": 6.257
       },
       "lossy_docs": 0,
       "checked_docs": 200
