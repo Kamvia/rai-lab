@@ -1,6 +1,6 @@
 # superbpe-olmo2-200k
 
-Family: SuperBPE-EN · vocabulary `200,005` · **2231** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
+Family: SuperBPE-EN · vocabulary `200,005` · **2399** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 
 Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only part of a character · `⟦..⟧` roen clitic unit · `│` separates tokens. Exact: ✓ decodes back to the same text (after NFC, with ş/ș and ţ/ț as one letter), ✗ something is lost (for example whitespace).
 
@@ -365,6 +365,31 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | upload-ul fișierului | 7 | ✓ | `upload │ - │ ul │ ·fi │ ș │ ier │ ului` |
 | am dat push pe branch | 5 | ✓ | `am │ ·dat │ ·push │ ·pe │ ·branch` |
 | release-ul de vineri | 7 | ✓ | `release │ - │ ul │ ·de │ ·v │ iner │ i` |
+
+## Multi-word expressions (de asemenea, în ceea ce privește)
+
+| Text | Tokens | Exact | Pieces |
+|---|---:|:-:|---|
+| de asemenea | 5 | ✓ | `de │ ·a │ sem │ ene │ a` |
+| în ceea ce privește | 7 | ✓ | `în │ ·c │ eea │ ·ce │ ·prive │ ș │ te` |
+| în conformitate cu | 4 | ✓ | `în │ ·conform │ itate │ ·cu` |
+| pe de altă parte | 5 | ✓ | `pe │ ·de │ ·alt │ ă │ ·parte` |
+| în același timp | 6 | ✓ | `în │ ·ace │ la │ și │ ·tim │ p` |
+| din ce în ce mai mult | 6 | ✓ | `din │ ·ce │ ·în │ ·ce │ ·mai │ ·mult` |
+| cu toate acestea | 6 | ✓ | `cu │ ·to │ ate │ ·ac │ est │ ea` |
+| în primul rând | 6 | ✓ | `în │ ·prim │ ul │ ·r │ â │ nd` |
+| la nivel național | 5 | ✓ | `la │ ·nivel │ ·na │ ț │ ional` |
+| în cazul în care | 6 | ✓ | `în │ ·c │ az │ ul │ ·în │ ·care` |
+| Monitorul Oficial al României | 9 | ✓ | `Monitor │ ul │ ·Of │ icial │ ·al │ ·Rom │ â │ nie │ i` |
+| Uniunea Europeană | 5 | ✓ | `Uni │ une │ a │ ·European │ ă` |
+| Banca Națională a României | 11 | ✓ | `B │ anca │ ·Na │ ț │ ional │ ă │ ·a │ ·Rom │ â │ nie │ i` |
+| Curtea Constituțională | 6 | ✓ | `Cur │ tea │ ·Constitu │ ț │ ional │ ă` |
+| în termen de 30 de zile | 8 | ✓ | `în │ ·term │ en │ ·de· │ 30 │ ·de │ ·z │ ile` |
+| potrivit legii | 5 | ✓ | `pot │ riv │ it │ ·leg │ ii` |
+| s-a dus într-o zi la București | 14 | ✓ | `s │ -a │ ·dus │ ·î │ nt │ r │ - │ o │ ·zi │ ·la │ ·Buc │ ure │ ș │ ti` |
+| De asemenea, s-a stabilit că nu e cazul. | 17 | ✓ | `De │ ·a │ sem │ ene │ a, │ ·s │ -a │ ·stab │ ilit │ ·c │ ă │ ·nu │ ·e │ ·c │ az │ ul │ .` |
+| În ceea ce mă privește, n-am nimic de adăugat. | 21 | ✓ | `Î │ n │ ·c │ eea │ ·ce │ ·m │ ă │ ·prive │ ș │ te │ ,·n │ - │ am │ ·n │ imic │ ·de │ ·ad │ ă │ ug │ at │ .` |
+| Cu toate acestea, l-am sunat a doua zi. | 16 | ✓ | `Cu │ ·to │ ate │ ·ac │ est │ ea │ ,·l │ - │ am │ ·sun │ at │ ·a │ ·dou │ a │ ·zi │ .` |
 
 ## Romanian sentences
 

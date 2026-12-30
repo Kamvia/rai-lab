@@ -1,6 +1,6 @@
 # roen-96k
 
-Family: RO-EN-native · vocabulary `96,000` · **1483** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
+Family: RO-EN-native · vocabulary `96,000` · **1582** tokens over all examples, 0 not decoded back exactly. [All tokenizers](../README.md)
 
 Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only part of a character · `⟦..⟧` roen clitic unit · `│` separates tokens. Exact: ✓ decodes back to the same text (after NFC, with ş/ș and ţ/ț as one letter), ✗ something is lost (for example whitespace).
 
@@ -365,6 +365,31 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | upload-ul fișierului | 4 | ✓ | `up │ load │ -ul │ ·fişierului` |
 | am dat push pe branch | 5 | ✓ | `am │ ·dat │ ·push │ ·pe │ ·branch` |
 | release-ul de vineri | 5 | ✓ | `rele │ ase │ -ul │ ·de │ ·vineri` |
+
+## Multi-word expressions (de asemenea, în ceea ce privește)
+
+| Text | Tokens | Exact | Pieces |
+|---|---:|:-:|---|
+| de asemenea | 2 | ✓ | `de │ ·asemenea` |
+| în ceea ce privește | 4 | ✓ | `în │ ·ceea │ ·ce │ ·priveşte` |
+| în conformitate cu | 3 | ✓ | `în │ ·conformitate │ ·cu` |
+| pe de altă parte | 4 | ✓ | `pe │ ·de │ ·altă │ ·parte` |
+| în același timp | 3 | ✓ | `în │ ·acelaşi │ ·timp` |
+| din ce în ce mai mult | 6 | ✓ | `din │ ·ce │ ·în │ ·ce │ ·mai │ ·mult` |
+| cu toate acestea | 3 | ✓ | `cu │ ·toate │ ·acestea` |
+| în primul rând | 3 | ✓ | `în │ ·primul │ ·rând` |
+| la nivel național | 3 | ✓ | `la │ ·nivel │ ·naţional` |
+| în cazul în care | 4 | ✓ | `în │ ·cazul │ ·în │ ·care` |
+| Monitorul Oficial al României | 4 | ✓ | `Monitorul │ ·Oficial │ ·al │ ·României` |
+| Uniunea Europeană | 2 | ✓ | `Uniunea │ ·Europeană` |
+| Banca Națională a României | 4 | ✓ | `Banca │ ·Naţională │ ·a │ ·României` |
+| Curtea Constituțională | 2 | ✓ | `Curtea │ ·Constituţională` |
+| în termen de 30 de zile | 8 | ✓ | `în │ ·termen │ ·de │ · │ 3 │ 0 │ ·de │ ·zile` |
+| potrivit legii | 2 | ✓ | `potrivit │ ·legii` |
+| s-a dus într-o zi la București | 8 | ✓ | `s │ -a │ ·dus │ ·într │ -o │ ·zi │ ·la │ ·Bucureşti` |
+| De asemenea, s-a stabilit că nu e cazul. | 11 | ✓ | `De │ ·asemenea │ , │ ·s │ -a │ ·stabilit │ ·că │ ·nu │ ·e │ ·cazul │ .` |
+| În ceea ce mă privește, n-am nimic de adăugat. | 12 | ✓ | `În │ ·ceea │ ·ce │ ·mă │ ·priveşte │ , │ ·n │ -am │ ·nimic │ ·de │ ·adăugat │ .` |
+| Cu toate acestea, l-am sunat a doua zi. | 11 | ✓ | `Cu │ ·toate │ ·acestea │ , │ ·l │ -am │ ·sunat │ ·a │ ·doua │ ·zi │ .` |
 
 ## Romanian sentences
 

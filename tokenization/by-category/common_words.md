@@ -28,6 +28,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `şi` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `şi` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 1 | ✓ | `şi` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `și` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `și` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 1 | ✓ | `și` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 1 | ✓ | `și` |
@@ -63,6 +64,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `pentru` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `pentru` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 1 | ✓ | `pentru` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `pentru` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `pentru` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 1 | ✓ | `·pentru` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 1 | ✓ | `·pentru` |
@@ -95,6 +97,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 1 | ✓ | `·România` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `România` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 1 | ✓ | `România` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `România` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `România` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 1 | ✓ | `·România` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 1 | ✓ | `·România` |
@@ -133,6 +136,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `Bucureşti` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `Bucureşti` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 1 | ✓ | `Bucureşti` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `București` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `București` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 1 | ✓ | `·București` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 1 | ✓ | `·București` |
@@ -168,6 +172,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 2 | ✓ | `guvern │ ul` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `guvern │ ul` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 2 | ✓ | `guvern │ ul` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 2 | ✓ | `guvern │ ul` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 2 | ✓ | `guvern │ ul` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 2 | ✓ | `·guvern │ ul` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 3 | ✓ | `g │ uvern │ ul` |
@@ -198,6 +203,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `oamenii` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `oamenii` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 1 | ✓ | `oamenii` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `oamenii` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `oamenii` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 1 | ✓ | `·oamenii` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 1 | ✓ | `·oamenii` |
@@ -239,6 +245,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 2 | ✓ | `frumoas │ ă` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `frum │ oasă` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 2 | ✓ | `frum │ oasă` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 2 | ✓ | `frum │ oasă` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 2 | ✓ | `frum │ oasă` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 3 | ✓ | `f │ rum │ oasă` |
 | [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 3 | ✓ | `f │ rum │ oasă` |
@@ -273,6 +280,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 2 | ✓ | `înt │ otdeauna` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `înt │ otdeauna` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 2 | ✓ | `înt │ otdeauna` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 2 | ✓ | `înt │ otdeauna` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 2 | ✓ | `înt │ otdeauna` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 3 | ✓ | `în │ totdeaun │ a` |
 | [roen-uni-96k](../tokenizers/roen-uni-96k.md) | 3 | ✓ | `în │ totdeaun │ a` |
@@ -296,6 +304,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 1 | ✓ | `·calculator` |
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `calculator` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `calculator` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `calculator` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `calculator` |
 | [llama-3.1-128k](../tokenizers/llama-3-1-128k.md) | 1 | ✓ | `calculator` |
 | [qwen3-152k](../tokenizers/qwen3-152k.md) | 1 | ✓ | `calculator` |
@@ -333,6 +342,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-spm-128k](../tokenizers/roen-spm-128k.md) | 1 | ✓ | `·dezvoltare` |
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `dezvoltare` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `dezvoltare` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `dezvoltare` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `dezvoltare` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 1 | ✓ | `·dezvoltare` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 1 | ✓ | `·dezvoltare` |
@@ -373,6 +383,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 2 | ✓ | `învă │ ţământ` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `învăţă │ mânt` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 2 | ✓ | `învăţă │ mânt` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 2 | ✓ | `învăță │ mânt` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 2 | ✓ | `învăță │ mânt` |
 | [roen-64k](../tokenizers/roen-64k.md) | 3 | ✓ | `în │ văţă │ mânt` |
 | [roen-uni-64k](../tokenizers/roen-uni-64k.md) | 3 | ✓ | `în │ văţ │ ământ` |
@@ -416,6 +427,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 3 | ✓ | `să │ n │ ătate` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 3 | ✓ | `să │ nă │ tate` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 3 | ✓ | `să │ n │ ătate` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 3 | ✓ | `să │ nă │ tate` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 3 | ✓ | `să │ nă │ tate` |
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 3 | ✓ | `s │ ăn │ ătate` |
 | [mistral-tekken-131k](../tokenizers/mistral-tekken-131k.md) | 4 | ✓ | `s │ ăn │ ăt │ ate` |
@@ -446,6 +458,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-code-math-128k](../tokenizers/roen-code-math-128k.md) | 2 | ✓ | `mul │ ţumesc` |
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 2 | ✓ | `mulţumes │ c` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 2 | ✓ | `mulţ │ umesc` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 2 | ✓ | `mulț │ umesc` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 2 | ✓ | `mulț │ umesc` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 2 | ✓ | `·mulțum │ esc` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 2 | ✓ | `·mulț │ umesc` |
@@ -476,6 +489,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-uni-128k](../tokenizers/roen-uni-128k.md) | 1 | ✓ | `ţară` |
 | [roen-bpe80m-128k](../tokenizers/roen-bpe80m-128k.md) | 1 | ✓ | `ţară` |
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 1 | ✓ | `ţară` |
+| [roen-sb80m-128k](../tokenizers/roen-sb80m-128k.md) | 1 | ✓ | `țară` |
 | [roen-ent-sb-128k (clitic units + multi-word)](../tokenizers/roen-ent-sb-128k-clitic-units-multi-word.md) | 1 | ✓ | `țară` |
 | [xlm-r-250k](../tokenizers/xlm-r-250k.md) | 1 | ✓ | `·țară` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 1 | ✓ | `·țară` |

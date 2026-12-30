@@ -139,6 +139,14 @@ EXAMPLES: dict[str, list[str]] = {
         "Am făcut deploy pe staging.", "fine-tuning-ul modelului", "un meeting cu stakeholderii",
         "click pe butonul de login", "upload-ul fișierului", "am dat push pe branch", "release-ul de vineri",
     ],
+    "multiword_ro": [
+        "de asemenea", "în ceea ce privește", "în conformitate cu", "pe de altă parte", "în același timp",
+        "din ce în ce mai mult", "cu toate acestea", "în primul rând", "la nivel național", "în cazul în care",
+        "Monitorul Oficial al României", "Uniunea Europeană", "Banca Națională a României", "Curtea Constituțională",
+        "în termen de 30 de zile", "potrivit legii", "s-a dus într-o zi la București",
+        "De asemenea, s-a stabilit că nu e cazul.", "În ceea ce mă privește, n-am nimic de adăugat.",
+        "Cu toate acestea, l-am sunat a doua zi.",
+    ],
     "sentences_ro": [
         "Banca Națională a României a menținut rata dobânzii.",
         "Copiii învață la școală despre istoria țării.",
@@ -185,6 +193,7 @@ CATEGORY_TITLES: dict[str, str] = {
     "numbers_dates": "Numbers, dates, money",
     "legal_admin": "Legal and administrative",
     "romgleza_tech": "Romanian-English mix (tech)",
+    "multiword_ro": "Multi-word expressions (de asemenea, în ceea ce privește)",
     "sentences_ro": "Romanian sentences",
     "english": "English",
     "code": "Code",
@@ -364,6 +373,48 @@ def render_category_page(cat: str, rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+FOCUS = [  # same 80M-character training slice, so token counts compare the method, not the data
+    ("roen-bpe80m-64k", "BPE 64k (control)"),
+    ("roen-ent-64k (clitic units)", "clitic units 64k"),
+    ("roen-bpe80m-128k", "BPE 128k (control)"),
+    ("roen-sb80m-128k", "multi-word 128k"),
+    ("roen-ent-sb-128k (clitic units + multi-word)", "clitic units + multi-word 128k"),
+]
+FOCUS_CATEGORIES = [c for c in EXAMPLES if c.startswith("clitics")] + ["multiword_ro", "sentences_ro"]
+
+
+def render_focus_page(rows: list[dict[str, Any]]) -> str | None:
+    """Clitic units and multi-word tokens side by side, on tokenizers trained on the same data."""
+    by = {r["name"]: r for r in rows}
+    cols = [(n, label) for n, label in FOCUS if n in by]
+    if len(cols) < 2:
+        return None
+    lines = ["# Clitic units and multi-word tokens", "",
+             "Tokenizers trained on the same 80M-character slice of the roen mix, so the differences come from the "
+             "method, not the data: plain BPE, BPE with Romanian clitic units (`⟦s-a⟧`, `⟦^⟧` marks a capital, "
+             "`⟦~⟧` missing diacritics), multi-word BPE (SuperBPE), and both together, where a unit can merge with "
+             "its neighbours (`⟦s-a⟧·dus`). [All tokenizers](README.md)", "", LEGEND, "",
+             "## Totals", "", "| Category | " + " | ".join(label for _, label in cols) + " |",
+             "|---|" + "---:|" * len(cols)]
+    for cat in FOCUS_CATEGORIES:
+        lines.append(f"| [{CATEGORY_TITLES[cat]}](by-category/{cat}.md) | "
+                     + " | ".join(str(sum(e["tokens"] for e in by[n]["examples"][cat])) for n, _ in cols) + " |")
+    lines.append("| **All of these** | " + " | ".join(
+        f"**{sum(e['tokens'] for c in FOCUS_CATEGORIES for e in by[n]['examples'][c])}**" for n, _ in cols) + " |")
+    lines.append("")
+    for cat in FOCUS_CATEGORIES:
+        lines += [f"## {CATEGORY_TITLES[cat]}", "", "| Text | " + " | ".join(label for _, label in cols) + " |",
+                  "|---|" + "---|" * len(cols)]
+        for i, text in enumerate(EXAMPLES[cat]):
+            cells = []
+            for n, _ in cols:
+                e = by[n]["examples"][cat][i]
+                cells.append(f"{e['tokens']}{'' if e['exact'] else ' ✗'}: {_pieces(e['pieces'])}")
+            lines.append(f"| {_cell(text)} | " + " | ".join(cells) + " |")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def render_index(rows: list[dict[str, Any]]) -> str:
     n_examples = sum(len(v) for v in EXAMPLES.values())
     lines = [
@@ -383,6 +434,8 @@ def render_index(rows: list[dict[str, Any]]) -> str:
         "## By category",
         "",
     ]
+    if render_focus_page(rows) is not None:
+        lines[-2:-2] = ["Side by side on the same training data: [clitic units and multi-word tokens](clitic_units_multiword.md).", ""]
     for cat, title in CATEGORY_TITLES.items():
         lines.append(f"- [{title}](by-category/{cat}.md) ({len(EXAMPLES[cat])} examples)")
     lines += ["", "## By tokenizer (total tokens over all examples, fewest first)", "",
@@ -410,6 +463,14 @@ def main() -> None:
         name = "neurograf-80k" if cand.name.startswith("neurograf") else cand.name
         subjects.append(_plain_subject(name, cand.family, tok))
     if args.roen_dir is not None:
+        from tokenizers import Tokenizer
+
+        have = {s.name for s in subjects}
+        for model, family in (("roen-bpe80m-64k", "BPE-control"), ("roen-bpe80m-128k", "BPE-control"),
+                              ("roen-sb80m-128k", "SuperBPE-control")):
+            path = args.roen_dir / "models" / model / "tokenizer.json"
+            if path.is_file() and model not in have:
+                subjects.append(_plain_subject(model, family, Tokenizer.from_file(str(path))))
         subjects.append(_entity_subject(args.roen_dir, "roen-ent-64k", "roen-ent-64k (clitic units)", "RO-EN-entity"))
         if (args.roen_dir / "models" / "roen-ent-sb-128k").is_dir():
             subjects.append(_entity_subject(args.roen_dir, "roen-ent-sb-128k", "roen-ent-sb-128k (clitic units + multi-word)",
@@ -423,6 +484,9 @@ def main() -> None:
     for cat in EXAMPLES:
         (args.out_dir / "by-category" / f"{cat}.md").write_text(render_category_page(cat, rows), encoding="utf-8")
     (args.out_dir / "README.md").write_text(render_index(rows), encoding="utf-8")
+    focus = render_focus_page(rows)
+    if focus is not None:
+        (args.out_dir / "clitic_units_multiword.md").write_text(focus, encoding="utf-8")
     (args.out_dir / "tokenization_examples.json").write_text(
         json.dumps({"categories": CATEGORY_TITLES, "results": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
