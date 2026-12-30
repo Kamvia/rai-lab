@@ -152,7 +152,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 4 | ✓ | `upload │ -ul │ ·fiși │ erului` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 4 | ✓ | `·upload │ - │ ul │ ·fişierului` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 4 | ✓ | `up │ load │ -ul │ ·fişierului` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 4 | ✓ | `up │ load │ -ul │ ·fişierului` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 4 | ✓ | `up │ load │ -ul │ ·fișierului` |
 | [neurograf-80k](../tokenizers/neurograf-80k.md) | 4 | ✓ | `uploa │ d │ -ul │ ·fișierului` |
 | [roen-96k](../tokenizers/roen-96k.md) | 4 | ✓ | `up │ load │ -ul │ ·fişierului` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 4 | ✓ | `upload │ -ul │ ·fişi │ erului` |

@@ -188,7 +188,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·și │ ·irevoc │ abilă` |
 | [roen-64k](../tokenizers/roen-64k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoca │ bilă` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoca │ bilă` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·și │ ·irevoca │ bilă` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·și │ ·irevoc │ abilă` |
 | [roen-96k](../tokenizers/roen-96k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |
 | [roen-code-math-96k](../tokenizers/roen-code-math-96k.md) | 7 | ✓ | `hot │ ărâ │ rea │ ·definitivă │ ·şi │ ·irevoc │ abilă` |

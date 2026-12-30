@@ -91,7 +91,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [roen-sb-128k](../tokenizers/roen-sb-128k.md) | 4 | ✓ | `Mulţumesc │ ! │ ·‹F0›‹9F›‹98› │ ‹8A›` |
 | [roen-spm-64k](../tokenizers/roen-spm-64k.md) | 5 | ✓ | `· │ Mulţumesc │ ! │ · │ 😊` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 5 | ✓ | `Mulţumesc │ ! │ ·‹F0›‹9F› │ ‹98› │ ‹8A›` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `Mulţumesc │ ! │ ·‹F0›‹9F› │ ‹98› │ ‹8A›` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 5 | ✓ | `Mulțumesc │ ! │ ·‹F0›‹9F› │ ‹98› │ ‹8A›` |
 | [roen-spm-96k](../tokenizers/roen-spm-96k.md) | 5 | ✓ | `· │ Mulţumesc │ ! │ · │ 😊` |
 | [gemma-2-256k](../tokenizers/gemma-2-256k.md) | 5 | ✓ | `Mul │ ț │ umesc │ ! │ ·😊` |
 | [umt5-256k](../tokenizers/umt5-256k.md) | 5 | ✓ | `·M │ ulțumesc │ ! │ · │ 😊` |
@@ -135,7 +135,7 @@ Pieces: `·` space · `↵` newline · `→` tab · `‹C8›` byte that is only
 | [bpe-64k-ro70](../tokenizers/bpe-64k-ro70.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·și │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
 | [roen-64k](../tokenizers/roen-64k.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·şi │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
 | [roen-bpe80m-64k](../tokenizers/roen-bpe80m-64k.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·şi │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
-| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·şi │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
+| [roen-ent-64k (clitic units)](../tokenizers/roen-ent-64k-clitic-units.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·și │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
 | [bpe-96k-ro70](../tokenizers/bpe-96k-ro70.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·și │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
 | [bpe-128k-ro70](../tokenizers/bpe-128k-ro70.md) | 10 | ✓ | `CO │ ‹E2› │ ‹82› │ ‹82› │ ·și │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |
 | [salamandra-2b-256k](../tokenizers/salamandra-2b-256k.md) | 10 | ✓ | `·CO │ ‹E2› │ ‹82› │ ‹82› │ ·și │ ·H │ ‹E2› │ ‹82› │ ‹82› │ O` |

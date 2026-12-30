@@ -53,6 +53,10 @@ class TestTokenizationExamples(unittest.TestCase):
     def test_examples_cover_every_category(self) -> None:
         self.assertEqual(set(EXAMPLES), set(CATEGORY_TITLES))
         self.assertGreaterEqual(sum(len(v) for v in EXAMPLES.values()), 100)
+        clitic = [t for k, v in EXAMPLES.items() if k.startswith("clitics") for t in v]
+        self.assertGreaterEqual(len(clitic), 150)
+        self.assertEqual(len(clitic), len(set(clitic)))
+        self.assertIn("S\u2013a dus.", EXAMPLES["clitics_variants"])
         self.assertEqual(slug("roen-ent-64k (clitic units)"), "roen-ent-64k-clitic-units")
 
 
