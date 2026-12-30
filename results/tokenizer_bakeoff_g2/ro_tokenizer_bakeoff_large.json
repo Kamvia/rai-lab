@@ -326,21 +326,21 @@
       "family": "Unigram-SPM",
       "vocab_size": 128000,
       "tokens": {
-        "wiki": 1354233,
-        "books": 532972,
-        "legal": 893575,
-        "en": 2262849
+        "wiki": 1354257,
+        "books": 533008,
+        "legal": 893651,
+        "en": 2262945
       },
-      "ro_tok_per_word": 1.7021,
+      "ro_tok_per_word": 1.7022,
       "tokens_per_word": {
         "wiki": 1.757,
-        "books": 1.5168,
-        "legal": 1.7468,
-        "en": 1.3661
+        "books": 1.5169,
+        "legal": 1.7469,
+        "en": 1.3662
       },
       "chars_per_token": {
         "wiki": 3.708,
-        "books": 3.771,
+        "books": 3.77,
         "legal": 4.561,
         "en": 4.429
       },
@@ -380,22 +380,22 @@
       "family": "Unigram-SPM",
       "vocab_size": 96000,
       "tokens": {
-        "wiki": 1384187,
-        "books": 544412,
-        "legal": 920982,
-        "en": 2297987
+        "wiki": 1384203,
+        "books": 544424,
+        "legal": 921075,
+        "en": 2297948
       },
-      "ro_tok_per_word": 1.7442,
+      "ro_tok_per_word": 1.7443,
       "tokens_per_word": {
-        "wiki": 1.7958,
+        "wiki": 1.7959,
         "books": 1.5493,
-        "legal": 1.8004,
+        "legal": 1.8006,
         "en": 1.3873
       },
       "chars_per_token": {
         "wiki": 3.628,
         "books": 3.691,
-        "legal": 4.426,
+        "legal": 4.425,
         "en": 4.361
       },
       "lossy_docs": 0,
@@ -407,17 +407,17 @@
       "family": "Unigram-SPM",
       "vocab_size": 64000,
       "tokens": {
-        "wiki": 1430144,
-        "books": 563484,
-        "legal": 942428,
-        "en": 2361184
+        "wiki": 1430131,
+        "books": 563485,
+        "legal": 942408,
+        "en": 2361145
       },
       "ro_tok_per_word": 1.7972,
       "tokens_per_word": {
         "wiki": 1.8555,
         "books": 1.6036,
         "legal": 1.8423,
-        "en": 1.4255
+        "en": 1.4254
       },
       "chars_per_token": {
         "wiki": 3.511,
@@ -488,15 +488,15 @@
       "family": "Unigram-byte",
       "vocab_size": 128000,
       "tokens": {
-        "wiki": 1477279,
-        "books": 578791,
-        "legal": 1004849,
-        "en": 2518686
+        "wiki": 1477208,
+        "books": 578772,
+        "legal": 1004860,
+        "en": 2518689
       },
       "ro_tok_per_word": 1.8736,
       "tokens_per_word": {
-        "wiki": 1.9166,
-        "books": 1.6472,
+        "wiki": 1.9165,
+        "books": 1.6471,
         "legal": 1.9643,
         "en": 1.5206
       },
@@ -515,22 +515,22 @@
       "family": "Unigram-byte",
       "vocab_size": 96000,
       "tokens": {
-        "wiki": 1499363,
-        "books": 587535,
-        "legal": 1013494,
-        "en": 2541255
+        "wiki": 1499310,
+        "books": 587503,
+        "legal": 1013526,
+        "en": 2541262
       },
-      "ro_tok_per_word": 1.8978,
+      "ro_tok_per_word": 1.8977,
       "tokens_per_word": {
-        "wiki": 1.9453,
-        "books": 1.672,
-        "legal": 1.9812,
+        "wiki": 1.9452,
+        "books": 1.6719,
+        "legal": 1.9813,
         "en": 1.5342
       },
       "chars_per_token": {
         "wiki": 3.349,
-        "books": 3.42,
-        "legal": 4.022,
+        "books": 3.421,
+        "legal": 4.021,
         "en": 3.944
       },
       "lossy_docs": 0,
@@ -542,14 +542,14 @@
       "family": "Unigram-byte",
       "vocab_size": 64000,
       "tokens": {
-        "wiki": 1541490,
-        "books": 603390,
-        "legal": 1043181,
-        "en": 2587486
+        "wiki": 1541360,
+        "books": 603392,
+        "legal": 1043186,
+        "en": 2587526
       },
-      "ro_tok_per_word": 1.9514,
+      "ro_tok_per_word": 1.9513,
       "tokens_per_word": {
-        "wiki": 1.9999,
+        "wiki": 1.9998,
         "books": 1.7172,
         "legal": 2.0393,
         "en": 1.5621

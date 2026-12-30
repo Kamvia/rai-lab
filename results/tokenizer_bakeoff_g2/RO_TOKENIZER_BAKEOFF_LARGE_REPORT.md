@@ -2,7 +2,7 @@
 
 - **Romanian:** curated held-out set, `3,126` documents, `11,107,095` characters (`wiki`, `books`, `legal`).
 - **English:** `10,021,481` characters of a held-out educational web sample.
-- **Metrics:** tokens per word (lower is better) and characters per token (higher is better). Every tokenizer is checked to decode the first `50` documents of each set back exactly.
+- **Metrics:** tokens per word (lower is better) and characters per token (higher is better). Every tokenizer is checked to decode the first `50` documents of each set back exactly (after NFC, with `ş/ș` and `ţ/ț` counted as one letter).
 - **Scope:** complements the small-sample [G2 bake-off](RO_TOKENIZER_BAKEOFF_G2_REPORT.md); on this larger set, differences under about `0.3%` between same-size tokenizers should be read as ties.
 
 ![Large Held-Out Tokenizer Bake-Off](tokenizer_bakeoff_large_chart.svg)
@@ -22,15 +22,15 @@
 | `bpe-64k-ro70` | `64,000` | **1.6845** | 1.761 | 1.474 | 1.714 | **1.4111** | 0 |
 | `roen-64k` | `64,000` | **1.6871** | 1.754 | 1.460 | 1.742 | **1.3701** | 0 |
 | `roen-bpe80m-64k` | `64,000` | **1.7011** | 1.766 | 1.485 | 1.752 | **1.3804** | 0 |
-| `roen-spm-128k` | `128,000` | **1.7021** | 1.757 | 1.517 | 1.747 | **1.3661** | 0 |
+| `roen-spm-128k` | `128,000` | **1.7022** | 1.757 | 1.517 | 1.747 | **1.3662** | 0 |
 | `xlm-r-250k` | `250,002` | **1.7347** | 1.760 | 1.747 | 1.689 | **1.4423** | 200 |
-| `roen-spm-96k` | `96,000` | **1.7442** | 1.796 | 1.549 | 1.800 | **1.3873** | 0 |
-| `roen-spm-64k` | `64,000` | **1.7972** | 1.855 | 1.604 | 1.842 | **1.4255** | 0 |
+| `roen-spm-96k` | `96,000` | **1.7443** | 1.796 | 1.549 | 1.801 | **1.3873** | 0 |
+| `roen-spm-64k` | `64,000` | **1.7972** | 1.855 | 1.604 | 1.842 | **1.4254** | 0 |
 | `umt5-256k` | `256,300` | **1.8417** | 1.879 | 1.710 | 1.875 | **1.4324** | 200 |
 | `salamandra-2b-256k` | `256,000` | **1.8559** | 1.895 | 1.703 | 1.903 | **1.4362** | 0 |
 | `roen-uni-128k` | `128,000` | **1.8736** | 1.917 | 1.647 | 1.964 | **1.5206** | 0 |
-| `roen-uni-96k` | `96,000` | **1.8978** | 1.945 | 1.672 | 1.981 | **1.5342** | 0 |
-| `roen-uni-64k` | `64,000` | **1.9514** | 2.000 | 1.717 | 2.039 | **1.5621** | 0 |
+| `roen-uni-96k` | `96,000` | **1.8977** | 1.945 | 1.672 | 1.981 | **1.5342** | 0 |
+| `roen-uni-64k` | `64,000` | **1.9513** | 2.000 | 1.717 | 2.039 | **1.5621** | 0 |
 | `neurograf-80k` | `80,192` | **1.9524** | 1.672 | 1.457 | 2.716 | **1.6416** | 0 |
 | `gemma-2-256k` | `256,000` | **2.0682** | 2.057 | 1.908 | 2.195 | **1.3079** | 0 |
 | `mistral-tekken-131k` | `131,072` | **2.1525** | 2.122 | 1.988 | 2.312 | **1.3259** | 0 |
@@ -52,14 +52,14 @@
 | `bpe-64k-ro70` | 3.700 | 3.881 | 4.648 | 4.288 |
 | `roen-64k` | 3.715 | 3.916 | 4.573 | 4.416 |
 | `roen-bpe80m-64k` | 3.690 | 3.851 | 4.548 | 4.383 |
-| `roen-spm-128k` | 3.708 | 3.771 | 4.561 | 4.429 |
+| `roen-spm-128k` | 3.708 | 3.770 | 4.561 | 4.429 |
 | `xlm-r-250k` | 3.702 | 3.274 | 4.718 | 4.195 |
-| `roen-spm-96k` | 3.628 | 3.691 | 4.426 | 4.361 |
+| `roen-spm-96k` | 3.628 | 3.691 | 4.425 | 4.361 |
 | `roen-spm-64k` | 3.511 | 3.566 | 4.325 | 4.244 |
 | `umt5-256k` | 3.467 | 3.344 | 4.248 | 4.224 |
 | `salamandra-2b-256k` | 3.439 | 3.359 | 4.187 | 4.212 |
 | `roen-uni-128k` | 3.399 | 3.472 | 4.056 | 3.979 |
-| `roen-uni-96k` | 3.349 | 3.420 | 4.022 | 3.944 |
+| `roen-uni-96k` | 3.349 | 3.421 | 4.021 | 3.944 |
 | `roen-uni-64k` | 3.258 | 3.331 | 3.907 | 3.873 |
 | `neurograf-80k` | 3.897 | 3.925 | 2.934 | 3.686 |
 | `gemma-2-256k` | 3.167 | 2.998 | 3.630 | 4.626 |

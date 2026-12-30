@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,15 @@ WORD = re.compile(r"\w+", re.UNICODE)
 EN_CHARS = 10_000_000
 CHECK_DOCS = 50
 SKIP = {"neurograf-80k (raw)"}
+# S/T with comma-below and with cedilla are one letter for Romanian; tokenizers that map one to the other
+# (in either direction) are not counted as lossy for it.
+ST_ONE_FORM = str.maketrans({"\u015f": "\u0219", "\u015e": "\u0218", "\u0163": "\u021b", "\u0162": "\u021a"})
+
+
+def same_text(a: str, b: str) -> bool:
+    """Equal after NFC and treating ş/ș and ţ/ț as one letter."""
+    canon = lambda t: unicodedata.normalize("NFC", t).translate(ST_ONE_FORM)  # noqa: E731
+    return a == b or canon(a) == canon(b)
 
 
 def read_jsonl(path: Path, limit: int | None = None) -> list[str]:
@@ -66,7 +76,7 @@ def evaluate(tok: Any, sets: dict[str, list[str]]) -> tuple[dict[str, int], int]
         encs = tok.encode_batch(texts, add_special_tokens=False)
         tokens[name] = sum(len(e.ids) for e in encs)
         for text, enc in zip(texts[:CHECK_DOCS], encs[:CHECK_DOCS]):
-            if tok.decode(enc.ids, skip_special_tokens=False) != text:
+            if not same_text(tok.decode(enc.ids, skip_special_tokens=False), text):
                 lossy += 1
     return tokens, lossy
 
@@ -121,7 +131,8 @@ def render_markdown(rows: list[dict[str, Any]], stats: dict[str, dict[str, int]]
         f"- **Romanian:** curated held-out set, `{ro_docs:,}` documents, `{ro_chars:,}` characters (`wiki`, `books`, `legal`).",
         f"- **English:** `{stats['en']['chars']:,}` characters of a held-out educational web sample.",
         "- **Metrics:** tokens per word (lower is better) and characters per token (higher is better). "
-        f"Every tokenizer is checked to decode the first `{CHECK_DOCS}` documents of each set back exactly.",
+        f"Every tokenizer is checked to decode the first `{CHECK_DOCS}` documents of each set back exactly "
+        "(after NFC, with `ş/ș` and `ţ/ț` counted as one letter).",
         "- **Scope:** complements the small-sample [G2 bake-off](RO_TOKENIZER_BAKEOFF_G2_REPORT.md); on this larger set, "
         "differences under about `0.3%` between same-size tokenizers should be read as ties.",
         "",
