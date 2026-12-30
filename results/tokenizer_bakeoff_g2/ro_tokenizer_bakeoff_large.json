@@ -105,6 +105,33 @@
       "checked_docs": 200
     },
     {
+      "name": "roen-bpe80m-128k",
+      "label": "roen-bpe80m-128k",
+      "family": "BPE-control",
+      "vocab_size": 128000,
+      "tokens": {
+        "wiki": 1277279,
+        "books": 491847,
+        "legal": 845707,
+        "en": 2181556
+      },
+      "ro_tok_per_word": 1.6005,
+      "tokens_per_word": {
+        "wiki": 1.6571,
+        "books": 1.3997,
+        "legal": 1.6532,
+        "en": 1.317
+      },
+      "chars_per_token": {
+        "wiki": 3.932,
+        "books": 4.086,
+        "legal": 4.819,
+        "en": 4.594
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
       "name": "roen-code-math-96k",
       "label": "roen-code-math-96k",
       "family": "RO-EN-native",
@@ -186,6 +213,33 @@
       "checked_docs": 200
     },
     {
+      "name": "roen-bpe80m-96k",
+      "label": "roen-bpe80m-96k",
+      "family": "BPE-control",
+      "vocab_size": 96000,
+      "tokens": {
+        "wiki": 1309255,
+        "books": 503393,
+        "legal": 869902,
+        "en": 2219108
+      },
+      "ro_tok_per_word": 1.642,
+      "tokens_per_word": {
+        "wiki": 1.6986,
+        "books": 1.4326,
+        "legal": 1.7005,
+        "en": 1.3397
+      },
+      "chars_per_token": {
+        "wiki": 3.835,
+        "books": 3.992,
+        "legal": 4.685,
+        "en": 4.516
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
       "name": "bpe-64k-ro70",
       "label": "bpe-64k-ro70",
       "family": "RO-native",
@@ -240,6 +294,168 @@
       "checked_docs": 200
     },
     {
+      "name": "roen-bpe80m-64k",
+      "label": "roen-bpe80m-64k",
+      "family": "BPE-control",
+      "vocab_size": 64000,
+      "tokens": {
+        "wiki": 1361056,
+        "books": 521859,
+        "legal": 896142,
+        "en": 2286547
+      },
+      "ro_tok_per_word": 1.7011,
+      "tokens_per_word": {
+        "wiki": 1.7658,
+        "books": 1.4851,
+        "legal": 1.7518,
+        "en": 1.3804
+      },
+      "chars_per_token": {
+        "wiki": 3.69,
+        "books": 3.851,
+        "legal": 4.548,
+        "en": 4.383
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-spm-128k",
+      "label": "roen-spm-128k",
+      "family": "Unigram-SPM",
+      "vocab_size": 128000,
+      "tokens": {
+        "wiki": 1354233,
+        "books": 532972,
+        "legal": 893575,
+        "en": 2262849
+      },
+      "ro_tok_per_word": 1.7021,
+      "tokens_per_word": {
+        "wiki": 1.757,
+        "books": 1.5168,
+        "legal": 1.7468,
+        "en": 1.3661
+      },
+      "chars_per_token": {
+        "wiki": 3.708,
+        "books": 3.771,
+        "legal": 4.561,
+        "en": 4.429
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "xlm-r-250k",
+      "label": "xlm-r-250k",
+      "family": "Unigram-multilingual",
+      "vocab_size": 250002,
+      "tokens": {
+        "wiki": 1356491,
+        "books": 613753,
+        "legal": 863797,
+        "en": 2389034
+      },
+      "ro_tok_per_word": 1.7347,
+      "tokens_per_word": {
+        "wiki": 1.7599,
+        "books": 1.7466,
+        "legal": 1.6886,
+        "en": 1.4423
+      },
+      "chars_per_token": {
+        "wiki": 3.702,
+        "books": 3.274,
+        "legal": 4.718,
+        "en": 4.195
+      },
+      "lossy_docs": 200,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-spm-96k",
+      "label": "roen-spm-96k",
+      "family": "Unigram-SPM",
+      "vocab_size": 96000,
+      "tokens": {
+        "wiki": 1384187,
+        "books": 544412,
+        "legal": 920982,
+        "en": 2297987
+      },
+      "ro_tok_per_word": 1.7442,
+      "tokens_per_word": {
+        "wiki": 1.7958,
+        "books": 1.5493,
+        "legal": 1.8004,
+        "en": 1.3873
+      },
+      "chars_per_token": {
+        "wiki": 3.628,
+        "books": 3.691,
+        "legal": 4.426,
+        "en": 4.361
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-spm-64k",
+      "label": "roen-spm-64k",
+      "family": "Unigram-SPM",
+      "vocab_size": 64000,
+      "tokens": {
+        "wiki": 1430144,
+        "books": 563484,
+        "legal": 942428,
+        "en": 2361184
+      },
+      "ro_tok_per_word": 1.7972,
+      "tokens_per_word": {
+        "wiki": 1.8555,
+        "books": 1.6036,
+        "legal": 1.8423,
+        "en": 1.4255
+      },
+      "chars_per_token": {
+        "wiki": 3.511,
+        "books": 3.566,
+        "legal": 4.325,
+        "en": 4.244
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "umt5-256k",
+      "label": "umt5-256k",
+      "family": "Unigram-multilingual",
+      "vocab_size": 256300,
+      "tokens": {
+        "wiki": 1448414,
+        "books": 601025,
+        "legal": 959414,
+        "en": 2372696
+      },
+      "ro_tok_per_word": 1.8417,
+      "tokens_per_word": {
+        "wiki": 1.8792,
+        "books": 1.7104,
+        "legal": 1.8755,
+        "en": 1.4324
+      },
+      "chars_per_token": {
+        "wiki": 3.467,
+        "books": 3.344,
+        "legal": 4.248,
+        "en": 4.224
+      },
+      "lossy_docs": 200,
+      "checked_docs": 200
+    },
+    {
       "name": "salamandra-2b-256k",
       "label": "salamandra-2b-256k",
       "family": "EU-35-lang",
@@ -262,6 +478,87 @@
         "books": 3.359,
         "legal": 4.187,
         "en": 4.212
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-uni-128k",
+      "label": "roen-uni-128k",
+      "family": "Unigram-byte",
+      "vocab_size": 128000,
+      "tokens": {
+        "wiki": 1477279,
+        "books": 578791,
+        "legal": 1004849,
+        "en": 2518686
+      },
+      "ro_tok_per_word": 1.8736,
+      "tokens_per_word": {
+        "wiki": 1.9166,
+        "books": 1.6472,
+        "legal": 1.9643,
+        "en": 1.5206
+      },
+      "chars_per_token": {
+        "wiki": 3.399,
+        "books": 3.472,
+        "legal": 4.056,
+        "en": 3.979
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-uni-96k",
+      "label": "roen-uni-96k",
+      "family": "Unigram-byte",
+      "vocab_size": 96000,
+      "tokens": {
+        "wiki": 1499363,
+        "books": 587535,
+        "legal": 1013494,
+        "en": 2541255
+      },
+      "ro_tok_per_word": 1.8978,
+      "tokens_per_word": {
+        "wiki": 1.9453,
+        "books": 1.672,
+        "legal": 1.9812,
+        "en": 1.5342
+      },
+      "chars_per_token": {
+        "wiki": 3.349,
+        "books": 3.42,
+        "legal": 4.022,
+        "en": 3.944
+      },
+      "lossy_docs": 0,
+      "checked_docs": 200
+    },
+    {
+      "name": "roen-uni-64k",
+      "label": "roen-uni-64k",
+      "family": "Unigram-byte",
+      "vocab_size": 64000,
+      "tokens": {
+        "wiki": 1541490,
+        "books": 603390,
+        "legal": 1043181,
+        "en": 2587486
+      },
+      "ro_tok_per_word": 1.9514,
+      "tokens_per_word": {
+        "wiki": 1.9999,
+        "books": 1.7172,
+        "legal": 2.0393,
+        "en": 1.5621
+      },
+      "chars_per_token": {
+        "wiki": 3.258,
+        "books": 3.331,
+        "legal": 3.907,
+        "en": 3.873
       },
       "lossy_docs": 0,
       "checked_docs": 200

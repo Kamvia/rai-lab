@@ -5,7 +5,7 @@ Status: Proposed (input for #g1 / #g2 working-group discussion)
 
 ![Blackwell Vocab Choice (64k-256k)](../../results/vocab_choice/vocab_choice_chart.svg)
 
-![Romanian 15-Candidate Tokenizer Fertility Bake-Off](../../results/tokenizer_bakeoff_g2/tokenizer_bakeoff_g2_chart.svg)
+![Romanian 26-Candidate Tokenizer Fertility Bake-Off](../../results/tokenizer_bakeoff_g2/tokenizer_bakeoff_g2_chart.svg)
 
 ## Context
 

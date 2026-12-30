@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""G2 Romanian Tokenizer & Linguistic Bake-Off (15 candidates, 4 RO domains, clitics/inflection/cedillas).
+"""G2 Romanian Tokenizer & Linguistic Bake-Off (26 candidates, 4 RO domains, clitics/inflection/cedillas).
 
 Compares Romanian-native BPE tokenizers against European and open-weight multilingual baselines:
   - RO-native BPE bpe-64k-ro70 / bpe-96k-ro70 / bpe-128k-ro70 (Apache-2.0, 70% RO mix)
   - Neurograf-80k (raw tokenizer.json) AND Neurograf-80k (+ NFC/cedilla normalizer patch)
   - roen RO+EN byte-level BPE: roen-64k / roen-96k / roen-128k (70% RO / 30% EN) and
     roen-code-math-96k / roen-code-math-128k (60% RO / 25% EN / 10% code / 5% maths), MIT
+  - Unigram: roen-spm-64k/96k/128k (SentencePiece Unigram), roen-uni-64k/96k/128k (byte-level Unigram) and
+    their same-data BPE controls roen-bpe80m-64k/96k/128k (80M-character slice of the roen mix), plus the
+    published multilingual SentencePiece Unigram tokenizers XLM-R-250k and umT5-256k
   - Llama-3.1-128k, Mistral-Tekken-131k, Qwen3-152k, Salamandra-2B-256k, Gemma-2-256k
 
 Evaluates:
@@ -15,6 +18,9 @@ Evaluates:
   3. Strip-diacritics token inflation %.
   4. Romanian clitics & hyphenated enclitics/proclitics (30 forms).
   5. Romanian morphological inflection paradigms (12 paradigms x 4 forms = 48 forms).
+     Clitics and inflection are measured bare (the form alone) and in a sentence (tokens the form adds
+     after a carrier word). Bare forms favour tokenizers that prepend a word marker (SentencePiece),
+     since byte-level BPE then sees the rarer word-internal variant; the in-sentence numbers are fair.
   6. Diacritic minimal pairs (20 pairs) distinct representation rate.
 """
 
@@ -34,6 +40,8 @@ TOK_BASE = "https://huggingface.co/spaces/rai-llm/rai-tokenizer-demo/resolve/mai
 # roen is pinned to a commit so the bake-off stays reproducible when the roen models are retrained.
 ROEN_REV = "a5df55d8ce1514807b656cbb6a8c32ebad2272df"
 ROEN_BASE = f"https://raw.githubusercontent.com/Kamvia/roen/{ROEN_REV}/models"
+ROEN_UNIGRAM_REV = "fcba368a85753c4a15e0b01e9d82efc0e88059fd"
+ROEN_UNIGRAM_BASE = f"https://raw.githubusercontent.com/Kamvia/roen/{ROEN_UNIGRAM_REV}/models"
 
 
 def clean_tokenizer_label(name: str) -> str:
@@ -65,6 +73,13 @@ CANDIDATES: list[TokenizerCandidate] = [
     TokenizerCandidate("roen-128k", "RO-EN-native", f"{ROEN_BASE}/roen-128k/tokenizer.json"),
     TokenizerCandidate("roen-code-math-96k", "RO-EN-native", f"{ROEN_BASE}/roen-code-math-96k/tokenizer.json"),
     TokenizerCandidate("roen-code-math-128k", "RO-EN-native", f"{ROEN_BASE}/roen-code-math-128k/tokenizer.json"),
+    *[
+        TokenizerCandidate(f"roen-{kind}-{size}k", family, f"{ROEN_UNIGRAM_BASE}/roen-{kind}-{size}k/tokenizer.json")
+        for kind, family in (("spm", "Unigram-SPM"), ("uni", "Unigram-byte"), ("bpe80m", "BPE-control"))
+        for size in (64, 96, 128)
+    ],
+    TokenizerCandidate("xlm-r-250k", "Unigram-multilingual", "https://huggingface.co/FacebookAI/xlm-roberta-base/resolve/main/tokenizer.json"),
+    TokenizerCandidate("umt5-256k", "Unigram-multilingual", "https://huggingface.co/google/umt5-base/resolve/main/tokenizer.json"),
     TokenizerCandidate("llama-3.1-128k", "Multilingual", "https://huggingface.co/OpenLLM-Ro/RoLlama3.1-8b-Instruct/resolve/main/tokenizer.json"),
     TokenizerCandidate("mistral-tekken-131k", "Multilingual", "https://huggingface.co/mistralai/Mistral-Nemo-Base-2407/resolve/main/tokenizer.json"),
     TokenizerCandidate("qwen3-152k", "Multilingual", "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/tokenizer.json"),
@@ -199,6 +214,14 @@ def _load_tokenizer(cand: TokenizerCandidate, cache_dir: Path) -> tuple[Any, str
     return tok, norm_summary
 
 
+CONTEXT_CARRIER = "x"
+
+
+def tokens_in_sentence(tok: Any, form: str) -> int:
+    """Tokens a form adds after a one-token carrier word, as it would appear mid-sentence."""
+    return len(tok.encode(f"{CONTEXT_CARRIER} {form}").ids) - len(tok.encode(CONTEXT_CARRIER).ids)
+
+
 def evaluate_tokenizer_candidate(cand: TokenizerCandidate, cache_dir: Path) -> dict[str, Any]:
     tok, norm_summary = _load_tokenizer(cand, cache_dir)
     vocab_size = tok.get_vocab_size()
@@ -245,6 +268,7 @@ def evaluate_tokenizer_candidate(cand: TokenizerCandidate, cache_dir: Path) -> d
     clitic_lens = [len(tok.encode(c).ids) for c in CLITICS_30]
     clitics_avg = round(sum(clitic_lens) / len(clitic_lens), 2)
     clitics_le2_pct = round(100.0 * sum(1 for n in clitic_lens if n <= 2) / len(clitic_lens), 1)
+    clitics_ctx_avg = round(sum(tokens_in_sentence(tok, c) for c in CLITICS_30) / len(CLITICS_30), 2)
 
     # 4. Morphological inflection paradigms (12 x 4 = 48 forms)
     inf_lens: list[int] = []
@@ -256,6 +280,8 @@ def evaluate_tokenizer_candidate(cand: TokenizerCandidate, cache_dir: Path) -> d
         if len(first_ids) <= 2:
             shared_prefix_paradigms += 1
     inf_avg = round(sum(inf_lens) / len(inf_lens), 2)
+    all_forms = [f for _, forms in INFLECTION_PARADIGMS for f in forms]
+    inf_ctx_avg = round(sum(tokens_in_sentence(tok, f) for f in all_forms) / len(all_forms), 2)
     stem_share_pct = round(100.0 * shared_prefix_paradigms / len(INFLECTION_PARADIGMS), 1)
 
     # 5. Diacritic minimal pairs (20 pairs)
@@ -275,8 +301,10 @@ def evaluate_tokenizer_candidate(cand: TokenizerCandidate, cache_dir: Path) -> d
         "cedilla_token_inflation_pct": ced_infl_pct,
         "clitics_tok_per_form": clitics_avg,
         "clitics_le2_tok_pct": clitics_le2_pct,
+        "clitics_ctx_tok_per_form": clitics_ctx_avg,
         "inflection_tok_per_form": inf_avg,
         "inflection_stem_consistency_pct": stem_share_pct,
+        "inflection_ctx_tok_per_form": inf_ctx_avg,
         "minimal_pair_distinct_pct": mp_distinct_pct,
         "by_domain": domain_metrics,
     }
@@ -285,7 +313,7 @@ def evaluate_tokenizer_candidate(cand: TokenizerCandidate, cache_dir: Path) -> d
 def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
     w = 900
     row_h = 34
-    pl, pr, pt, pb = 215, 290, 56, 36
+    pl, pr, pt, pb = 215, 290, 56, 52
     h = pt + pb + len(rows) * row_h
     pw = w - pl - pr
     max_v = max((r["overall_tok_per_word"] for r in rows), default=2.0)
@@ -293,6 +321,10 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
         "RO-native": "#1d4ed8",
         "RO-native-patched": "#059669",
         "RO-EN-native": "#7c3aed",
+        "Unigram-SPM": "#ea580c",
+        "Unigram-byte": "#ca8a04",
+        "BPE-control": "#a78bfa",
+        "Unigram-multilingual": "#be185d",
         "Multilingual": "#71717a",
         "EU-35-lang": "#dc2626",
     }
@@ -303,7 +335,7 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
         bw = max(12.0, (val / max_v) * pw)
         col = fam_colors.get(r["family"], "#1d4ed8")
         ced_tag = f"cedilla {r['cedilla_token_inflation_pct']:+.1f}%"
-        note = f"{val:.3f} tok/w · clitics {r['clitics_tok_per_form']:.2f} · {ced_tag}"
+        note = f"{val:.3f} tok/w · clitics {r['clitics_ctx_tok_per_form']:.2f} · {ced_tag}"
         lbl = clean_tokenizer_label(r["name"])
         bars.append(
             f'<text x="{pl - 10}" y="{y + 15}" text-anchor="end" font-size="11.5" font-weight="600" fill="#18181b">{lbl}</text>'
@@ -315,7 +347,8 @@ def render_bakeoff_svg(rows: list[dict[str, Any]]) -> str:
   <text x="20" y="28" font-size="14" font-weight="700" fill="#18181b">#g2 Romanian Tokenizer &amp; Linguistic Bake-Off (4 RO Domains · Lower tok/word is Better)</text>
   <line x1="{pl}" y1="{pt - 6}" x2="{pl}" y2="{h - pb}" stroke="#d4d4d8"/>
   {"".join(bars)}
-  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Blue/Green = RO-native BPE · Purple = roen RO+EN BPE · Red = EU-35-lang 256k · Gray = Multilingual baselines</text>
+  <text x="{w - 20}" y="{h - 28}" text-anchor="end" font-size="10.5" fill="#52525b">Blue/Green = RO-native BPE · Purple = roen BPE (light: 80M control) · Orange/Yellow = roen Unigram (SPM/byte)</text>
+  <text x="{w - 20}" y="{h - 12}" text-anchor="end" font-size="10.5" fill="#52525b">Pink = multilingual Unigram · Red = EU-35-lang 256k · Gray = Multilingual baselines</text>
 </svg>
 """
 
@@ -326,10 +359,10 @@ def render_linguistic_breakdown_svg(rows: list[dict[str, Any]]) -> str:
     row_h = 34
     h = 96 + len(rows) * row_h
     elems: list[str] = []
-    max_ling = max((max(r["clitics_tok_per_form"], r["inflection_tok_per_form"]) for r in rows), default=5.5)
+    max_ling = max((max(r["clitics_ctx_tok_per_form"], r["inflection_ctx_tok_per_form"]) for r in rows), default=5.5)
     max_ced = max((max(abs(r["cedilla_token_inflation_pct"]), 10.0) for r in rows), default=90.0)
 
-    elems.append('<text x="205" y="48" font-size="12" font-weight="700" fill="#18181b">Clitics (blue) &amp; Inflection (amber) tok/form ↓</text>')
+    elems.append('<text x="205" y="48" font-size="12" font-weight="700" fill="#18181b">In-sentence Clitics (blue) &amp; Inflection (amber) ↓</text>')
     elems.append('<text x="615" y="48" font-size="12" font-weight="700" fill="#18181b">Legacy Cedilla ş/ţ Token Inflation %</text>')
     elems.append(f'<line x1="590" y1="36" x2="590" y2="{h - 24}" stroke="#d4d4d8"/>')
 
@@ -337,13 +370,13 @@ def render_linguistic_breakdown_svg(rows: list[dict[str, Any]]) -> str:
         y = 62 + i * row_h
         lbl = clean_tokenizer_label(r["name"])
         elems.append(f'<text x="195" y="{y + 16}" text-anchor="end" font-size="11" font-weight="600" fill="#18181b">{lbl}</text>')
-        bw_c = max(6.0, (r["clitics_tok_per_form"] / max_ling) * 290.0)
-        bw_i = max(6.0, (r["inflection_tok_per_form"] / max_ling) * 290.0)
+        bw_c = max(6.0, (r["clitics_ctx_tok_per_form"] / max_ling) * 290.0)
+        bw_i = max(6.0, (r["inflection_ctx_tok_per_form"] / max_ling) * 290.0)
         elems.append(
             f'<rect x="205" y="{y}" width="{bw_c:.1f}" height="10" rx="2" fill="#1d4ed8"/>'
-            f'<text x="{210 + bw_c:.1f}" y="{y + 9}" font-size="9.5" fill="#1d4ed8">{r["clitics_tok_per_form"]:.2f}</text>'
+            f'<text x="{210 + bw_c:.1f}" y="{y + 9}" font-size="9.5" fill="#1d4ed8">{r["clitics_ctx_tok_per_form"]:.2f}</text>'
             f'<rect x="205" y="{y + 12}" width="{bw_i:.1f}" height="10" rx="2" fill="#d97706"/>'
-            f'<text x="{210 + bw_i:.1f}" y="{y + 21}" font-size="9.5" fill="#b45309">{r["inflection_tok_per_form"]:.2f}</text>'
+            f'<text x="{210 + bw_i:.1f}" y="{y + 21}" font-size="9.5" fill="#b45309">{r["inflection_ctx_tok_per_form"]:.2f}</text>'
         )
         ced = float(r["cedilla_token_inflation_pct"])
         bw_ced = max(4.0, (abs(ced) / max_ced) * 165.0) if abs(ced) > 0.05 else 4.0
@@ -375,17 +408,23 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
         "",
         "![G2 Romanian Tokenizer Bake-Off](tokenizer_bakeoff_g2_chart.svg)",
         "",
+        "_Bar labels and the linguistic chart use the in-sentence clitic and inflection counts._",
+        "",
         "![G2 Clitics, Inflection and Legacy Cedilla Breakdown](tokenizer_linguistic_chart.svg)",
         "",
         "## 1. Overall Fertility, Cedilla Parity & Linguistic Probes",
         "",
-        "| Tokenizer | Role | Vocab | RO `tok/word` ↓ | `words / 1k tok` ↑ | Strip-Diac Δ | Cedilla `ş/ţ` ID Parity | Cedilla Token Δ | Clitics (`tok/form`) ↓ | Inflection (`tok/form`) ↓ | Min-Pairs Distinct |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Tokenizer | Role | Vocab | RO `tok/word` ↓ | `words / 1k tok` ↑ | Strip-Diac Δ | Cedilla `ş/ţ` ID Parity | Cedilla Token Δ | Clitics (`tok/form`) ↓ | Clitics in-sentence ↓ | Inflection (`tok/form`) ↓ | Inflection in-sentence ↓ | Min-Pairs Distinct |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     role_map = {
         "RO-native": "RO-Native BPE",
         "RO-native-patched": "RO-Native BPE (Patched)",
         "RO-EN-native": "RO+EN BPE (roen)",
+        "Unigram-SPM": "RO+EN SentencePiece Unigram (80M)",
+        "Unigram-byte": "RO+EN Byte-level Unigram (80M)",
+        "BPE-control": "RO+EN BPE Control (80M)",
+        "Unigram-multilingual": "Multilingual Unigram Ref",
         "EU-35-lang": "EU 35-Lang Reference",
         "Multilingual": "Global Multilingual Ref",
     }
@@ -396,7 +435,8 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
             f"| `{lbl}` | {role} | `{r['vocab_size']:,}` | **{r['overall_tok_per_word']:.4f}** | {r['words_per_1000_tok']:.1f} "
             f"| {r['strip_diacritics_inflation_pct']:+.1f}% | **{r['cedilla_exact_id_match_pct']:.0f}%** "
             f"| **{r['cedilla_token_inflation_pct']:+.1f}%** | {r['clitics_tok_per_form']:.2f} "
-            f"| {r['inflection_tok_per_form']:.2f} | {r['minimal_pair_distinct_pct']:.0f}% |"
+            f"| **{r['clitics_ctx_tok_per_form']:.2f}** | {r['inflection_tok_per_form']:.2f} "
+            f"| **{r['inflection_ctx_tok_per_form']:.2f}** | {r['minimal_pair_distinct_pct']:.0f}% |"
         )
 
     lines.extend(
@@ -425,6 +465,8 @@ def render_bakeoff_markdown(rows: list[dict[str, Any]]) -> str:
             "2. **Romanian-native `64k–96k` BPEs dominate multilingual `128k–256k` tokenizers on clitics, inflection, and serving:** `BSC-LT/salamandra-2b` (`256k`, 35 EU languages) fragments Romanian text and clitics significantly more than `bpe-64k-ro70`/`bpe-96k-ro70` or `neurograf-80k` while carrying a 3–4× larger embedding/`lm_head` matrix (see real Blackwell `GB10`/`RTX 5090` throughput measurements in `results/vocab_choice/VOCAB_CHOICE_BLACKWELL_REPORT.md`).",
             "3. **roen RO+EN BPEs match or beat the RO-only `bpe-*-ro70` at every vocabulary size while also covering English:** `roen-64k` / `roen-96k` / `roen-128k` (70% RO / 30% EN) reach `1.3295` / `1.2699` / `1.2486 tok/word` vs `1.3352` / `1.2784` / `1.2528` for `bpe-64k/96k/128k-ro70`, with equal or fewer tokens on clitics and inflection (`roen-64k` inflection `2.50` vs `2.65`) and `100%` cedilla ID parity out of the box (built-in `NFC + ş/ţ → ș/ț` normalizer). The `roen-code-math-*` variants (60% RO / 25% EN / 10% code / 5% maths) give up `~0.7–0.8%` RO fertility against the same-size `roen-*` in exchange for code and maths coverage, and still beat every multilingual and EU reference.",
             "4. **Larger held-out check:** on the 11.1M-character curated Romanian set plus a 10M-character English sample, the `roen-*` vs `bpe-*-ro70` Romanian gap shrinks to a tie (only `roen-code-math-96k/128k` stay ahead, by about `0.3%`), while `roen-*` keeps a `1.8–2.9%` English advantage; see [RO_TOKENIZER_BAKEOFF_LARGE_REPORT.md](RO_TOKENIZER_BAKEOFF_LARGE_REPORT.md).",
+            "5. **Unigram vs BPE on identical data (`80M`-character slice of the roen mix, same normalizer and special tokens):** SentencePiece Unigram (`roen-spm-*`) uses `+2.3%` / `+3.7%` / `+3.9%` more tokens per word than the same-data BPE control (`roen-bpe80m-*`) at `64k` / `96k` / `128k`, and byte-level Unigram (`roen-uni-*`) `+13%` to `+17%` more. Measured in a sentence, SentencePiece Unigram ties BPE on inflection at `128k` (`1.27` vs `1.27`) and trails it at `96k`/`64k` (`1.42`/`1.46` vs `1.31`/`1.38`), and is clearly worse on clitics (`3.40–3.47` vs `2.17–2.30`), because it splits the hyphen of `s-a`, `și-a` off by script. The published multilingual Unigram tokenizers (`xlm-r-250k`, `umt5-256k`) sit with the other `256k` multilingual references.",
+            "6. **Bare-form probe caveat:** clitics and inflection measured on the bare form favour tokenizers that prepend a word marker (SentencePiece): bare `roen-spm-128k` inflection reads `1.27` while byte-level BPE reads `2.1–2.3`, but in a sentence BPE also reaches `1.27–1.29`. Compare the in-sentence columns.",
             "",
         ]
     )
@@ -467,7 +509,8 @@ def main() -> None:
         print(
             f"  {r['name']:28s} | V={r['vocab_size']:6d} | fert={r['overall_tok_per_word']:.4f} "
             f"| ced_id={r['cedilla_exact_id_match_pct']:5.1f}% ced_infl={r['cedilla_token_inflation_pct']:+6.1f}% "
-            f"| clitics={r['clitics_tok_per_form']:.2f} | infl={r['inflection_tok_per_form']:.2f}"
+            f"| clitics={r['clitics_tok_per_form']:.2f}/{r['clitics_ctx_tok_per_form']:.2f} "
+            f"| infl={r['inflection_tok_per_form']:.2f}/{r['inflection_ctx_tok_per_form']:.2f}"
         )
 
 

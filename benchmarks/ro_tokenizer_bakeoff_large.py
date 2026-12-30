@@ -164,6 +164,14 @@ def render_markdown(rows: list[dict[str, Any]], stats: dict[str, dict[str, int]]
             "tables), which places it below every `64k–128k` RO-native candidate overall.",
             "5. **Small-sample correction:** the `0.3–0.7%` Romanian lead of `roen-*` over `bpe-*-ro70` in the G2 "
             "bake-off does not hold on this set; only the `roen-code-math-*` lead at `96k` and `128k` remains.",
+            "6. **Unigram vs BPE on identical data:** against the same-data BPE control (`roen-bpe80m-*`, `80M` characters), "
+            "SentencePiece Unigram (`roen-spm-*`) uses `+5.6%` / `+6.2%` / `+6.3%` more Romanian tokens per word at `64k` / "
+            "`96k` / `128k` (`+3.3%` to `+3.7%` on English), and byte-level Unigram (`roen-uni-*`) `+14.7%` / `+15.6%` / "
+            "`+17.1%`. Training BPE on `80M` instead of `560M` characters costs only `0.7%` at `128k` (`1.6005` vs `1.5888`), "
+            "so the slice does not explain the Unigram gap.",
+            "7. **Lossy references:** `xlm-r-250k` and `umt5-256k` fail exact round-trip on every checked document "
+            "(their normalizers collapse whitespace and apply NFKC), so dropped whitespace costs them no tokens and their "
+            "counts are flattered, mostly on `legal`.",
             "",
         ]
     )
